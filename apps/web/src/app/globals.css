@@ -1,0 +1,19 @@
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/source-sans-3";
+@import "tailwindcss";
+@import "./theme.css";
+@import "./artwork.css";
+@import "./forms.css";
+@import "./social.css";
+
+@import "./account.css";
+@import "./media.css";
+@import "./profiles.css";
+@import "./discussions.css";
+@import "./legal.css";
+
+@import "./experience.css";
+
+@import "./gifs.css";
+
+@import "./video-player.css";

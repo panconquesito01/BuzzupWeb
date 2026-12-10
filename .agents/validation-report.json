@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-08",
+  "document_count": 12,
+  "checked_owned_documents": 20,
+  "local_links": 44,
+  "skills": 10,
+  "skill_files": 113,
+  "skill_schema_validation": "10 passed in preceding validation",
+  "document_and_hash_errors": [],
+  "client_autodiscovery": "Not runtime-tested across clients",
+  "application_build": "Next.js production build passed; .NET build passed with zero warnings/errors",
+  "application_checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "prettier": "passed",
+    "backend_tests": "27 passed against real local PostgreSQL; includes one-use/concurrent/expired password reset, old password rejected, old sessions revoked, generic recovery and lockout recovery",
+    "browser_tests": "4 existing Playwright Chromium tests passed after the frontend fixes; includes registration/privacy, persisted interactions, optimistic rollback, responsive layouts, ES/EN, theme, dialogs/help and extension hydration.",
+    "visual_review": "Inspected current desktop 1440 and mobile 320 light/dark/EN captures; no horizontal overflow at 320. Existing suite also checks 390,768,1024,1440,1920. Not a full accessibility or device-performance audit.",
+    "documentation": "README, user guide, ES/EN help and technical references updated for confirmation, password recovery, account UI and email presentation.",
+    "runtime": "Web HTTP200 observed in browser and host logs during checks; owned test host stopped after validation.",
+    "visual_studio_startup": "Confirmed and fixed duplicate startup: old Next was parented by vsDebugServer and collided with API-launched Next. Removed esproj/Node launch.json, preserving 30 web source solution items. BuzzUp - Iniciar todo starts only API; occupied-port guard tested. Native VS execution observed API PID22532 -> Next CLI PID1420 -> server PID30732, HTTP200 and 4 feed posts. User explicitly confirmed it works. Build and targeted browser checks passed.",
+    "frontend_regressions": "Interactive Playwright CLI: reproduced two overlapping dialogs before fix; verified single conversation/access dialog, Escape return and focus restoration, full draft restoration, changed payload gets new requestId and reopening preserves retry key, followers post opens conversation, reply draft survives closing, replies 503/retry, logout 503 retains profile/session with inline error, follow/unfollow and menu Escape, navigation clears search. Synthetic followers post withdrawn after verification.",
+    "development_process_cleanup": "Verified owned test API PID13476 -> Next CLI30752 -> server28400. Force-terminated only that API after checking executable, parent and command line; Windows Job Object removed Next descendants and released 3000/5124. Final API build passed with 0 warnings/errors. Development test servers stopped; ports free for Visual Studio.",
+    "email_integration": {
+      "provider": "Brevo SMTP provisional; credentials stored in .NET User Secrets, not repository",
+      "database": "VerificationEmailDelivery additive migration applied to local PostgreSQL; existing rows preserved",
+      "smtp_live_check": "Previously verified STARTTLS and authentication after IP authorization. Subsequent normal queue completion and confirmed account observed. Current template/recovery changes tested with Local only; no forced external sends.",
+      "browser": "New account pages verified with Playwright CLI through isolated Local API 5125: synthetic registration/confirmation, HTTP503 retry, success and URL token removal, invalid login feedback, recovery request, password mismatch, reset success, new-password sign-in and show/hide control. ES/EN, mobile320/390 and dark mode reviewed.",
+      "checks": "Next production build, TypeScript, ESLint and Prettier passed; PostgreSQL integration includes provider failure, locked concurrent delivery, cooldown, confirmed/unknown resend, duplicate account and expired payload cleanup",
+      "runtime": "Owned Local API5125 and test browser stopped. User Debug API left running; restart it to load the new backend. Real account observed confirmed/unlocked; no real password was changed.",
+      "backend_tests": "27 passed",
+      "architecture": "Dedicated account UI components/copy/CSS, shared presentational shell, password recovery port/service/provider, email copy/template/transport separation. New files added to Visual Studio solution folders with UTF-8 BOM preserved.",
+      "templates": "Four real MIME template previews rendered with synthetic data: confirmation/recovery in ES/EN, text alternatives and CID logo exported from existing SVG. Desktop/mobile screenshots inspected; mobile320 did not overflow. No real email sent in this change; Outlook/Gmail rendering remains unverified."
+    },
+    "encoding": "Added .editorconfig UTF-8 defaults; BuzzUp.sln converted to UTF-8 BOM/CRLF. Verified actual label contains U+00F3 in código. Strict UTF-8 scan of owned source/documents and new email module passed.",
+    "application_build": "Next.js production build passed for nine routes; .NET Release build passed with zero warnings/errors",
+    "confirmation_resend_clarity": {
+      "finding": "Real account is confirmed, so confirmation resend intentionally creates no mail. Active API exposed recovery route (405 for GET, POST required). No real password or account status changed.",
+      "change": "Separate ConfirmationResult component with clear conditional ES/EN copy, Sign in and Reset password actions. AGENTS.md records plain/actionable messages and no false sent claims.",
+      "validation": "Next production build, TypeScript and ESLint passed. Playwright CLI with mocked resend/CSRF verified ES/EN result, recovery navigation and mobile320 overflow; screenshot inspected. No external email requested or sent by validation.",
+      "runtime": "Owned Next/browser stopped after validation; port released for Visual Studio."
+    }
+  },
+  "pagination_fix": {
+    "date": "2026-12-09",
+    "cause": "Initial profile, comment and reels requests sent an empty cursor; readers attempted to deserialize it.",
+    "behavior": "Clients omit empty initial cursors. API treats missing, empty and whitespace-only cursors as first page; malformed and foreign-scope nonempty cursors still return HTTP 400 cursor_invalid.",
+    "regression": "Three new PostgreSQL integration tests failed with HTTP 400 before the fix; all 30 backend tests passed after the fix. Covers continuation without duplicates, end of list and profile/tab/post/feed cursor scope.",
+    "web": "TypeScript, ESLint without warnings/errors, Next.js production build and Prettier for changed source files passed.",
+    "browser": "Playwright CLI Chromium: public profile and all four tabs, comments and Reels returned HTTP 200 with omitted initial cursor; no page errors or horizontal overflow at 390px. Checked conversation/sign-in return and single-dialog guest repost. Mocked like requests checked synchronous duplicate-click lock, unlock after success, rollback/unlock after failure; no real account or post writes.",
+    "architecture": "Moved synchronous action locks and their visible pending snapshot to useActionLocks; kept conversation return target in React state. UTF-8 docs/help and Visual Studio source item updated.",
+    "limitations": "Focused pagination/interaction checks, not a new complete accessibility, media-processing, legal or production-readiness audit."
+  },
+  "multimedia_increment": {
+    "date": "2026-12-09",
+    "upload_diagnosis": "Direct API PNG upload already passed. The web mapped file/consent/provider failures to the generic connection message. Added a bounded streaming upload handler, typed errors and profile agreement review; full web uploads now observed with PNG, JPEG, WebP, GIF and MP4.",
+    "backend": "35/35 tests passed on temporary PostgreSQL databases with Local email. New tests process real images/GIF/video, verify uploads above the general body limit, comment ownership/purpose, concurrent retries, independent download choice, Range playback and revocation after unfollow/comment deletion/post withdrawal. Processor-unavailable and pending-agreement cases covered.",
+    "web": "ESLint passed without warnings/errors; Next.js production build and its TypeScript check passed using an isolated distDir. Default Next route types regenerated after checks; no dependency changes.",
+    "browser": "Playwright CLI Chromium with isolated API/database: image post and split viewer; attachment-only image/GIF/video comments; vertical reel publishing; persistent profile/settings/reels menu; JPEG avatar and WebP cover saved after four separate agreements; invalid file shows contextual format message. Two-reel navigation pauses previous video and restores scoped draft. Custom playback/mute and motion preference switching/manual playback verified.",
+    "visuals": "Inspected desktop 1440 light and dark/EN, plus mobile 390 captures. Geometry assertions passed at 390x844, 320x760 and 768x1024: 9:16 frame, no horizontal overflow, mobile controls above navigation.",
+    "documentation": "README, user guide, technical multimedia reference, architecture, ES/EN help and decision register updated. Visual Studio source folders synchronized; sln list keeps five native projects and no JavaScript startup project.",
+    "scope_limits": "GIF button uploads owned files; no external GIF search provider configured. Protected local storage only: no CDN, antivirus, orphan-cleanup job or operational moderation added. Production/restricted categories remain disabled. The historical four-test browser suite was not rerun; focused interactive CLI checks above were used.",
+    "cleanup": "Owned Chromium session, API5125 and Next3100 stopped. Isolated UI database removed. Existing Visual Studio/Next3000 sessions and real user data preserved."
+  },
+  "giphy_and_playback": {
+    "date": "2026-12-09",
+    "backend": "46/46 tests passed on real temporary PostgreSQL; covers GIPHY rating/type verification, invalid IDs without network requests, provider failure, missing configuration, GIF comment persistence, idempotent retry during outage and deleted-comment projection.",
+    "configuration": "User-provided GIPHY Web API key saved in .NET User Secrets; no literal key added to repository. Runtime web configuration intentionally supplies this browser API key for direct GIPHY requests; other private credentials are not exposed.",
+    "live_provider": "Real search returned HTTP 200. Chromium performed a real search, selected a result and published its ID in an isolated local comment. Persisted result verified through API. No GIPHY media file or URL is stored in comment data.",
+    "playback": "Chromium observed preview paused=true at 2.1085 seconds and dialog paused=false at 2.1085 seconds; exactly one main video was playing. Background autoplay is blocked by an open media dialog; time/mute/volume transfer and close cleanup implemented.",
+    "ui": "GIF button opens search rather than a file chooser. Real previews load; mobile 320px picker and editor stay in viewport; Escape closes only nested picker. GIF media loads anonymously, muted, without native video controls; pause/play remains available. Desktop and mobile screenshots visually inspected.",
+    "checks": "ESLint passed with no warnings, Next production build and TypeScript passed. Existing historical browser spec suite was not rerun; focused live Playwright CLI checks used.",
+    "docs": "README, user guide, multimedia technical guide, ES/EN help, decisions and Visual Studio code items updated.",
+    "cleanup": "Owned test browser/API5125/Next3100 stopped; isolated test database removed. Existing user sessions/data preserved."
+  },
+  "video_controls_and_reel_navigation": {
+    "date": "2026-12-09",
+    "gif_fix": "Removed inherited ReelPlayback context; explicit reel prop applies only to conversation stage. GIFs in comments have neither native video controls nor timeline, sound, skips or fullscreen; silent animation toggle remains.",
+    "controls": "Shared VideoControls in feed, conversations, comment videos and reels; +/-10 seconds clamped at 0/duration, styled accessible seek range, play/pause, sound and fullscreen. View and logic kept in dedicated components/CSS.",
+    "navigation": "Chromium real wheel over stage, document arrows, independent single comment scroll, preserved drafts, menu/dialog/editor/range/fullscreen guards, prior video paused, next-page reel reached. Fixed cached SWR return preventing immediate next-page advance.",
+    "sound": "Layout provider retains sound across reels and client routes. Optional functional cookie read during SSR; real reload retains value, withdrawal removes cookie, no-consent selection stays in memory only. Synthetic NotAllowedError verified explicit play-with-sound prompt without muting chosen audio.",
+    "visuals": "Inspected desktop1440 light/ES, dark/EN and mobile320 screenshots; custom buttons contained in portrait frame, no horizontal overflow. Reduced-motion stops autoplay and manual play works.",
+    "checks": "ESLint passed without warnings/errors; Next production build and TypeScript passed; .NET Release API build passed with zero warnings/errors. Historical backend/browser suites not rerun for this frontend change; targeted Chromium CLI workflows used synthetic video and mocked API/GIPHY responses, no real writes or emails.",
+    "docs": "User guide, technical guide, ES/EN help, README, D25, cookie catalog draft revision and Visual Studio source items updated. Changed legal version/hash may require previous accounts to review agreements in settings; historical receipts retained.",
+    "cleanup": "Owned Chromium session and isolated Next3100 stopped; normal type generation restored after checks. Real user data and Visual Studio processes preserved."
+  },
+  "social_player_visual_redesign": {
+    "date": "2026-12-09",
+    "scope": "Changed composition, not only icons: central playback with lateral10-second skips, floating sound/fullscreen,2px edge timeline; no bottom button row. Native controls and GIF timeline remain absent.",
+    "behavior": "Secondary controls hide after1800ms while playing; paused, keyboard focus and drag keep them visible. Mouse focus does not pin them open. Sound and minimal progress stay available; pointerup/cancel outside the player releases drag state.",
+    "checks": "Next production build including TypeScript and ESLint passed. Chromium CLI targeted regression with synthetic local video and mocked API/GIPHY checked10-second bounds, one main video, real wheel, global arrows, comments scroll, protected form/menu/dialog interactions, pagination, drafts, audio between reels/reload,320px containment and reduced-motion manual playback. No real accounts/posts/emails modified. Backend and historical browser suites not rerun for this visual-only change.",
+    "visual_validation": "Inspected paused/playing crop screenshots, mobile320 paused and compact comment; darkEN capture produced. Verified center geometry, idle opacity0, restored pointer visibility, keyboard focus remains visible beyond timeout, paused controls remain visible and compact buttons do not overlap.",
+    "architecture": "Visibility lifecycle is isolated in use-video-controls.ts, presentation in VideoControls and video-player.css; no added dependencies, SDK or embedded third-party players. User/technical docs and ES/EN help updated.",
+    "artifacts": "output/playwright/social-player-paused.png; social-player-playing.png; social-player-mobile-paused.png; social-player-dark-en.png; social-player-comment.png",
+    "cleanup": "Owned browser and Next3100 stopped; test dist includes removed and default type generation restored. Existing Visual Studio processes and user data preserved."
+  }
+}

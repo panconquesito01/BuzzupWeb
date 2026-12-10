@@ -1,0 +1,104 @@
+DIAGNÓSTICO DE MAGIC4RT4 — 8 de diciembre de 2026
+
+Proyecto: E:\AndroidStudioProjects\Magic4rt4
+Alcance: análisis estático de Java, XML, navegación, Firebase y configuración Gradle.
+No se modificó código fuente. Se usó una copia temporal para intentar la validación.
+
+ESTADO GENERAL
+Aplicación Android nativa de red social y marketplace de arte. Usa Java, Activities,
+Fragments, RecyclerView, layouts XML, Material Components y Firebase Auth,
+Realtime Database, Storage y Messaging. Hay 52 archivos Java principales y 52
+layouts. compileSdk=34, targetSdk=33, minSdk=26; AGP 8.0.2 y wrapper Gradle 8.8.
+
+Existe una base amplia: autenticación, perfiles, publicaciones, seguidores, likes,
+comentarios, búsqueda, categorías, chat y catálogo de productos. Algunas funciones
+están conectadas; otras son pantallas o prototipos. El flujo comercial está incompleto.
+No considero esta versión lista para producción.
+
+PRIORIDAD ALTA
+1. Recursos exclusivos de debug utilizados por main.
+   Hay 13 referencias a drawables cuyo archivo solo existe en src/debug/res:
+   user_icon, pass_icon, ic_close, ic_profile, ic_search_light, ic_home, ic_search,
+   ic_add. Aparecen en login, edición de perfil, publicación, búsqueda y navegación.
+   La variante release no incorpora esos recursos. Deben pasar a main o reemplazarse.
+
+2. Navegación hacia clases que no son Activities.
+   PostActivityMarket.java:62,84,146 usa startActivity con MarketFragment.class.
+   MarketFragment extiende Fragment. Declararlo como activity en el manifiesto no
+   cambia su tipo; ese destino no es una Activity válida. Hay otras declaraciones
+   de fragments y ProductoAdapter como activities en AndroidManifest.xml:34-49.
+
+3. Inconsistencia en el esquema de productos.
+   PostActivityMarket.java:137 guarda "descripcion". Model/Producto.java:36,40
+   expone getDescription/setDescription, que representa la propiedad "description".
+   ProductoAdapter.java:55 lee esa propiedad. Unificar el nombre persistido y el
+   contrato del modelo para evitar descripciones vacías al deserializar.
+
+4. Pagos sin implementar.
+   ActivityBuys.java:13 solo infla el layout. activity_buys.xml presenta un formulario
+   de Stripe y botón Pagar, pero no hay listener ni procesamiento en esa Activity.
+   ProductoAdapter.java:82-89 abre la pantalla sin enviar el producto seleccionado.
+   ShoppingCarFragment.java:54-58 usa productos de ejemplo; no es un carrito real.
+
+5. Navegación Atrás termina el proceso.
+   Inicio.java:63-67 llama killProcess y System.exit(1). Impide usar normalmente la
+   pila de fragments, incluyendo marketplace y notificaciones, y elimina el proceso.
+
+PRIORIDAD MEDIA
+6. Listeners de Firebase acumulables.
+   PostAdapter.java:82-87 registra listeners por cada enlace de una fila; no contiene
+   limpieza en onViewRecycled. SearchFragment.java:70-75 crea una consulta por cada
+   cambio de texto y en :105 registra otro listener sin retirar el anterior.
+   MarketFragment.java:68 observa toda la colección Productos sin paginación ni
+   limpieza en onDestroyView. Riesgos: lecturas crecientes, callbacks obsoletos y
+   referencias a vistas fuera de su ciclo de vida. Revisar también ProfileFragment.
+
+7. Registro con manejo incompleto de errores y datos.
+   RegisterActivity.java:67 muestra el progreso antes de validar; las ramas de campos
+   vacíos o contraseña corta no lo cierran. Si falla reference.setValue, tampoco
+   hay rama de error que cierre el diálogo. Edad, teléfono y dirección se solicitan
+   y pasan al método, pero no se escriben en el mapa del perfil (:100-106).
+   Register.java conserva otro flujo y otro esquema (USUARIOS_DE_APP frente a Users).
+
+8. Configuración con deuda técnica.
+   app/build.gradle declara dos Firebase BoM, versiones repetidas de Glide y Billing,
+   dos paquetes de recorte de imágenes, y stripe-java junto a stripe-android.
+   settings.gradle:18 incluye libs:paypal-android-sdk, cuya carpeta no existe.
+   El manifiesto conserva la acción INSTANCE_ID_EVENT para MessageService.
+   Revisar estas integraciones antes de añadir más funciones.
+
+ARQUITECTURA Y EXPERIENCIA
+La separación actual es por tipo: Adapter, Fragment, Model y Activities en la raíz.
+La UI accede directamente a Firebase; los adaptadores también realizan consultas,
+escrituras y navegación. No hay una capa Repository/ViewModel efectiva en los flujos
+revisados. La mejora razonable es introducirla gradualmente por autenticación,
+publicaciones y catálogo, manteniendo Java/XML mientras se estabiliza el producto.
+
+La interfaz tiene recursos de marca propios, pero combina colores directos, temas
+AppCompat/Material, dimensiones en sp para padding y pantallas de demostración.
+Login fija fondo blanco y hints blancos; revisar contraste en dispositivo.
+PantallaDeCarga impone 3 segundos y desactiva caché del GIF.
+Conviene estabilizar navegación, estados de carga/error/vacío y recursos compartidos
+antes de rediseñar visualmente. No se realizó revisión visual en emulador.
+
+VALIDACIÓN Y LÍMITES
+Se intentó assembleDebug, testDebugUnitTest y lintDebug con JDK 17, Gradle 8.8,
+--offline y caché aislada. Falló la resolución de com.android.application 8.0.2
+antes de compilar. Esto limita la validación y no demuestra errores de compilación
+Java. El SDK configurado por el proyecto tampoco existe en la ruta local indicada.
+Registro: gradle-validation.log. Las pruebas presentes son las de ejemplo de Android;
+no se encontró cobertura de los flujos de negocio ni reglas Firebase en el proyecto.
+No se inspeccionaron reglas desplegadas ni datos de Firebase.
+
+Se generó un mapa estructural con Graphify: 664 nodos, 1412 relaciones, 26 comunidades.
+El análisis automático no usó llamadas a modelos externos (0 tokens de extracción).
+Su diagnóstico encontró 7 autorreferencias y ninguna referencia colgante; ciertas
+relaciones de símbolos homónimos, como ViewHolder, requieren revisión manual.
+Los hallazgos de este documento se contrastaron directamente con los archivos.
+
+ORDEN DE TRABAJO PROPUESTO
+1. Recuperar una compilación reproducible debug/release y limpiar dependencias.
+2. Corregir recursos, manifiesto, navegación y mapeo del catálogo.
+3. Reparar registro, errores asíncronos y ciclo de vida de listeners.
+4. Definir e implementar pedidos/pagos y permisos de datos del backend.
+5. Mejorar interfaz, rendimiento y pruebas de los flujos principales.

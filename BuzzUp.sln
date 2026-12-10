@@ -1,0 +1,365 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuzzUp.Domain", "src\BuzzUp.Domain\BuzzUp.Domain.csproj", "{65E86C22-28A5-4955-9E48-F301FD418841}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuzzUp.Application", "src\BuzzUp.Application\BuzzUp.Application.csproj", "{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuzzUp.Infrastructure", "src\BuzzUp.Infrastructure\BuzzUp.Infrastructure.csproj", "{95406010-5145-4354-B616-0F4DA7D8F954}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuzzUp.Api", "src\BuzzUp.Api\BuzzUp.Api.csproj", "{2E104A1F-667F-4091-9A2B-D69E5973D8EF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuzzUp.Tests", "tests\BuzzUp.Tests\BuzzUp.Tests.csproj", "{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BuzzUp.Web (código)", "BuzzUp.Web (código)", "{C966140A-4EE6-5B7F-B9D0-A74298DD27DE}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\AGENTS.md = apps\web\AGENTS.md
+		apps\web\eslint.config.mjs = apps\web\eslint.config.mjs
+		apps\web\next.config.ts = apps\web\next.config.ts
+		apps\web\package.json = apps\web\package.json
+		apps\web\postcss.config.mjs = apps\web\postcss.config.mjs
+		apps\web\tsconfig.json = apps\web\tsconfig.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "public", "public", "{3A8C6823-1641-567F-8328-55EBCDE5C751}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3E85B77A-8737-51C7-846D-5515DDFEFDE8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "brand", "brand", "{34CFE504-46CD-5044-8064-6B6D9CE5B535}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\public\brand\buzzup-symbol.svg = apps\web\public\brand\buzzup-symbol.svg
+		apps\web\public\brand\buzzup-wordmark.svg = apps\web\public\brand\buzzup-wordmark.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E688-52A5-A3DA-6129FD355960}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\account.css = apps\web\src\app\account.css
+		apps\web\src\app\artwork.css = apps\web\src\app\artwork.css
+		apps\web\src\app\discussions.css = apps\web\src\app\discussions.css
+		apps\web\src\app\experience.css = apps\web\src\app\experience.css
+		apps\web\src\app\forms.css = apps\web\src\app\forms.css
+		apps\web\src\app\gifs.css = apps\web\src\app\gifs.css
+		apps\web\src\app\globals.css = apps\web\src\app\globals.css
+		apps\web\src\app\layout.tsx = apps\web\src\app\layout.tsx
+		apps\web\src\app\legal.css = apps\web\src\app\legal.css
+		apps\web\src\app\media.css = apps\web\src\app\media.css
+		apps\web\src\app\page.tsx = apps\web\src\app\page.tsx
+		apps\web\src\app\profiles.css = apps\web\src\app\profiles.css
+		apps\web\src\app\social.css = apps\web\src\app\social.css
+		apps\web\src\app\theme.css = apps\web\src\app\theme.css
+		apps\web\src\app\video-player.css = apps\web\src\app\video-player.css
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\auth-form.tsx = apps\web\src\components\auth-form.tsx
+		apps\web\src\components\compose-form.tsx = apps\web\src\components\compose-form.tsx
+		apps\web\src\components\conversation.tsx = apps\web\src\components\conversation.tsx
+		apps\web\src\components\post-card.tsx = apps\web\src\components\post-card.tsx
+		apps\web\src\components\profile-settings.tsx = apps\web\src\components\profile-settings.tsx
+		apps\web\src\components\social-app.tsx = apps\web\src\components\social-app.tsx
+		apps\web\src\components\ui.tsx = apps\web\src\components\ui.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{42EE131A-8977-5909-A2CB-AD6742EEFC54}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\lib\api.ts = apps\web\src\lib\api.ts
+		apps\web\src\lib\catalog.ts = apps\web\src\lib\catalog.ts
+		apps\web\src\lib\cookie-preferences.ts = apps\web\src\lib\cookie-preferences.ts
+		apps\web\src\lib\copy.ts = apps\web\src\lib\copy.ts
+		apps\web\src\lib\giphy.ts = apps\web\src\lib\giphy.ts
+		apps\web\src\lib\legal-catalog.ts = apps\web\src\lib\legal-catalog.ts
+		apps\web\src\lib\server-preferences.ts = apps\web\src\lib\server-preferences.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ayuda", "ayuda", "{FC1265E5-C942-5231-AF29-464A6CD652D6}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\ayuda\page.tsx = apps\web\src\app\ayuda\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "confirm-email", "confirm-email", "{556F9A0E-0587-55E1-8FAB-D13B4CFDB961}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\confirm-email\page.tsx = apps\web\src\app\confirm-email\page.tsx
+		apps\web\src\app\confirm-email\view.tsx = apps\web\src\app\confirm-email\view.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "normas", "normas", "{ECC3FE86-C376-5ABA-A15C-74618C258153}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\normas\page.tsx = apps\web\src\app\normas\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "post", "post", "{F363E779-C661-57AB-A477-97AAA4158C86}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "[id]", "[id]", "{DA84DE07-6F7C-5AB8-8C12-1DE26484FE7D}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\post\[id]\page.tsx = apps\web\src\app\post\[id]\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "auth", "auth", "{05452B6A-FAD0-56A4-AD1B-39A72631BE44}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\auth\account-copy.ts = apps\web\src\components\auth\account-copy.ts
+		apps\web\src\components\auth\account-page.tsx = apps\web\src\components\auth\account-page.tsx
+		apps\web\src\components\auth\confirmation-result.tsx = apps\web\src\components\auth\confirmation-result.tsx
+		apps\web\src\components\auth\password-field.tsx = apps\web\src\components\auth\password-field.tsx
+		apps\web\src\components\auth\recovery-form.tsx = apps\web\src\components\auth\recovery-form.tsx
+		apps\web\src\components\auth\reset-password-form.tsx = apps\web\src\components\auth\reset-password-form.tsx
+		apps\web\src\components\auth\sign-in-panel.tsx = apps\web\src\components\auth\sign-in-panel.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "recover-password", "recover-password", "{7ED9441A-99A5-5076-BE71-1DF04BB738D0}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\recover-password\page.tsx = apps\web\src\app\recover-password\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "reset-password", "reset-password", "{22CBCE7D-E50B-56B2-9985-A565597BC3EF}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\reset-password\page.tsx = apps\web\src\app\reset-password\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sign-in", "sign-in", "{49555EC6-BA1B-5753-9BCE-44BB4CA7BD12}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\sign-in\page.tsx = apps\web\src\app\sign-in\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "hooks", "hooks", "{7753493D-BB8B-5A17-9172-475BEF01E6C3}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\hooks\use-action-locks.ts = apps\web\src\hooks\use-action-locks.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "create", "create", "{0A5C0817-534D-57F1-AB5E-36D22C53503F}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\create\page.tsx = apps\web\src\app\create\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "legal", "legal", "{F35F655F-13AB-54E0-8DFB-51DD16B123F8}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\legal\page.tsx = apps\web\src\app\legal\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "reels", "reels", "{4456860F-8C79-532F-AA0D-09F29F69EFA5}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\reels\page.tsx = apps\web\src\app\reels\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "settings", "settings", "{762599C6-CD17-57E6-89E3-50F98FB37133}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\settings\page.tsx = apps\web\src\app\settings\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "api", "api", "{A7E84811-3A4E-5A8F-BBF1-EE4F4D0E40C3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v1", "v1", "{823F9E27-5E18-59F3-81B5-2D53853C7EA6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{26EEAF5C-1B8B-5BDC-9261-491953485FF1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "uploads", "uploads", "{1AFA0BD6-3D33-5660-B627-1A9C1B33B12F}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\api\v1\media\uploads\route.ts = apps\web\src\app\api\v1\media\uploads\route.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "[slug]", "[slug]", "{E8A64AE4-378A-54E9-AC43-3CD1FCBE64F4}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\legal\[slug]\page.tsx = apps\web\src\app\legal\[slug]\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "u", "u", "{5BBD9195-ACC3-52DF-8C1D-48C04E113252}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "[username]", "[username]", "{86771F98-AC0C-5600-80F8-72BD426D1F02}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\app\u\[username]\page.tsx = apps\web\src\app\u\[username]\page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "comments", "comments", "{C3B0CEDB-59FD-5142-B0C7-45D5D847FEC6}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\comments\comment-composer.tsx = apps\web\src\components\comments\comment-composer.tsx
+		apps\web\src\components\comments\comment-item.tsx = apps\web\src\components\comments\comment-item.tsx
+		apps\web\src\components\comments\comment-thread.tsx = apps\web\src\components\comments\comment-thread.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "legal", "legal", "{114BCCDF-86CD-500E-9EF1-04AECA65C2CB}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\legal\agreement-review.tsx = apps\web\src\components\legal\agreement-review.tsx
+		apps\web\src\components\legal\registration-agreements.tsx = apps\web\src\components\legal\registration-agreements.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{A0DEBFEA-EC56-516A-8EE9-65A30098CCE7}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\media\downloads.ts = apps\web\src\components\media\downloads.ts
+		apps\web\src\components\media\media-gallery.tsx = apps\web\src\components\media\media-gallery.tsx
+		apps\web\src\components\media\media-options.tsx = apps\web\src\components\media\media-options.tsx
+		apps\web\src\components\media\media-uploader.tsx = apps\web\src\components\media\media-uploader.tsx
+		apps\web\src\components\media\playback-coordinator.ts = apps\web\src\components\media\playback-coordinator.ts
+		apps\web\src\components\media\playback-preferences.tsx = apps\web\src\components\media\playback-preferences.tsx
+		apps\web\src\components\media\video-player.tsx = apps\web\src\components\media\video-player.tsx
+		apps\web\src\components\media\video-controls.tsx = apps\web\src\components\media\video-controls.tsx
+		apps\web\src\components\media\use-video-controls.ts = apps\web\src\components\media\use-video-controls.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", "{FDC5D428-2329-5A6E-BCE9-9FF798C010B1}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\navigation\primary-navigation.tsx = apps\web\src\components\navigation\primary-navigation.tsx
+		apps\web\src\components\navigation\route-shell.tsx = apps\web\src\components\navigation\route-shell.tsx
+		apps\web\src\components\navigation\site-preferences.tsx = apps\web\src\components\navigation\site-preferences.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "posts", "posts", "{47A0C9C2-E820-53D1-932D-847780C98366}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\posts\create-page.tsx = apps\web\src\components\posts\create-page.tsx
+		apps\web\src\components\posts\reels-page.tsx = apps\web\src\components\posts\reels-page.tsx
+		apps\web\src\components\posts\use-reel-navigation.ts = apps\web\src\components\posts\use-reel-navigation.ts
+		apps\web\src\components\posts\social-post.tsx = apps\web\src\components\posts\social-post.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "privacy", "privacy", "{E3DD797A-8665-58C8-832B-BE2B047B896C}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\privacy\cookie-preferences.tsx = apps\web\src\components\privacy\cookie-preferences.tsx
+		apps\web\src\components\privacy\draft-storage.tsx = apps\web\src\components\privacy\draft-storage.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "profiles", "profiles", "{0A980813-CFE2-56C7-AC15-B9258C61AA7C}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\profiles\people-list.tsx = apps\web\src\components\profiles\people-list.tsx
+		apps\web\src\components\profiles\profile-page.tsx = apps\web\src\components\profiles\profile-page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "settings", "settings", "{316B545A-5119-5891-BEB0-AB9F2814D45C}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\settings\settings-page.tsx = apps\web\src\components\settings\settings-page.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sharing", "sharing", "{EDF52271-0617-57AF-945E-6C7955777A35}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\sharing\share-menu.tsx = apps\web\src\components\sharing\share-menu.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "gifs", "gifs", "{78986F7A-1F43-5306-9BCD-481B98134F4B}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\gifs\catalog-gif.tsx = apps\web\src\components\gifs\catalog-gif.tsx
+		apps\web\src\components\gifs\gif-picker.tsx = apps\web\src\components\gifs\gif-picker.tsx
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Debug|x64.Build.0 = Debug|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Debug|x86.Build.0 = Debug|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Release|x64.ActiveCfg = Release|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Release|x64.Build.0 = Release|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Release|x86.ActiveCfg = Release|Any CPU
+		{65E86C22-28A5-4955-9E48-F301FD418841}.Release|x86.Build.0 = Release|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Debug|x64.Build.0 = Debug|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Debug|x86.Build.0 = Debug|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Release|x64.ActiveCfg = Release|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Release|x64.Build.0 = Release|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Release|x86.ActiveCfg = Release|Any CPU
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350}.Release|x86.Build.0 = Release|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Debug|x64.Build.0 = Debug|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Debug|x86.Build.0 = Debug|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Release|Any CPU.Build.0 = Release|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Release|x64.ActiveCfg = Release|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Release|x64.Build.0 = Release|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Release|x86.ActiveCfg = Release|Any CPU
+		{95406010-5145-4354-B616-0F4DA7D8F954}.Release|x86.Build.0 = Release|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Debug|x64.Build.0 = Debug|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Debug|x86.Build.0 = Debug|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Release|x64.ActiveCfg = Release|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Release|x64.Build.0 = Release|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Release|x86.ActiveCfg = Release|Any CPU
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF}.Release|x86.Build.0 = Release|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Debug|x64.Build.0 = Debug|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Debug|x86.Build.0 = Debug|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Release|x64.ActiveCfg = Release|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Release|x64.Build.0 = Release|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Release|x86.ActiveCfg = Release|Any CPU
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3A8C6823-1641-567F-8328-55EBCDE5C751} = {C966140A-4EE6-5B7F-B9D0-A74298DD27DE}
+		{3E85B77A-8737-51C7-846D-5515DDFEFDE8} = {C966140A-4EE6-5B7F-B9D0-A74298DD27DE}
+		{34CFE504-46CD-5044-8064-6B6D9CE5B535} = {3A8C6823-1641-567F-8328-55EBCDE5C751}
+		{86188B35-E688-52A5-A3DA-6129FD355960} = {3E85B77A-8737-51C7-846D-5515DDFEFDE8}
+		{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC} = {3E85B77A-8737-51C7-846D-5515DDFEFDE8}
+		{42EE131A-8977-5909-A2CB-AD6742EEFC54} = {3E85B77A-8737-51C7-846D-5515DDFEFDE8}
+		{FC1265E5-C942-5231-AF29-464A6CD652D6} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{556F9A0E-0587-55E1-8FAB-D13B4CFDB961} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{ECC3FE86-C376-5ABA-A15C-74618C258153} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{F363E779-C661-57AB-A477-97AAA4158C86} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{DA84DE07-6F7C-5AB8-8C12-1DE26484FE7D} = {F363E779-C661-57AB-A477-97AAA4158C86}
+		{65E86C22-28A5-4955-9E48-F301FD418841} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{E408FDEA-F3D8-4D59-93CD-CF7B969DA350} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{95406010-5145-4354-B616-0F4DA7D8F954} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{2E104A1F-667F-4091-9A2B-D69E5973D8EF} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{72DF8F3E-B86E-4F27-82FE-1ABF6B5A6FB0} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{05452B6A-FAD0-56A4-AD1B-39A72631BE44} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{7ED9441A-99A5-5076-BE71-1DF04BB738D0} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{22CBCE7D-E50B-56B2-9985-A565597BC3EF} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{49555EC6-BA1B-5753-9BCE-44BB4CA7BD12} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{7753493D-BB8B-5A17-9172-475BEF01E6C3} = {3E85B77A-8737-51C7-846D-5515DDFEFDE8}
+		{0A5C0817-534D-57F1-AB5E-36D22C53503F} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{F35F655F-13AB-54E0-8DFB-51DD16B123F8} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{4456860F-8C79-532F-AA0D-09F29F69EFA5} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{762599C6-CD17-57E6-89E3-50F98FB37133} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{A7E84811-3A4E-5A8F-BBF1-EE4F4D0E40C3} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{823F9E27-5E18-59F3-81B5-2D53853C7EA6} = {A7E84811-3A4E-5A8F-BBF1-EE4F4D0E40C3}
+		{26EEAF5C-1B8B-5BDC-9261-491953485FF1} = {823F9E27-5E18-59F3-81B5-2D53853C7EA6}
+		{1AFA0BD6-3D33-5660-B627-1A9C1B33B12F} = {26EEAF5C-1B8B-5BDC-9261-491953485FF1}
+		{E8A64AE4-378A-54E9-AC43-3CD1FCBE64F4} = {F35F655F-13AB-54E0-8DFB-51DD16B123F8}
+		{5BBD9195-ACC3-52DF-8C1D-48C04E113252} = {86188B35-E688-52A5-A3DA-6129FD355960}
+		{86771F98-AC0C-5600-80F8-72BD426D1F02} = {5BBD9195-ACC3-52DF-8C1D-48C04E113252}
+		{C3B0CEDB-59FD-5142-B0C7-45D5D847FEC6} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{114BCCDF-86CD-500E-9EF1-04AECA65C2CB} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{A0DEBFEA-EC56-516A-8EE9-65A30098CCE7} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{FDC5D428-2329-5A6E-BCE9-9FF798C010B1} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{47A0C9C2-E820-53D1-932D-847780C98366} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{E3DD797A-8665-58C8-832B-BE2B047B896C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{0A980813-CFE2-56C7-AC15-B9258C61AA7C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{316B545A-5119-5891-BEB0-AB9F2814D45C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{EDF52271-0617-57AF-945E-6C7955777A35} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{78986F7A-1F43-5306-9BCD-481B98134F4B} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+	EndGlobalSection
+EndGlobal

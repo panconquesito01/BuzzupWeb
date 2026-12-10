@@ -1,0 +1,116 @@
+/* Synthetic sample illustrations; no user media. */
+.art-studio {
+  background: #d6d4c7;
+}
+.art-paper {
+  position: absolute;
+  left: 13%;
+  top: 9%;
+  width: 55%;
+  height: 85%;
+  padding: 24px 21px;
+  background: #f6f0df;
+  text-align: left;
+  transform: rotate(-5deg);
+  box-shadow: 3px 12px 28px #635c4840;
+  z-index: 2;
+}
+.art-paper > span {
+  font-family: "Sora Variable", sans-serif;
+  font-weight: 750;
+  font-size: clamp(20px, 2.5vw, 36px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: #294343;
+}
+.art-paper i {
+  position: absolute;
+  width: 69px;
+  height: 69px;
+  border: 16px solid #e9694b;
+  border-radius: 50%;
+  left: 22px;
+  bottom: 38px;
+}
+.art-paper small {
+  position: absolute;
+  bottom: 16px;
+  left: 22px;
+  color: #5a6960;
+  font-size: 9px;
+  letter-spacing: 0.2px;
+}
+.art-ball {
+  position: absolute;
+  right: 9%;
+  top: 27%;
+  width: 108px;
+  height: 108px;
+  background: #d6573f;
+  border-radius: 50%;
+  box-shadow: 14px 20px 20px #514a3733;
+  z-index: 3;
+}
+.art-ball::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  border: 1px solid #ed9a7f;
+}
+.art-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 15px;
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+  font-size: 7px;
+  color: #596258;
+}
+.art-landscape {
+  background: #d9e6e6;
+}
+.landscape-sun {
+  position: absolute;
+  top: 20%;
+  right: 18%;
+  width: 82px;
+  height: 82px;
+  background: #edab77;
+  border-radius: 50%;
+}
+.landscape-hill {
+  position: absolute;
+  width: 125%;
+  height: 220px;
+  border-radius: 50% 70% 0 0;
+  left: -5%;
+  bottom: -120px;
+  transform: rotate(-10deg);
+}
+.hill-back {
+  background: #668e85;
+  bottom: -56px;
+  left: 10%;
+  transform: rotate(-24deg);
+}
+.hill-front {
+  background: #315c53;
+  bottom: -99px;
+}
+.landscape-label {
+  position: absolute;
+  left: 28px;
+  top: 25px;
+  z-index: 2;
+  color: #294c48;
+  text-align: left;
+  font-family: "Sora Variable", sans-serif;
+  font-size: 28px;
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+.landscape-label em {
+  font-weight: 300;
+  font-style: normal;
+}

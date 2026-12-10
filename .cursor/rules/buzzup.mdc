@@ -1,0 +1,6 @@
+---
+description: Canonical BuzzUp project instructions and skill routing
+alwaysApply: true
+---
+
+Before planning or editing, read the repository-root AGENTS.md and follow its project rules. Read BUZZUP_PLAN_DE_PRODUCCION.md for the specification index. For specialized tasks read .agents/SKILLS.md and only the relevant SKILL.md. Keep canonical rules in AGENTS.md rather than duplicating them here. Verify the agent actually loaded the referenced files; a reference alone does not inline them in every tool.

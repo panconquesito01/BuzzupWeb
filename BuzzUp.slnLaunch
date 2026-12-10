@@ -1,0 +1,12 @@
+[
+  {
+    "Name": "BuzzUp - Iniciar todo",
+    "Projects": [
+      {
+        "Path": "src\\BuzzUp.Api\\BuzzUp.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      }
+    ]
+  }
+]

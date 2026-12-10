@@ -1,0 +1,6 @@
+@BuzzUp.Api_HostAddress = http://localhost:5281
+
+GET {{BuzzUp.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

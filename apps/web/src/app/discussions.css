@@ -1,0 +1,235 @@
+.comment-thread {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+  max-height: 48dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.comment-thread > h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0 0 18px;
+}
+.comment-node {
+  padding: 10px 0;
+  min-width: 0;
+}
+.comment-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+.comment-author {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.comment-author time,
+.comment-author small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.comment-body {
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 5px 0 8px;
+}
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.comment-actions button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.comment-actions .liked {
+  color: var(--danger);
+}
+.comment-children {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+  margin-left: 14px;
+}
+.comment-collapse {
+  font-size: 11px;
+  color: var(--blue);
+  margin-top: 8px;
+  padding: 5px 0;
+}
+.comment-removed {
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+  padding: 5px 0;
+}
+.comment-edit-actions {
+  display: flex;
+  gap: 10px;
+}
+.comment-composer {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 16px;
+}
+.comment-replying {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--blue);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+.comment-success {
+  font-size: 13px;
+  color: var(--blue);
+}
+.post-actions {
+  gap: 4px;
+  justify-content: space-between;
+}
+.post-actions > button,
+.post-actions > .share-menu {
+  min-width: 40px;
+  min-height: 40px;
+}
+.post-actions .save-action {
+  margin-left: 0;
+}
+.post-actions .is-reposted {
+  color: var(--blue);
+}
+.post-actions button svg {
+  transition:
+    transform 160ms var(--ease),
+    color 160ms ease;
+}
+.post-actions button:active svg {
+  transform: scale(0.88);
+}
+.post-actions .liked svg {
+  transform: scale(1.08);
+}
+.post-actions .liked:active svg {
+  transform: scale(0.88);
+}
+.share-menu {
+  position: relative;
+}
+.share-menu[open] {
+  z-index: 12;
+}
+.share-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  cursor: pointer;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.share-menu summary::-webkit-details-marker {
+  display: none;
+}
+.share-menu summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.share-options {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: -30px;
+  width: min(290px, calc(100vw - 44px));
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 36px #18243d20;
+  color: var(--ink);
+  text-align: left;
+}
+.share-options > strong {
+  font-size: 14px;
+}
+.share-options > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 7px 0 12px;
+}
+.share-options > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px !important;
+  font-size: 13px !important;
+}
+.share-options > label {
+  font-size: 12px;
+  display: block;
+  line-height: 1.6;
+}
+.share-options input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--canvas);
+  font-size: 12px;
+}
+.post-menu summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .comment-children {
+    padding-left: 9px;
+    margin-left: 7px;
+  }
+  .comment-actions {
+    gap: 10px;
+  }
+  .post-actions button {
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+  .post-actions > button,
+  .post-actions > .share-menu {
+    min-width: 36px;
+  }
+  .share-options {
+    right: -28px;
+  }
+}
+[data-input="keyboard"] .post-actions button svg {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-actions button svg {
+    transition: none;
+    transform: none !important;
+  }
+  .reels-list {
+    scroll-snap-type: none;
+  }
+}

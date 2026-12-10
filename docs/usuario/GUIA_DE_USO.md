@@ -1,0 +1,141 @@
+# Guía de uso de BuzzUp
+
+Actualizada: 8 de diciembre de 2026. Describe la versión local implementada, no todas las funciones del plan de producción. También hay ayuda rápida en español e inglés dentro de la web, en `/ayuda`.
+
+## Entrar por primera vez
+
+En el entorno local el navegador se abre cuando el sistema está preparado. Si no aparece o la página no carga, pide al responsable del entorno revisar el arranque; abrir repetidamente otra pestaña no inicia el sistema. Si acabas de recibir una corrección de desarrollo y todavía ves el aviso anterior, recarga la página del navegador.
+
+1. Abre BuzzUp y selecciona **Unirme a BuzzUp**. En móvil, abre **Entrar** y después **Crear cuenta**.
+2. Introduce nombres y apellidos reales, un usuario único, correo, contraseña y fecha de nacimiento. Debes declarar que eres mayor de 18 años y aceptar las normas.
+3. Usa entre 3 y 24 caracteres para el usuario: letras, números, puntos o guiones bajos; empieza y termina con letra o número. La contraseña admite entre 15 y 128 caracteres.
+4. Confirma tu correo antes de entrar. Con SMTP configurado, BuzzUp envía un enlace: revisa también spam y ábrelo en el mismo equipo si apunta a localhost. Caduca a las 24 horas. Si el entorno usa el modo Local de pruebas, el responsable facilita el enlace de la bandeja de desarrollo.
+5. Pulsa **Entrar** e introduce el correo y la contraseña.
+
+Si no recibes el correo, abre **Entrar → Reenviar confirmación**. Introduce tu dirección; puedes solicitar otro enlace pasado un minuto. Por privacidad, la respuesta no revela si existe una cuenta. Si ya está confirmada, entra con tu contraseña. Si el usuario está ocupado, elige otro; si el correo ya se usó, intenta entrar o reenviar en vez de crear otra cuenta.
+
+Si ya confirmaste el correo, Reenviar confirmación no genera otro mensaje. La pantalla ofrece Entrar y ¿Olvidaste tu contraseña?; para recuperar acceso a una cuenta confirmada usa esta última opción.
+
+Si continúa sin llegar, el responsable debe revisar la cola y la configuración SMTP. En Brevo, el error 525 requiere autorizar la IP de salida del servidor que envía el correo; no las IP de quienes visitan BuzzUp. Que el registro se acepte no garantiza que el proveedor haya entregado el mensaje. Un error de correo no elimina la cuenta creada.
+
+Las cuentas identificadas como muestras son ficticias y no tienen una contraseña para iniciar sesión. No son cuentas de demostración que debas usar.
+
+## Confirmar y recuperar el acceso
+
+El correo muestra la marca BuzzUp y un botón para confirmar. También incluye un enlace de texto por si el lector no muestra imágenes o botones. En la pantalla, pulsa **Confirmar mi cuenta**; después elige **Entrar a BuzzUp**. Confirmar el correo no inicia sesión automáticamente: usa la contraseña que elegiste al registrar tu cuenta.
+
+Un enlace incompleto o caducado ofrece solicitar otro desde el acceso. Un fallo de conexión permite reintentar la confirmación sin afirmar que el enlace está caducado.
+
+Si aparece un error de inicio de sesión, revisa el correo y usa el botón del ojo para comprobar la contraseña. No se eliminan espacios ni se modifica una contraseña automáticamente. Si Bloq Mayús está activo se muestra un aviso.
+
+Si no recuerdas la contraseña:
+
+1. Pulsa **¿Olvidaste tu contraseña?** en Entrar, o abre `/recover-password`.
+2. Introduce el correo de tu cuenta. La respuesta es genérica por privacidad; solo se envía recuperación a cuentas ya confirmadas. Para una cuenta pendiente, usa Reenviar confirmación.
+3. Abre el correo **Recupera el acceso a BuzzUp** y pulsa **Elegir nueva contraseña**. El enlace dura una hora y se usa una vez.
+4. Escribe y repite entre 15 y 128 caracteres. Guarda la nueva contraseña y vuelve a entrar. La anterior deja de funcionar y las sesiones anteriores se invalidan.
+
+Después de varios intentos incorrectos el acceso puede bloquearse temporalmente; espera o usa recuperación. Esta función no cambia nombres, correo ni username.
+
+## Orientarte en el feed
+
+| Control | Resultado |
+| --- | --- |
+| Para ti | Publicaciones públicas, de las más recientes a las anteriores. No hay algoritmo personalizado todavía. |
+| Siguiendo | Publicaciones de las personas que sigues. Requiere entrar. |
+| Guardados | Publicaciones que guardaste y que todavía puedes ver. Requiere entrar. |
+| Búsqueda | Busca en el texto de publicaciones y nombres de usuario. |
+| Temas | Limita el feed actual a Tecnología, Diseño, Cultura o Vida cotidiana; Todo elimina ese filtro. |
+| Actualizar publicaciones | Vuelve a consultar las publicaciones. |
+| Ver más publicaciones | Carga la siguiente página cuando existe. |
+
+La navegación lateral se compacta en pantallas intermedias. En móvil, las acciones principales aparecen en la barra inferior. Los paneles laterales se ocultan cuando no hay espacio para una lectura cómoda.
+
+Cambiar entre Para ti, Siguiendo y Guardados limpia la búsqueda y el tema anterior, tanto en escritorio como en móvil. Quitar una publicación de Guardados la retira de esa lista; si falla la escritura, vuelve a aparecer.
+
+## Elegir una vista
+
+Encima del feed hay dos botones: **Vista cómoda** da más altura a las ilustraciones; **Vista compacta** reduce esa altura y el espacio de las publicaciones. La elección permanece al recargar en el mismo navegador. No cambia el contenido ni sus permisos.
+
+El icono de luna/sol cambia el tema y el botón ES/EN cambia el idioma. Estas preferencias se recuerdan en este navegador. El idioma de una publicación depende de quien la escribió.
+
+## Publicar
+
+1. Entra y pulsa **Crear publicación**, el editor del feed o **Publicar** en la barra móvil.
+2. Escribe entre 1 y 10 000 caracteres. El texto, el tema y la audiencia se conservan como borrador local para tu cuenta mientras lo editas, si el navegador permite almacenamiento.
+3. Elige un tema y la audiencia: **Público** o **Seguidores**.
+4. Pulsa **Publicar** y espera la confirmación. Si es pública, se vuelve a Para ti sin filtros. Si es para seguidores, se abre directamente su conversación para que puedas verla y copiar su enlace.
+
+Una publicación para seguidores no aparece en el feed público. Su autor puede verla mediante su enlace mientras esté disponible. El borrador se guarda solo en este navegador: no se sincroniza entre dispositivos ni debe considerarse una copia de seguridad.
+
+Puedes adjuntar hasta cuatro imágenes JPEG/PNG/WebP (8 MB cada una) o un vídeo MP4/WebM (50 MB, hasta 3 minutos). Un vídeo de hasta 90 segundos puede publicarse como Reel. Elige si permites descargar los archivos; al desactivar esta opción se bloquea la descarga ofrecida por BuzzUp, pero no las capturas o copias realizadas fuera de ese control. Las ilustraciones antiguas siguen siendo muestras identificadas.
+
+## Interactuar
+
+- **Me gusta**: activa o desactiva el like. El contador responde inmediatamente.
+- **Guardar**: guarda una publicación para volver a ella; vuelve a pulsar para quitarla.
+- **Responder**: abre el diálogo de conversación. Si no has entrado, pulsa **Entrar para responder**; el acceso sustituye la ventana actual y al terminar o cancelar vuelves a la conversación. Con sesión iniciada puedes escribir hasta 3 000 caracteres; el borrador de respuesta se conserva al cerrar y reabrir durante esa sesión de la página, y se conserva entre visitas solo si autorizaste almacenamiento funcional.
+- **Copiar enlace**: copia una dirección que puedes abrir en otra pestaña. La persona que la reciba necesita los permisos correspondientes. Si el navegador no deja copiar, se abre la conversación.
+- **Seguir**: sigue al autor para encontrar sus publicaciones en Siguiendo. El mismo control pasa a **Siguiendo** y permite dejar de seguirlo.
+- **Más opciones → Retirar publicación**: disponible en tus publicaciones; requiere confirmar y deja la publicación fuera de circulación. No hay restauración en la interfaz actual.
+
+Likes y guardados son optimistas: se ven al pulsar, el botón evita duplicados mientras se confirma y, si falla la operación, vuelve al estado anterior con un mensaje. Un guardado no conserva acceso a una publicación retirada o que deje de estar disponible.
+
+Al cerrar una conversación mediante la X, Escape o Atrás, vuelves al feed conservando su posición. Los textos largos tienen **Leer más / Leer menos**.
+
+## Datos personales
+
+Abre **Mi perfil** para ver tu foto, portada, estadísticas y pestañas Todo, Fotos, Vídeos y Republicaciones. Pulsa los recuentos para ver seguidores o seguidos. **Editar perfil** permite cambiar tus datos, foto y portada; **Configuración** reúne ajustes y cuenta. La biografía admite hasta 280 caracteres.
+
+La opción **Mostrar mi nombre real en el perfil y las publicaciones** está desactivada por defecto. Si la activas, esos nombres serán públicos; si la desactivas, vuelve a mostrarse tu username. Correo y fecha de nacimiento no se publican. En esta entrega no se editan el username ni el correo desde el perfil.
+
+Registrar información real no equivale a comprobar identidad o edad. No hay insignias comprables, verificación documental ni verificación de edad operativa en esta versión.
+
+Para salir, abre Configuración → Cuenta y pulsa **Cerrar sesión**. Evita usar un navegador compartido para redactar información privada: los borradores locales permanecen hasta publicarlos o borrar los datos del sitio.
+
+Si falla el cierre de sesión, el perfil muestra el error y permite reintentar; no confirma una salida que el servidor no ha realizado. Si falla la carga de respuestas, la conversación muestra **Reintentar** en lugar de afirmar que todavía no hay respuestas.
+
+## Accesibilidad y ayuda
+
+Usa Tab y Shift+Tab para recorrer controles, Enter/Espacio para activarlos y Escape para cerrar diálogos. Al inicio hay un enlace **Saltar al contenido**. Los diálogos mantienen el foco dentro y lo devuelven al cerrar.
+
+Si activas reducir movimiento en tu sistema, BuzzUp elimina desplazamientos y transiciones. La interfaz mantiene el estado visible mediante texto, iconos y color.
+
+Si no cargan las publicaciones, pulsa Reintentar. Si una interacción muestra un error, revisa su estado antes de intentarla otra vez. Si una publicación no está disponible, su enlace puede haber perdido acceso o su autor puede haberla retirado.
+
+## Qué está pendiente
+
+Comunidades/clubs, suscripciones, mensajes privados, edición de publicaciones, bloqueo de usuarios, herramientas de moderación y controles reales de identidad/edad todavía no están disponibles. El contenido explícito/restringido permanece deshabilitado. Consulta las normas desde el enlace de la aplicación; no interpretes el plan futuro como una función activa.
+
+La base local conserva publicaciones e interacciones al reiniciar la web. Esta edición no está desplegada para uso público.
+
+
+## Carga de listas y paginación
+
+Al abrir un perfil, sus comentarios o Reels, la lista comienza automáticamente en la primera página. **Cargar más** aparece cuando hay otra página disponible. Si una lista falla después de actualizar la aplicación, vuelve a abrir esa sección y pulsa **Reintentar** si el problema continúa.
+
+
+## Ver y comentar archivos
+
+En escritorio, abre una publicación multimedia para ver el archivo a la izquierda y la conversación a la derecha. La lista de comentarios se desplaza de forma independiente y el editor permanece debajo. En móvil se distribuyen verticalmente. El menú principal sigue disponible en perfiles, ajustes, ayuda y Reels; cierra el visor para volver a usar la navegación de fondo.
+
+En el editor de comentarios, **Adjuntar imágenes o vídeo** permite elegir hasta cuatro imágenes o un vídeo. **GIF** abre un buscador de GIPHY: escribe una palabra, elige un resultado y publícalo con o sin texto. No abre el selector de archivos del dispositivo. La búsqueda y reproducción se cargan desde el proveedor externo. Puedes comentar solo con el archivo, añadir texto o responder a otra persona. Elige si permites descargar los archivos que tú adjuntas. Los GIF de catálogo muestran su atribución GIPHY; al eliminar un comentario deja de mostrarse su GIF en BuzzUp. El catálogo externo conserva sus propios archivos públicos.
+
+Los borradores pertenecen a tu cuenta, publicación y respuesta. Permanecen durante esta sesión de la página; solo se escriben en almacenamiento persistente del navegador si autorizaste la categoría funcional. No sustituyen una copia de seguridad.
+
+## Reels y reproducción
+
+Reels muestra un vídeo activo en un marco vertical 9:16. Puedes avanzar y retroceder con los botones, las teclas ↑/↓ o la rueda del ratón sobre el vídeo; en escritorio los comentarios se mantienen a la derecha. En móvil aparecen debajo, conservando el menú inferior. Un vídeo horizontal se adapta al marco sin deformarse. El vídeo se pausa o reanuda al tocarlo. Los controles flotantes de BuzzUp muestran reproducción en el centro y sonido/pantalla completa en una esquina, con una línea fina de progreso en el borde inferior. Al reproducir, los controles secundarios se ocultan tras 1,8 segundos sin actividad; mueve el puntero o usa Tab para recuperarlos. El sonido y el progreso siguen accesibles. Mientras están pausados, enfocados con teclado o arrastrando la barra, los controles permanecen visibles. Permiten pausar, retroceder o adelantar **10 segundos**, buscar un momento con la barra de progreso, activar sonido y solicitar pantalla completa si el navegador la admite. Las teclas ↑/↓ no cambian de reel mientras escribes o usas un selector/menú. La rueda sobre los comentarios desplaza esa conversación, sin cambiar de publicación.
+
+Los GIF no muestran barra de reproducción, sonido, saltos ni pantalla completa: solo un pequeño botón para pausar o reanudar su animación. Los vídeos adjuntos a comentarios usan los controles propios y no se reproducen automáticamente como el reel principal.
+
+Al activar o silenciar el sonido, tu elección se mantiene en los siguientes vídeos y al cambiar de sección durante esta visita. Si permitiste cookies funcionales, también se recuerda al recargar, mediante `buzzup-sound`, hasta 180 días. Si no, al recargar comienza en silencio. Si el navegador bloquea la reproducción con audio, pulsa **Reproducir con sonido**: la aplicación conserva tu elección. Al enfocar el reproductor puedes usar Espacio/K para reproducir, ←/→ para saltar 10 segundos, M para sonido y F para pantalla completa.
+
+Los vídeos se pausan al salir de pantalla o cambiar de pestaña. Si tu sistema reduce movimiento, Reels y GIF no se reproducen solos: usa Reproducir. El botón de tres puntos contiene opciones del archivo, incluida **Descargar archivo** cuando el autor lo permite. Guardar una publicación y descargar un archivo son acciones distintas.
+
+## Si un archivo no sube
+
+Comprueba formato y tamaño. La aplicación diferencia archivo no admitido, tamaño o resolución excesivos, preparación agotada, servicio no disponible y acuerdos pendientes. Si se solicitan acuerdos al cambiar foto/portada, revísalos en esa pantalla y continúa. El texto del borrador se conserva al fallar una carga. No reenvíes la publicación hasta que termine de prepararse el archivo.
+
+
+Si un vídeo ya se está reproduciendo y abres sus comentarios, el vídeo de fondo se pausa y el visor continúa desde ese momento. Al cerrar el visor, el vídeo del feed permanece pausado y conserva la posición alcanzada. Esto evita audio duplicado.

@@ -1,0 +1,245 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ImagePlus, X, Film } from "lucide-react";
+import { api, type Locale, type Media } from "@/lib/api";
+import { errorText } from "@/lib/copy";
+
+export function MediaUploader({
+  locale,
+  purpose = "Post",
+  media,
+  onChange,
+  onBusyChange,
+  max = 4,
+  disabled = false,
+  compact = false,
+}: {
+  locale: Locale;
+  purpose?: "Post" | "Avatar" | "Cover" | "Comment";
+  media: Media[];
+  onChange: (items: Media[]) => void;
+  onBusyChange: (busy: boolean) => void;
+  max?: number;
+  disabled?: boolean;
+  compact?: boolean;
+}) {
+  const en = locale === "en";
+  const [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  const input = useRef<HTMLInputElement>(null),
+    abort = useRef<AbortController | null>(null);
+  useEffect(() => () => abort.current?.abort(), []);
+  const stillOnly = purpose === "Avatar" || purpose === "Cover";
+  const full = media.length >= max || media.some((m) => m.kind !== "image");
+  async function select(files: FileList | null) {
+    if (!files?.length || busy || disabled) return;
+    const picked = [...files];
+    if (media.length + picked.length > max) {
+      setError(
+        en ? `Choose up to ${max} files.` : `Elige hasta ${max} archivos.`,
+      );
+      return;
+    }
+    const kinds = [
+      ...media.map((m) => m.kind),
+      ...picked.map((f) =>
+        f.type === "image/gif"
+          ? "gif"
+          : f.type.startsWith("video/")
+            ? "video"
+            : "image",
+      ),
+    ];
+    if (kinds.some((k) => k !== "image") && kinds.length > 1) {
+      setError(
+        en
+          ? "Choose up to four images, one video or one GIF."
+          : "Elige hasta cuatro imágenes, un vídeo o un GIF.",
+      );
+      return;
+    }
+    setBusy(true);
+    onBusyChange(true);
+    setError("");
+    abort.current = new AbortController();
+    const next = [...media];
+    try {
+      for (const file of picked) {
+        if (file.size > (file.type.startsWith("video/") ? 50 : 8) * 1024 * 1024)
+          throw new Error(
+            en
+              ? "This file is too large. Images/GIF: 8 MB; videos: 50 MB."
+              : "El archivo supera el tamaño permitido. Imágenes/GIF: 8 MB; vídeos: 50 MB.",
+          );
+        const data = new FormData();
+        data.set("file", file);
+        data.set("purpose", purpose);
+        data.set("alt", "");
+        const uploaded = await api<Media>("/media/uploads", {
+          method: "POST",
+          body: data,
+          signal: abort.current.signal,
+        });
+        next.push(uploaded);
+        onChange([...next]);
+      }
+    } catch (e) {
+      if (!abort.current.signal.aborted)
+        setError(
+          stillOnly &&
+            e &&
+            typeof e === "object" &&
+            "code" in e &&
+            e.code === "media_invalid"
+            ? en
+              ? "Choose a valid JPEG, PNG or WebP image, up to 8 MB."
+              : "Elige una imagen JPEG, PNG o WebP válida, de hasta 8 MB."
+            : e instanceof Error && !("code" in e)
+              ? e.message
+              : errorText(e, locale),
+        );
+    } finally {
+      setBusy(false);
+      onBusyChange(false);
+      if (input.current) input.current.value = "";
+    }
+  }
+  const blocked = busy || disabled || full;
+  const label =
+    purpose === "Avatar"
+      ? en
+        ? "Choose profile photo"
+        : "Elegir foto de perfil"
+      : purpose === "Cover"
+        ? en
+          ? "Choose cover photo"
+          : "Elegir portada"
+        : en
+          ? "Attach photos or video"
+          : "Adjuntar imágenes o vídeo";
+  return (
+    <div className={`media-uploader ${compact ? "upload-compact" : ""}`}>
+      <input
+        ref={input}
+        type="file"
+        className="sr-only"
+        accept={
+          stillOnly
+            ? "image/jpeg,image/png,image/webp"
+            : "image/jpeg,image/png,image/webp,video/mp4,video/webm"
+        }
+        multiple={max > 1}
+        disabled={blocked}
+        aria-label={
+          stillOnly
+            ? `${label} (${en ? "file" : "archivo"})`
+            : en
+              ? "Choose photos or video"
+              : "Elegir fotos o vídeo"
+        }
+        onChange={(e) => void select(e.target.files)}
+      />
+      {media.length > 0 && (
+        <div className="upload-preview-list">
+          {media.map((m, i) => (
+            <div className="upload-preview" key={m.id}>
+              <div>
+                {m.kind === "image" || m.posterUrl ? (
+                  <Image
+                    src={m.posterUrl ?? m.url}
+                    width={120}
+                    height={100}
+                    alt={m.alt || ""}
+                    unoptimized
+                  />
+                ) : (
+                  <Film size={24} />
+                )}
+                {m.kind !== "image" && (
+                  <span className="upload-kind">
+                    {m.kind === "gif" ? "GIF" : `${Math.round(m.duration)} s`}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="icon-button"
+                  disabled={busy || disabled}
+                  aria-label={en ? "Remove file" : "Quitar archivo"}
+                  onClick={() => onChange(media.filter((x) => x.id !== m.id))}
+                >
+                  <X size={15} />
+                </button>
+              </div>
+              {!stillOnly && (
+                <details className="upload-description">
+                  <summary>{en ? "Description" : "Descripción"}</summary>
+                  <label>
+                    {en ? "Describe this file" : "Describe este archivo"}
+                    <input
+                      value={m.alt}
+                      maxLength={500}
+                      disabled={busy || disabled}
+                      onChange={(e) =>
+                        onChange(
+                          media.map((x, j) =>
+                            j === i ? { ...x, alt: e.target.value } : x,
+                          ),
+                        )
+                      }
+                    />
+                  </label>
+                </details>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="upload-tools">
+        <button
+          type="button"
+          className={compact ? "attachment-button" : "button button-outline"}
+          title={label}
+          aria-label={label}
+          disabled={blocked}
+          onClick={() => input.current?.click()}
+        >
+          <ImagePlus size={19} />
+          {!compact &&
+            (busy
+              ? en
+                ? "Preparing your file…"
+                : "Preparando tu archivo…"
+              : stillOnly
+                ? en
+                  ? "Choose image"
+                  : "Elegir imagen"
+                : en
+                  ? "Add photos or video"
+                  : "Añadir fotos o vídeo")}
+        </button>
+        {busy && compact && (
+          <span role="status">
+            {en ? "Preparing file…" : "Preparando archivo…"}
+          </span>
+        )}
+      </div>
+      {!compact && (
+        <small>
+          {stillOnly
+            ? en
+              ? "JPEG, PNG or WebP · up to 8 MB"
+              : "JPEG, PNG o WebP · hasta 8 MB"
+            : en
+              ? "Up to 4 images (8 MB each) or 1 video (50 MB, 3 min). Reels: up to 90 s."
+              : "Hasta 4 imágenes (8 MB cada una) o 1 vídeo (50 MB, 3 min). Reels: hasta 90 s."}
+        </small>
+      )}
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

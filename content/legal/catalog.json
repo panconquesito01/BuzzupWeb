@@ -1,0 +1,822 @@
+{
+  "version": "2026-12-09.1-draft",
+  "status": "draft",
+  "updated": "2026-12-09",
+  "operator": {
+    "name": "David Steven Rivera Alfonso",
+    "kind": "natural-person",
+    "country": "Colombia",
+    "email": "davidrivera0712@gmail.com",
+    "municipality": null,
+    "address": null,
+    "phone": null
+  },
+  "pending": [
+    "Domicilio, dirección de notificación y teléfono públicos",
+    "Tabla de conservación y respaldos",
+    "Contratos de proveedores y transferencias internacionales",
+    "Revisión jurídica y disponibilidad por mercados",
+    "Capacidad y procedimiento de moderación y apelaciones"
+  ],
+  "documents": [
+    {
+      "slug": "terminos",
+      "title": {
+        "es": "Términos y condiciones de uso",
+        "en": "Terms of use"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Servicio y responsable",
+            "en": "Service and operator"
+          },
+          "text": {
+            "es": "BuzzUp es una red social en desarrollo operada por David Steven Rivera Alfonso, persona natural en Colombia. Canal: davidrivera0712@gmail.com. Esta edición local no acredita disponibilidad permanente ni un lanzamiento público.",
+            "en": "BuzzUp is a social network in development operated by David Steven Rivera Alfonso, a natural person in Colombia. Contact: davidrivera0712@gmail.com. This local edition does not establish continuous availability or public launch."
+          }
+        },
+        {
+          "heading": {
+            "es": "Cuenta y privacidad",
+            "en": "Account and privacy"
+          },
+          "text": {
+            "es": "El registro exige información real, usuario único, mayoría de edad declarada y confirmación del correo. La edad declarada no es verificación documental. Custodia tu contraseña y no suplantes a otras personas. El nombre real permanece oculto hasta que su titular decida mostrarlo.",
+            "en": "Registration requires accurate information, a unique username, declared adulthood and email confirmation. Declared age is not documentary verification. Protect your password and do not impersonate others. Real names stay hidden until their owner chooses to display them."
+          }
+        },
+        {
+          "heading": {
+            "es": "Contenido y derechos",
+            "en": "Content and rights"
+          },
+          "text": {
+            "es": "Conservas tus derechos sobre lo que publicas y autorizas el almacenamiento, procesamiento y distribución necesarios según su audiencia. Publica solo material propio o autorizado. Republicar referencia el original, sin transferir autoría ni ampliar su audiencia. Retirar una publicación limita su lectura; no borra por sí solo todas las copias.",
+            "en": "You keep rights to your content and permit storage, processing and distribution needed for its audience. Publish content you own or are authorized to share. Reposting references the original without transferring authorship or expanding its audience. Withdrawing a post restricts access; it does not itself erase every copy."
+          }
+        },
+        {
+          "heading": {
+            "es": "Audiencias y descargas",
+            "en": "Audiences and downloads"
+          },
+          "text": {
+            "es": "Guardar es una referencia privada en BuzzUp. Descargar un archivo es distinto y depende del permiso del autor. Desactivar esa función no recupera archivos ya obtenidos ni impide capturas. Una descarga no concede licencia comercial.",
+            "en": "Saving is a private BuzzUp bookmark. File downloads are different and depend on author permission. Disabling downloads cannot recall existing copies or prevent screenshots. Downloading grants no commercial license."
+          }
+        },
+        {
+          "heading": {
+            "es": "Restricciones y evolución",
+            "en": "Restrictions and changes"
+          },
+          "text": {
+            "es": "Se aplican las Normas de la comunidad. Las categorías adultas previstas requieren controles específicos y siguen deshabilitadas; no se autoriza explotación de menores, material íntimo no consentido, amenazas o fraude. Clubs, cobros, anuncios y verificación real requieren entregas y condiciones separadas. Los cambios materiales tendrán versión y aceptación cuando corresponda. Se preservan derechos legales irrenunciables.",
+            "en": "Community rules apply. Planned adult categories require specific safeguards and remain disabled; child exploitation, non-consensual intimate material, threats and fraud are prohibited. Clubs, billing, ads and actual verification need separate releases and terms. Material changes receive versions and acceptance where appropriate. Non-waivable legal rights remain protected."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacidad",
+      "title": {
+        "es": "Política de privacidad y tratamiento de datos personales",
+        "en": "Privacy and personal data policy"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Responsable y alcance",
+            "en": "Controller and scope"
+          },
+          "text": {
+            "es": "David Steven Rivera Alfonso, persona natural en Colombia, decide finalidades y medios del tratamiento. Canal público: davidrivera0712@gmail.com. Domicilio, dirección de notificación y teléfono públicos están pendientes; este borrador debe completarse antes de operar públicamente.",
+            "en": "David Steven Rivera Alfonso, a natural person in Colombia, determines processing purposes and means. Public contact: davidrivera0712@gmail.com. Public domicile, notification address and phone are pending; this draft must be completed before public operation."
+          }
+        },
+        {
+          "heading": {
+            "es": "Datos y finalidades",
+            "en": "Data and purposes"
+          },
+          "text": {
+            "es": "Se tratan correo, nombres, fecha de nacimiento declarada, usuario, contraseña protegida mediante hash, perfil, publicaciones, archivos, relaciones, comentarios, likes, guardados y acuerdos. Los datos técnicos permiten sesión, seguridad y diagnóstico. Se usan para administrar la cuenta, prestar las funciones solicitadas, enviar mensajes transaccionales y atender derechos. No se solicitan documentos ni biometría en esta entrega.",
+            "en": "Processing covers email, names, declared birth date, username, hashed password, profile, posts, files, relationships, comments, likes, bookmarks and agreements. Technical data supports sessions, security and diagnosis. Uses include account administration, requested features, transactional messages and rights handling. This release requests no documents or biometrics."
+          }
+        },
+        {
+          "heading": {
+            "es": "Visibilidad y elecciones",
+            "en": "Visibility and choices"
+          },
+          "text": {
+            "es": "Correo y fecha de nacimiento no aparecen en perfiles públicos ni listas. El nombre real es privado inicialmente. La foto y portada elegidas son públicas. Tú controlas biografía, audiencia y permiso de descarga; tus guardados son privados. Publicar permite que otras personas conozcan y eventualmente copien el contenido.",
+            "en": "Email and birth date do not appear in public profiles or lists. Real names start private. Chosen avatars and covers are public. You control bio, audience and download permission; bookmarks are private. Posting lets others view and potentially copy content."
+          }
+        },
+        {
+          "heading": {
+            "es": "Autorización informada",
+            "en": "Informed authorization"
+          },
+          "text": {
+            "es": "La autorización cubre las finalidades descritas; leer la política no equivale a consentir cualquier uso. Marketing y publicidad no se incluyen por defecto. No publiques datos sensibles de terceros sin legitimación. Las futuras garantías de edad, documentos, biometría y contenido sobre vida sexual requieren evaluación y consentimiento específicos; el registro no los autoriza automáticamente.",
+            "en": "Authorization covers the described purposes; reading the policy does not authorize every use. Marketing and advertising are not included by default. Do not publish others’ sensitive data without a lawful basis. Future age assurance, documents, biometrics and sexual-life content require specific assessment and consent; registration does not automatically authorize them."
+          }
+        },
+        {
+          "heading": {
+            "es": "Proveedores e internacionalidad",
+            "en": "Providers and international processing"
+          },
+          "text": {
+            "es": "Brevo recibe destinatario y contenido necesario para enviar correo SMTP; no se le envían las fotos o vídeos de publicaciones por esa función. Deben completarse contratos, países de procesamiento y evaluación de transferencias/transmisiones antes del lanzamiento. No se afirma que todos los datos permanezcan en Colombia. La oferta global requiere evaluar los mercados habilitados.",
+            "en": "Brevo receives recipient and necessary content for SMTP delivery; this function does not send post photos or videos to it. Contracts, processing countries and international transfer assessments must be completed before launch. We do not claim all data stays in Colombia. Global availability requires assessment of enabled markets."
+          }
+        },
+        {
+          "heading": {
+            "es": "Derechos y canales",
+            "en": "Rights and contact"
+          },
+          "text": {
+            "es": "Puedes solicitar acceso, actualización, rectificación, prueba de autorización e información sobre uso; también revocación o supresión cuando proceda. Escribe al canal público; se verificará legitimación proporcionalmente, sin pedir tu contraseña. Los trámites siguen los términos legales aplicables y las condiciones para acudir a la SIC.",
+            "en": "You may request access, updates, correction, proof of authorization and information on use, plus withdrawal or deletion where applicable. Contact the public channel; entitlement is verified proportionately without asking for your password. Requests follow applicable legal deadlines and prerequisites for approaching the SIC."
+          }
+        },
+        {
+          "heading": {
+            "es": "Conservación, seguridad y opcionales",
+            "en": "Retention, security and optional features"
+          },
+          "text": {
+            "es": "La conservación se vincula a finalidades y obligaciones; los plazos generales y respaldos deben aprobarse y automatizarse antes de operar públicamente. Retirar no equivale a borrar todas las copias. Se aplican controles de acceso sin prometer riesgo cero. No hay analítica o publicidad personalizada activa; rechazar tecnologías opcionales permite continuar con las funciones esenciales.",
+            "en": "Retention follows purposes and duties; general periods and backups must be approved and automated before public operation. Withdrawal does not erase every copy. Access controls apply without promising zero risk. Analytics and personalized advertising are not active; rejecting optional technologies leaves essential functions available."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "autorizacion-datos",
+      "title": {
+        "es": "Autorización de tratamiento de datos personales",
+        "en": "Personal data processing authorization"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Declaración y finalidades",
+            "en": "Declaration and purposes"
+          },
+          "text": {
+            "es": "Autorizo a David Steven Rivera Alfonso, responsable de BuzzUp, a tratar mis datos para administrar mi cuenta, prestar las funciones sociales solicitadas, enviar mensajes transaccionales, proteger el servicio y atender mis derechos según la política identificada en el registro.",
+            "en": "I authorize David Steven Rivera Alfonso, BuzzUp controller, to process my data for account administration, requested social features, transactional messages, service protection and rights handling under the policy identified at registration."
+          }
+        },
+        {
+          "heading": {
+            "es": "Límites y prueba",
+            "en": "Limits and evidence"
+          },
+          "text": {
+            "es": "Correo y fecha de nacimiento siguen privados; el nombre real solo se muestra si su titular lo elige. No se incluye autorización genérica de datos sensibles ni publicidad. Se registra versión, huella, idioma, fecha y declaraciones asociadas a la cuenta: esa evidencia no prueba lectura literal de cada palabra.",
+            "en": "Email and birth date remain private; real names appear only if their owner chooses. No blanket authorization for sensitive data or advertising is included. Version, digest, language, time and account declarations are recorded; this evidence does not prove literal reading of every word."
+          }
+        },
+        {
+          "heading": {
+            "es": "Solicitud de retiro",
+            "en": "Withdrawal requests"
+          },
+          "text": {
+            "es": "Puedes pedir prueba, revocación o supresión por davidrivera0712@gmail.com. Se verificará el alcance y se explicarán obligaciones que justifiquen conservar información. El retiro no elimina automáticamente la cuenta sin evaluar la solicitud correspondiente.",
+            "en": "You may request evidence, withdrawal or deletion at davidrivera0712@gmail.com. Scope is verified and duties justifying retention are explained. Withdrawal does not automatically erase the account without assessing the relevant request."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "aviso-privacidad",
+      "title": {
+        "es": "Aviso de privacidad",
+        "en": "Privacy notice"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Información esencial",
+            "en": "Essential information"
+          },
+          "text": {
+            "es": "Responsable: David Steven Rivera Alfonso, Colombia. Canal: davidrivera0712@gmail.com. Los datos permiten proporcionar tu cuenta, interacciones y seguridad. El nombre real comienza privado; publicar contenido es una elección separada.",
+            "en": "Controller: David Steven Rivera Alfonso, Colombia. Contact: davidrivera0712@gmail.com. Data supports your account, interactions and security. Real names start private; posting is a separate choice."
+          }
+        },
+        {
+          "heading": {
+            "es": "Derechos e información completa",
+            "en": "Rights and full information"
+          },
+          "text": {
+            "es": "Consulta la Política de privacidad y la Autorización de datos antes de registrarte. Puedes solicitar conocer, corregir, actualizar y suprimir según corresponda. Las opciones comerciales no son condición de acceso esencial. Nunca envíes tu contraseña al canal de atención.",
+            "en": "Read the privacy policy and data authorization before registering. You may request information, correction, updates and deletion where applicable. Commercial options are not conditions of essential access. Never send your password to support."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cookies",
+      "title": {
+        "es": "Política de cookies",
+        "en": "Cookie policy"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Cookies necesarias",
+            "en": "Necessary cookies"
+          },
+          "text": {
+            "es": "buzzup.session mantiene autenticación y buzzup.csrf protege solicitudes. buzzup-consent recuerda tu elección de privacidad hasta 180 días. Son técnicas del servicio y no se desactivan mediante categorías opcionales.",
+            "en": "buzzup.session maintains authentication and buzzup.csrf protects requests. buzzup-consent remembers privacy choices for up to 180 days. These technical cookies are not disabled through optional categories."
+          }
+        },
+        {
+          "heading": {
+            "es": "Funciones opcionales",
+            "en": "Optional functions"
+          },
+          "text": {
+            "es": "Con permiso, buzzup-theme, buzzup-locale, buzzup-density y buzzup-sound recuerdan apariencia, idioma, densidad y sonido hasta 180 días; los borradores de publicaciones pueden guardarse en ese navegador. Sin permiso no se promete conservar preferencias ni borradores al recargar. No se almacenan contraseñas en esos elementos.",
+            "en": "With permission, buzzup-theme, buzzup-locale, buzzup-density and buzzup-sound remember appearance, language, density and sound for up to 180 days; post drafts may be saved in that browser. Without permission, preferences and drafts are not promised to survive reloading. These items do not store passwords."
+          }
+        },
+        {
+          "heading": {
+            "es": "Analítica y publicidad",
+            "en": "Analytics and advertising"
+          },
+          "text": {
+            "es": "No hay analítica, etiquetas de publicidad ni medición opcional activadas. Esas categorías se muestran como no disponibles y permanecen apagadas. Añadir proveedores exige informar finalidad, datos y duración y revisar el consentimiento antes de cargarlos.",
+            "en": "Analytics, advertising tags and optional measurement are not active. Those categories are unavailable and remain off. Adding providers requires informing users about purposes, data and duration and reviewing consent before loading them."
+          }
+        },
+        {
+          "heading": {
+            "es": "Gestionar tu elección",
+            "en": "Managing choices"
+          },
+          "text": {
+            "es": "Puedes elegir solo necesarias, permitir opcionales disponibles o configurar. No se preseleccionan opcionales. Vuelve desde Preferencias de cookies para retirar permiso y borrar almacenamiento funcional. El navegador permite borrar cookies, lo que puede cerrar sesión y solicitar una nueva elección.",
+            "en": "Choose necessary-only, available optional features or configuration. Optional choices are not preselected. Reopen Cookie preferences to withdraw permission and remove functional storage. Browser controls can delete cookies, potentially signing you out and requiring a new choice."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "comunidad",
+      "title": {
+        "es": "Normas de la comunidad",
+        "en": "Community guidelines"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Respeto y autenticidad",
+            "en": "Respect and authenticity"
+          },
+          "text": {
+            "es": "No se permiten amenazas, acoso, ataques dirigidos, suplantación, fraude, spam ni difusión de información privada. El desacuerdo es válido; coordinar daño o manipular interacciones no lo es.",
+            "en": "Threats, harassment, targeted abuse, impersonation, fraud, spam and disclosure of private information are prohibited. Disagreement is valid; coordinated harm and manipulation are not."
+          }
+        },
+        {
+          "heading": {
+            "es": "Edad y consentimiento",
+            "en": "Age and consent"
+          },
+          "text": {
+            "es": "El servicio es para mayores de 18 años. Se prohíbe explotación de menores, material íntimo no consentido, coerción y evasión de límites mediante material sintético. Las categorías adultas previstas requieren controles separados y siguen deshabilitadas en esta versión.",
+            "en": "The service is for adults aged 18 and above. Child exploitation, non-consensual intimate material, coercion and synthetic material used to bypass restrictions are prohibited. Planned adult categories require separate controls and remain disabled in this version."
+          }
+        },
+        {
+          "heading": {
+            "es": "Derechos y avisos",
+            "en": "Rights and notices"
+          },
+          "text": {
+            "es": "Publica archivos propios o autorizados, respeta atribución y no reveles datos ajenos indebidamente. Reporta enlaces y contexto mínimo al responsable. No hay una cobertura de revisión permanente definida; no se promete una respuesta instantánea.",
+            "en": "Post files you own or are authorized to share, respect attribution and do not improperly disclose others’ data. Report links and minimal context to the operator. Continuous review coverage is not established; instant response is not promised."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "moderacion",
+      "title": {
+        "es": "Política de moderación de contenido",
+        "en": "Content moderation policy"
+      },
+      "classification": "operational",
+      "sections": [
+        {
+          "heading": {
+            "es": "Alcance y contexto",
+            "en": "Scope and context"
+          },
+          "text": {
+            "es": "Las normas se aplican a perfiles, archivos, publicaciones y comentarios. Se debe valorar gravedad, recurrencia, contexto y derechos afectados. No se promete revisión humana permanente ni decisiones finales totalmente automatizadas.",
+            "en": "Rules cover profiles, files, posts and comments. Severity, recurrence, context and affected rights should be considered. Continuous human review and fully automated final decisions are not promised."
+          }
+        },
+        {
+          "heading": {
+            "es": "Canal de aviso",
+            "en": "Notice channel"
+          },
+          "text": {
+            "es": "Contacta a davidrivera0712@gmail.com con URL, motivo y forma de respuesta. No reenvíes material íntimo o ilegal por correo; describe el caso y usa un canal adecuado para evidencia. Los riesgos urgentes o delitos deben atenderse también ante autoridades competentes.",
+            "en": "Contact davidrivera0712@gmail.com with URL, reason and response channel. Avoid emailing intimate or illegal material; describe the case and use an appropriate evidence channel. Urgent risks or crimes should also be addressed to competent authorities."
+          }
+        },
+        {
+          "heading": {
+            "es": "Medidas y garantías",
+            "en": "Measures and safeguards"
+          },
+          "text": {
+            "es": "El esquema previsto incluye advertencias, restricciones, retirada y medidas de cuenta proporcionadas. Las herramientas completas de suspensión y apelación siguen pendientes; su descripción no acredita un panel operativo. Deben comunicarse razones y vías de revisión sin revelar datos privados de denunciantes.",
+            "en": "The planned framework includes warnings, restrictions, removal and proportionate account measures. Full suspension and appeal tooling remains pending; describing it does not establish an operational console. Reasons and review routes should be communicated without exposing private reporter data."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "propiedad-intelectual",
+      "title": {
+        "es": "Política de propiedad intelectual y derechos de autor",
+        "en": "Intellectual property and copyright policy"
+      },
+      "classification": "operational",
+      "sections": [
+        {
+          "heading": {
+            "es": "Titularidad y uso",
+            "en": "Ownership and use"
+          },
+          "text": {
+            "es": "Conservas tus derechos. BuzzUp recibe permiso limitado para prestar las funciones elegidas, no la propiedad de cada publicación. Guardar, descargar o enlazar no autoriza infringir derechos ni retirar atribución.",
+            "en": "You retain your rights. BuzzUp receives limited permission for chosen features, not ownership of every post. Saving, downloading or linking does not authorize infringement or removal of attribution."
+          }
+        },
+        {
+          "heading": {
+            "es": "Reclamación",
+            "en": "Claims"
+          },
+          "text": {
+            "es": "Indica obra o derecho, URL precisa, explicación de legitimación y canal de respuesta al responsable. No publiques documentos personales ni envíes información innecesaria. La revisión puede requerir contexto y escuchar al autor según el procedimiento aplicable.",
+            "en": "Provide the work or right, precise URL, explanation of entitlement and response channel to the operator. Do not publish personal documents or send unnecessary information. Review may require context and hearing the author under the applicable process."
+          }
+        },
+        {
+          "heading": {
+            "es": "Límites",
+            "en": "Limits"
+          },
+          "text": {
+            "es": "Una reclamación no transfiere derechos ni sustituye decisiones de autoridades. Las medidas y eventuales controversias deben evaluarse bajo las normas aplicables; no se promete un sistema automático universal de retirada o resolución judicial.",
+            "en": "A claim does not transfer rights or replace authority decisions. Measures and disputes must be assessed under applicable rules; no universal automatic removal or judicial-resolution system is promised."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "menores",
+      "title": {
+        "es": "Política de protección de menores de edad",
+        "en": "Protection of minors policy"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Acceso adulto",
+            "en": "Adult access"
+          },
+          "text": {
+            "es": "No se ofrecen cuentas a menores de 18 años. La fecha declarada permite rechazar registros por debajo del umbral, pero no prueba identidad o edad. Habilitar categorías adultas exige garantías adicionales antes de distribución pública.",
+            "en": "Accounts are not offered to anyone under 18. Declared birth date supports rejecting registrations below that threshold but does not prove identity or age. Adult categories require additional safeguards before public distribution."
+          }
+        },
+        {
+          "heading": {
+            "es": "Prohibiciones",
+            "en": "Prohibitions"
+          },
+          "text": {
+            "es": "Se prohíbe explotación o sexualización de menores, grooming e intercambio de material relacionado, incluida recreación sintética orientada a evadir la restricción. No descargues o redistribuyas ese material para denunciarlo públicamente.",
+            "en": "Child exploitation or sexualization, grooming and exchange of related material are prohibited, including synthetic recreation intended to bypass restrictions. Do not download or redistribute such material to report it publicly."
+          }
+        },
+        {
+          "heading": {
+            "es": "Atención y minimización",
+            "en": "Response and minimization"
+          },
+          "text": {
+            "es": "Avisa al responsable con enlace y contexto mínimo, sin exponer datos del menor. Deben priorizarse sus derechos y las obligaciones ante autoridades. No se representa una verificación documental automatizada o atención permanente ya operativa.",
+            "en": "Notify the operator with a link and minimal context without exposing a minor’s data. Their rights and duties toward authorities take priority. Automated documentary verification or continuous response is not represented as operational."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "seguridad",
+      "title": {
+        "es": "Política de seguridad de la información",
+        "en": "Information security policy"
+      },
+      "classification": "operational",
+      "sections": [
+        {
+          "heading": {
+            "es": "Controles y responsabilidades",
+            "en": "Controls and responsibilities"
+          },
+          "text": {
+            "es": "Las contraseñas se verifican mediante hash; la sesión usa cookies HttpOnly y las mutaciones requieren CSRF. Los endpoints comprueban propiedad y audiencia. Los secretos de proveedores no están en el frontend. Los archivos se validan y procesan; eso no certifica un análisis antimalware completo.",
+            "en": "Passwords are checked using hashes; sessions use HttpOnly cookies and mutations require CSRF. Endpoints check ownership and audience. Provider secrets are excluded from the frontend. Files are validated and processed; this does not certify complete malware scanning."
+          }
+        },
+        {
+          "heading": {
+            "es": "Límites del entorno",
+            "en": "Environment limits"
+          },
+          "text": {
+            "es": "La edición local usa configuración de desarrollo. Un lanzamiento requiere HTTPS, gestión de secretos, respaldos probados, monitoreo y respuesta a incidentes. No se declara riesgo cero, certificación de seguridad ni cifrado de todos los datos en reposo.",
+            "en": "The local edition uses development configuration. Launch requires HTTPS, secret management, tested backups, monitoring and incident response. Zero risk, security certification and encryption of every stored datum are not claimed."
+          }
+        },
+        {
+          "heading": {
+            "es": "Reporte responsable",
+            "en": "Responsible reporting"
+          },
+          "text": {
+            "es": "Reporta fallos al responsable con reproducción mínima. No accedas a cuentas ajenas, extraigas bases o causes daño para demostrar una vulnerabilidad. El aviso no autoriza una investigación fuera de lo acordado.",
+            "en": "Report flaws with minimal reproduction details. Do not access others’ accounts, extract databases or cause damage to prove a vulnerability. Reporting does not authorize research beyond agreed scope."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "conservacion",
+      "title": {
+        "es": "Política de conservación y eliminación de datos",
+        "en": "Retention and deletion policy"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Criterios",
+            "en": "Criteria"
+          },
+          "text": {
+            "es": "La conservación responde a finalidades informadas, derechos y obligaciones aplicables. Retirar de una vista no es borrar todas las copias. Los periodos generales de cuentas, archivos y respaldos requieren inventario, aprobación y automatización antes del lanzamiento público.",
+            "en": "Retention follows informed purposes, rights and applicable duties. Removing something from a view does not erase every copy. General account, file and backup periods need inventory, approval and automation before public launch."
+          }
+        },
+        {
+          "heading": {
+            "es": "Comportamiento actual",
+            "en": "Current behavior"
+          },
+          "text": {
+            "es": "La confirmación caduca en 24 horas y la recuperación en una hora. El payload del envío se limpia al completar o caducar mientras el worker se ejecuta. Una publicación retirada queda fuera de lectura ordinaria; un comentario eliminado deja un marcador de hilo. No se promete borrado automático de cuentas o archivos huérfanos en esta entrega.",
+            "en": "Confirmation expires after 24 hours and recovery after one hour. Delivery payloads are cleared on completion or expiry while the worker runs. Withdrawn posts leave normal access; deleted comments leave thread markers. Automatic account or orphan-file erasure is not promised in this release."
+          }
+        },
+        {
+          "heading": {
+            "es": "Solicitudes y copias",
+            "en": "Requests and copies"
+          },
+          "text": {
+            "es": "Solicita supresión al canal del responsable. Se verificará legitimación y se explicarán excepciones o deberes de conservación. Copias ya descargadas por terceros pueden quedar fuera del control técnico de BuzzUp; eso no elimina los derechos u obligaciones de esas personas.",
+            "en": "Request deletion through the operator’s channel. Entitlement is checked and retention duties or exceptions explained. Copies already downloaded by others may be beyond BuzzUp technical control; this does not remove those persons’ rights or duties."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cuentas",
+      "title": {
+        "es": "Política de suspensión, eliminación y apelación de cuentas",
+        "en": "Account suspension, deletion and appeals policy"
+      },
+      "classification": "operational",
+      "sections": [
+        {
+          "heading": {
+            "es": "Protección del acceso",
+            "en": "Access protection"
+          },
+          "text": {
+            "es": "El bloqueo por intentos fallidos protege autenticación, no es una sanción de moderación ni elimina datos. La recuperación permite volver mediante prueba de control del correo; no debe alterarse una contraseña por solicitud no verificada.",
+            "en": "Failed-login lockout protects authentication; it is not moderation punishment or data deletion. Recovery proves email control; passwords must not change on unverified requests."
+          }
+        },
+        {
+          "heading": {
+            "es": "Cierre y eliminación",
+            "en": "Closure and deletion"
+          },
+          "text": {
+            "es": "Solicita cierre o supresión al responsable. Antes de medidas irreversibles deben verificarse legitimación y consecuencias. La eliminación automática completa de cuenta todavía no está disponible en la interfaz; debe tramitarse mediante el canal informado.",
+            "en": "Request closure or deletion from the operator. Entitlement and consequences must be checked before irreversible action. Complete automatic account deletion is not available in the interface and must use the stated channel."
+          }
+        },
+        {
+          "heading": {
+            "es": "Revisión de medidas",
+            "en": "Reviewing measures"
+          },
+          "text": {
+            "es": "Puedes cuestionar una decisión aportando cuenta, medida y motivo, sin compartir contraseñas. El procedimiento previsto exige proporcionalidad y revisión; cobertura, plazos operativos y herramientas completas están pendientes antes del lanzamiento.",
+            "en": "You may challenge a decision with account, measure and reason without sharing passwords. The planned process requires proportionality and review; coverage, operational timelines and complete tools remain pending before launch."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "aviso-legal",
+      "title": {
+        "es": "Aviso legal e identificación del responsable",
+        "en": "Legal notice and operator identification"
+      },
+      "classification": "core",
+      "sections": [
+        {
+          "heading": {
+            "es": "Identificación",
+            "en": "Identification"
+          },
+          "text": {
+            "es": "Proyecto: BuzzUp. Responsable: David Steven Rivera Alfonso, persona natural en Colombia. Correo público: davidrivera0712@gmail.com. No se presenta una empresa inexistente ni un identificador tributario no informado.",
+            "en": "Project: BuzzUp. Operator: David Steven Rivera Alfonso, a natural person in Colombia. Public email: davidrivera0712@gmail.com. No nonexistent company or unprovided tax identifier is represented."
+          }
+        },
+        {
+          "heading": {
+            "es": "Información pendiente",
+            "en": "Pending information"
+          },
+          "text": {
+            "es": "Domicilio municipal, dirección para notificaciones y teléfono públicos: pendientes. También deben definirse despliegue, mercados y proveedores finales. Este borrador no acredita haber cumplido todos los requisitos para una oferta pública.",
+            "en": "Public municipal domicile, notification address and telephone remain pending. Deployment, markets and final providers must also be defined. This draft does not establish that every requirement for public offering has been fulfilled."
+          }
+        },
+        {
+          "heading": {
+            "es": "Canales y versiones",
+            "en": "Channels and versions"
+          },
+          "text": {
+            "es": "El centro legal identifica versión y estado de los textos. El canal del responsable atiende privacidad, derechos y reclamaciones. Un enlace externo no implica que BuzzUp controle las políticas o decisiones del otro servicio.",
+            "en": "The legal center identifies text versions and status. The operator’s channel handles privacy, rights and claims. An external link does not mean BuzzUp controls another service’s policies or decisions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accesibilidad",
+      "title": {
+        "es": "Política de accesibilidad",
+        "en": "Accessibility policy"
+      },
+      "classification": "operational",
+      "sections": [
+        {
+          "heading": {
+            "es": "Compromiso y controles",
+            "en": "Commitment and controls"
+          },
+          "text": {
+            "es": "Se busca navegación por teclado, foco visible, legibilidad, controles con nombre y respeto a reducir movimiento. Las imágenes pueden tener descripción y los vídeos controles de reproducción. No se declara certificación completa WCAG ni compatibilidad universal verificada.",
+            "en": "Design aims for keyboard navigation, visible focus, readability, named controls and reduced-motion support. Images may have descriptions and videos expose playback controls. Full WCAG certification or universally verified compatibility is not claimed."
+          }
+        },
+        {
+          "heading": {
+            "es": "Contenido y limitaciones",
+            "en": "Content and limitations"
+          },
+          "text": {
+            "es": "Los autores deben describir imágenes y aportar contexto audiovisual. No hay subtítulos ni transcripciones automáticas. Las barreras conocidas y comprobaciones deben documentarse; una prueba puntual no equivale a una auditoría completa.",
+            "en": "Authors should describe images and provide audiovisual context. Automatic captions and transcripts are unavailable. Known barriers and checks must be documented; isolated testing is not a full audit."
+          }
+        },
+        {
+          "heading": {
+            "es": "Comunicar una barrera",
+            "en": "Reporting a barrier"
+          },
+          "text": {
+            "es": "Escribe al responsable con página, tarea, dispositivo y dificultad. No necesitas revelar un diagnóstico médico para informar el problema. Se evaluarán correcciones y alternativas razonables.",
+            "en": "Contact the operator with page, task, device and difficulty. A medical diagnosis is not required to report a problem. Corrections and reasonable alternatives will be assessed."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "publicidad",
+      "title": {
+        "es": "Política de publicidad y contenido patrocinado",
+        "en": "Advertising and sponsored content policy"
+      },
+      "classification": "conditional",
+      "sections": [
+        {
+          "heading": {
+            "es": "Estado actual",
+            "en": "Current status"
+          },
+          "text": {
+            "es": "No hay inserción de anuncios, segmentación personalizada ni plataforma publicitaria de BuzzUp activas. La aceptación de registro no autoriza de antemano proveedores o fines publicitarios no identificados.",
+            "en": "BuzzUp ad placement, personalized targeting and advertising platform are not active. Registration acceptance does not authorize unidentified advertising providers or purposes in advance."
+          }
+        },
+        {
+          "heading": {
+            "es": "Contenido comercial de usuarios",
+            "en": "User commercial content"
+          },
+          "text": {
+            "es": "Informa claramente una relación comercial o recomendación pagada. No se permite fraude, afirmaciones engañosas ni ocultar patrocinio. Publicar una oferta no significa que BuzzUp garantice al anunciante o gestione la transacción.",
+            "en": "Disclose commercial relationships and paid recommendations clearly. Fraud, misleading claims and hidden sponsorship are prohibited. Posting an offer does not mean BuzzUp guarantees an advertiser or handles the transaction."
+          }
+        },
+        {
+          "heading": {
+            "es": "Activación futura",
+            "en": "Future activation"
+          },
+          "text": {
+            "es": "Antes de habilitar publicidad deben definirse proveedores, finalidad, datos, controles, consentimiento y retirada. No se usará una autorización general como permiso para perfiles basados en datos sensibles. La publicidad personalizada no debe ser condición de acceso esencial.",
+            "en": "Before activation, define providers, purposes, data, safeguards, consent and withdrawal. General authorization will not substitute permission for sensitive-data profiles. Personalized advertising should not be a condition of essential access."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pagos",
+      "title": {
+        "es": "Política de pagos, suscripciones y reembolsos",
+        "en": "Payments, subscriptions and refunds policy"
+      },
+      "classification": "conditional",
+      "sections": [
+        {
+          "heading": {
+            "es": "Estado actual",
+            "en": "Current status"
+          },
+          "text": {
+            "es": "No se procesan pagos ni se cobran suscripciones en esta versión. La creación de clubs por suscripción es una capacidad prevista, todavía no activa. No envíes datos financieros a comentarios o correos para habilitar funciones.",
+            "en": "This version processes no payments or subscription charges. Subscription-based club creation is planned but inactive. Do not send financial data in comments or email to enable features."
+          }
+        },
+        {
+          "heading": {
+            "es": "Condiciones de contratación",
+            "en": "Purchase conditions"
+          },
+          "text": {
+            "es": "Antes de cobrar deberán informarse precio total, moneda, impuestos, periodo, renovación, capacidades, cancelación y proveedor. Pagar no verifica identidad, edad ni rol de moderación.",
+            "en": "Before charging, disclose total price, currency, taxes, period, renewal, capabilities, cancellation and provider. Payment does not verify identity, age or moderation status."
+          }
+        },
+        {
+          "heading": {
+            "es": "Derechos y devolución",
+            "en": "Rights and refunds"
+          },
+          "text": {
+            "es": "La reversión, retracto, reembolso y reclamación se definirán según el producto y normas aplicables. Este borrador no elimina derechos de consumidor ni establece plazos comerciales que todavía no han sido aprobados.",
+            "en": "Reversal, withdrawal, refunds and claims will be defined for the product and applicable rules. This draft does not waive consumer rights or set unapproved commercial timelines."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "inteligencia-artificial",
+      "title": {
+        "es": "Política de uso de inteligencia artificial",
+        "en": "Artificial intelligence use policy"
+      },
+      "classification": "conditional",
+      "sections": [
+        {
+          "heading": {
+            "es": "Estado actual",
+            "en": "Current status"
+          },
+          "text": {
+            "es": "No hay generación por IA, recomendaciones de modelos ni moderación con decisión final automática en esta entrega. Usar herramientas de IA en el desarrollo no implica enviar publicaciones privadas de usuarios a esos modelos.",
+            "en": "AI generation, model recommendations and automatic final moderation decisions are absent from this release. Using AI development tools does not imply sending private user posts to those models."
+          }
+        },
+        {
+          "heading": {
+            "es": "Material sintético",
+            "en": "Synthetic material"
+          },
+          "text": {
+            "es": "Quien publique material sintético debe respetar derechos, consentimiento y límites de contenido. Se prohíbe usar IA para suplantar, crear contenido íntimo no consentido, explotar menores o evadir normas.",
+            "en": "Synthetic-content publishers must respect rights, consent and content limits. AI may not support impersonation, non-consensual intimate material, child exploitation or bypassing rules."
+          }
+        },
+        {
+          "heading": {
+            "es": "Funciones futuras",
+            "en": "Future functions"
+          },
+          "text": {
+            "es": "Antes de activar una función se identificarán proveedor, datos transmitidos, finalidad, retención, entrenamiento y revisión humana. Publicar no se interpretará automáticamente como permiso para entrenar modelos con datos personales.",
+            "en": "Before activation, identify provider, transferred data, purposes, retention, training and human review. Publishing will not automatically imply permission to train models using personal data."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "transparencia",
+      "title": {
+        "es": "Política de transparencia",
+        "en": "Transparency policy"
+      },
+      "classification": "operational",
+      "sections": [
+        {
+          "heading": {
+            "es": "Información verificable",
+            "en": "Verifiable information"
+          },
+          "text": {
+            "es": "Se distinguen funciones activas, borradores y hoja de ruta. Las muestras son ficticias e identificadas. No se publican estadísticas inventadas de usuarios, verificaciones, reseñas o actividad.",
+            "en": "Active features, drafts and roadmap are distinguished. Samples are fictional and identified. User, verification, review and activity statistics are not fabricated."
+          }
+        },
+        {
+          "heading": {
+            "es": "Versiones y decisiones",
+            "en": "Versions and decisions"
+          },
+          "text": {
+            "es": "Los acuerdos tienen versión y evidencia de aceptación. Los cambios importantes deben explicar efecto y fecha. Las decisiones de moderación y revisión requieren trazabilidad cuando se activen, sin exponer datos privados de denunciantes.",
+            "en": "Agreements have versions and acceptance evidence. Important changes should explain effect and date. Moderation and review require traceability when activated without exposing private reporter data."
+          }
+        },
+        {
+          "heading": {
+            "es": "Informes y límites",
+            "en": "Reports and limits"
+          },
+          "text": {
+            "es": "Los futuros informes usarán cifras reales y criterios de agregación sobre avisos, medidas, apelaciones y solicitudes de autoridades. La edición local no se presenta como auditada, certificada o cubierta por moderación permanente.",
+            "en": "Future reports will use actual figures and aggregation criteria for notices, measures, appeals and authority requests. The local edition is not represented as audited, certified or continuously moderated."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ley 1581 de 2012",
+      "url": "https://normograma.dian.gov.co/dian/compilacion/docs/ley_1581_2012.htm"
+    },
+    {
+      "title": "Decreto 1074 de 2015",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76608"
+    },
+    {
+      "title": "GDPR: alcance territorial sujeto a evaluación",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "title": "EDPB: banners de cookies",
+      "url": "https://www.edpb.europa.eu/documents/task-force-report/report-of-the-work-undertaken-by-the-cookie-banner-taskforce_en"
+    }
+  ]
+}
+

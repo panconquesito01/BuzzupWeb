@@ -1,0 +1,82 @@
+# Multimedia y conversaciones
+
+Estado: desarrollo local, 9 de diciembre de 2026. Complementa la [arquitectura](ARQUITECTURA_Y_DESARROLLO.md) y la [guía de uso](../usuario/GUIA_DE_USO.md).
+
+## Responsabilidades
+
+- `MediaAsset` distingue imagen, vídeo y GIF normalizado; el propósito separa publicación, avatar, portada y comentario. `Reply` conserva revisión, borrado, presencia de medios y elección de descarga.
+- `MediaService` coordina procesamiento y persistencia mediante `IMediaFiles`/`IMediaAssetStore`. `LocalMediaFiles` inspecciona las firmas y metadatos y ejecuta FFmpeg/ffprobe sin shell, con argumentos separados, límites y cancelación. Los nombres aportados por clientes no se usan como rutas.
+- `ConversationUseCases` valida acceso a la publicación, propietario/propósito de cada adjunto, agrupación, profundidad, idempotencia y concurrencia. `ConversationStore` guarda comentario y vínculos en el mismo `SaveChanges`; la restricción única evita reutilizar un archivo en otros comentarios y el reintento compara los identificadores ordenados.
+- `MediaAssetStore` reevalúa audiencia, retirada de la publicación, borrado del comentario y permiso de descarga en cada lectura. Las proyecciones de comentarios eliminados no exponen identidad ni adjuntos. El propietario del archivo conserva acceso a su propio recurso pendiente.
+- En la web, `SitePreferences`, `PrimaryNavigation` y `RouteShell` comparten la navegación y preferencias. `Conversation` compone escenario y discusión; `ReelsPage` mantiene solo un vídeo/conversación activos; `MediaUploader`, `CommentComposer`, `MediaOptions` y `VideoPlayer` tienen responsabilidades independientes.
+
+## Carga y formatos
+
+`POST /api/v1/media/uploads` exige cuenta, acuerdos vigentes, CSRF y límite de frecuencia. La ruta Next de ese mismo nombre transmite multipart por streaming a la API con cookie y token CSRF, sin reconstruir archivos ni publicar el origen interno. Acota el flujo a 55 MB y devuelve un error específico si no puede alcanzar el servicio. La API mantiene la decisión de autorización y los límites individuales. El cliente conserva el borrador tras un fallo y evita enviar mientras termina la carga.
+
+Se admiten JPEG/PNG/WebP hasta 8 MB; vídeo MP4/WebM hasta 50 MB y 180 segundos; GIF locales de la entrega anterior hasta 8 MB y 15 segundos. Dimensiones de entrada: máximo 8192 por eje y 16 777 216 píxeles. La validación inspecciona bytes y metadatos: el MIME/extensión del navegador no concede confianza. Imágenes se normalizan a WebP (hasta 2048 por eje); vídeos a H.264/AAC MP4 (hasta 1280 por eje) con póster JPEG. Los GIF se normalizan a MP4 silencioso con bucle en el cliente; el contrato devuelve `kind: gif` para distinguirlos. Se retiran metadatos con FFmpeg. El resultado está limitado a 75 MB y se cancelan procesos propios al agotar su tiempo o cancelar el request.
+
+FFmpeg y ffprobe deben estar disponibles para el proceso que inicia Visual Studio, o configurados por rutas absolutas mediante `Media:FFmpeg` / `Media:FFprobe` en User Secrets. No guardar rutas personales ni credenciales SMTP en código. `media_processor_unavailable`, `media_processing_timeout`, `media_invalid`, `media_dimensions_invalid`, `media_too_large`, `video_duration_invalid` y `agreements_required` tienen mensajes ES/EN diferenciados; un rechazo de archivo o acuerdos no se presenta como un fallo de conexión.
+
+## Comentarios y entrega protegida
+
+`CreateComment` añade `mediaIds` (hasta cuatro imágenes o un vídeo/GIF) y `allowDownloads` (false por defecto). Se permite cuerpo vacío únicamente con medios validados. Los adjuntos deben pertenecer al actor y tener propósito Comment; no pueden emplearse como portada o medio de una publicación. Editar el cuerpo no sustituye sus archivos. La eliminación conserva un marcador para el hilo y revoca la entrega a otros lectores. Las descargas siguen la elección del autor del comentario y la audiencia de la publicación contenedora.
+
+`CommentMediaAttachments` agrega dos columnas booleanas con default false y la tabla de vínculos. Es aditiva: no reemplaza ni borra comentarios anteriores. En Development se aplica al reiniciar la API con la inicialización habitual. Lecturas y descargas se sirven por los endpoints protegidos `/media/{id}` y `/media/{id}/poster`, sin caché compartida; los MP4 admiten solicitudes Range.
+
+## Presentación y reproducción
+
+El visor de publicaciones divide multimedia y discusión en escritorio, conserva foco/Escape con Radix y se apila en móvil. Reels usa un marco 9:16 con ajuste contain, por lo que no distorsiona ni fuerza recortes. Solo se monta una conversación activa. La reproducción visible y el cambio de pestaña se controlan con IntersectionObserver/visibilitychange; reducir movimiento impide autoplay y mantiene la reproducción manual. Los controles propios permiten pausa, sonido, búsqueda y pantalla completa. Las opciones de archivo van en tres puntos; ocultar controles no sustituye la autorización del servidor.
+
+La proporción de referencia coincide con el formato vertical descrito en la [guía de Meta para Reels](https://business-auth.facebook.com/business/ads-guide/update/image/instagram-reels/outcome-engagement/post). El diseño de BuzzUp conserva su marca y sus propias decisiones de navegación.
+
+## Verificación y límites
+
+La suite usa PostgreSQL temporal y correo Local. Incluye procesamiento real de PNG/GIF/MP4, cargas por encima del antiguo límite general, Range, reintentos concurrentes, propósito/propietario incorrectos, acceso perdido al dejar de seguir, retirada y borrado. Las comprobaciones de navegador emplean una base temporal aislada y muestras no explícitas.
+
+Para un segundo servidor local, `BUZZUP_NEXT_DIST_DIR` permite una carpeta dedicada `.next-*`, y `API_ORIGIN` elige la API temporal. Las carpetas generadas están excluidas de Git/lint/formato. No apuntar distDir a una carpeta con datos ajenos. No detener el Next de Visual Studio para ejecutar verificaciones aisladas.
+
+GIPHY está integrado como catálogo de GIF. No hay CDN propio, escalado adaptativo, antivirus, moderación automatizada ni limpieza periódica de cargas abandonadas. Las condiciones de operación pública del proveedor y la retención efectiva siguen pendientes. La API sigue rechazando Production y las categorías restringidas permanecen deshabilitadas. La autorización de descarga no evita capturas o copias una vez que alguien puede visualizar un archivo.
+
+
+## Buscador GIPHY
+
+El botón GIF abre un selector con tendencias, búsqueda de hasta 50 caracteres, carga adicional, cancelación de consultas anteriores, estados de error y atribución. Ya no abre un archivo del dispositivo. Se admite un GIF de catálogo o adjuntos locales en el mismo comentario. La búsqueda y las rendiciones se consultan directamente desde el navegador, siguiendo la [guía de API](https://developers.giphy.com/docs/api/quick-start-guide/). No se descargan ni copian archivos GIPHY a la carpeta de medios ni se persisten respuestas/URLs del proveedor en los borradores.
+
+`CreateComment.GifId` es un identificador alfanumérico limitado a 100 caracteres. `IGifCatalog` valida la publicación; `GiphyCatalog` comprueba metadatos frescos por ID y acepta únicamente tipo gif con rating g/pg. Esta comprobación es independiente de la búsqueda del cliente y no devuelve su respuesta ni sus URLs. Tiene tiempo acotado, tamaño limitado y redirecciones deshabilitadas. Los logs de ese HttpClient se retiran para evitar URLs con claves. Un reintento ya publicado no depende de que el proveedor siga disponible. Un comentario eliminado omite su GifId.
+
+La migración `CatalogGifComments` añade solo una columna nullable a Replies. Los GIF subidos en la entrega anterior siguen siendo archivos locales existentes; el nuevo selector utiliza exclusivamente IDs de catálogo. `CatalogGif` vuelve a consultar el ID para mostrar una rendición fresca y valida los dominios HTTPS permitidos; una respuesta ausente o por encima del rating permitido no se representa.
+
+Configuración local (no guardar la clave real en Git):
+
+```powershell
+dotnet user-secrets set "Gifs:Giphy:WebApiKey" "<CLAVE_API_WEB>" --id BuzzUp.Api-local-development
+```
+
+Usar una clave de **API para Web/JavaScript**, no una clave de SDK React Native. Esta es una clave de cliente Web y por diseño llega al navegador mediante `/api/v1/gifs/config`; no es una credencial de autenticación de BuzzUp y no debe reutilizarse como secreto de servidor. SMTP y otras credenciales privadas nunca se incluyen en ese contrato. La clave entregada por el propietario ya quedó configurada en este equipo. Reiniciar la API al cambiarla; no requiere incorporarla al bundle. Cuotas y aprobación de producción se revisan con GIPHY por separado.
+
+## Un solo reproductor principal
+
+`playback-coordinator.ts` coordina por `data-media-id`, sin estado mutable de usuarios en el servidor. Al abrir un Sheet, pausa los reproductores externos y transfiere tiempo, silencio y volumen al mismo medio del visor cuando sus metadatos están disponibles. Un diálogo abierto bloquea reanudaciones por IntersectionObserver de los vídeos que quedan detrás. Un nuevo vídeo principal pausa los demás; distintos GIF silenciosos pueden animarse dentro de la conversación. Al cerrar, el vídeo del visor se pausa y su posición vuelve al preview, que no se reproduce automáticamente. Los callbacks de carga verifican que el visor siga abierto antes de reproducir.
+
+
+## Controles y navegación de Reels
+
+`VideoPlayer` administra el elemento multimedia y la reproducción; `VideoControls` presenta controles comunes de BuzzUp en feed, visor, adjuntos y Reels. Ninguno usa controles nativos. Los saltos de ±10 segundos se limitan a 0/duración; la barra usa un input range accesible y estilizado. Pantalla completa refleja `fullscreenchange`; Espacio/K, ←/→, M y F actúan cuando el propio reproductor tiene foco, sin capturar controles de formulario.
+
+El modo Reels es una propiedad explícita desde `Conversation` hacia la galería del escenario. No se hereda por contexto: los GIF y vídeos de los comentarios no reciben controles ni autoplay de Reels. Los GIF permanecen silenciados y solo ofrecen pausa/reanudación de la animación. `playback-coordinator` sigue impidiendo dos vídeos principales simultáneos.
+
+`useReelNavigation` gestiona teclado de la página y rueda no pasiva sobre el escenario. Acumula deltas pequeños y consume una sola navegación por gesto hasta una pausa de 180 ms. Ignora desplazamiento horizontal, zoom y modificadores; no cambia de post al desplazar comentarios, escribir, ajustar rangos, abrir un menú/diálogo ni usar pantalla completa. El bloqueo síncrono evita paginaciones concurrentes. La conversación conserva su borrador por ID. Dentro de conversaciones hay una sola zona de scroll: el hilo interior no tiene límite/scroll propios.
+
+`PlaybackPreferencesProvider` vive en el layout persistente y comparte silencio/sonido entre reproductores; no comparte datos entre peticiones de servidor. La preferencia inicial procede de `serverPreferences` y se hidrata con el mismo valor. `buzzup-sound=on|off` se escribe solo con consentimiento funcional, hasta 180 días, y se elimina al retirarlo. Sin permiso, la elección dura la visita con navegación cliente. No se cambia la preferencia para sortear un bloqueo de autoplay: se ofrece reproducción manual con sonido. El movimiento reducido continúa impidiendo autoplay y permite reproducir manualmente.
+
+La revisión del catálogo legal `2026-12-09.1-draft` documenta la cookie funcional de sonido. El mecanismo existente exige recibo vigente por versión/hash; las cuentas anteriores pueden necesitar revisar los acuerdos en Configuración al reiniciar la API. No se alteran los recibos históricos.
+
+
+### Composición social del reproductor
+
+`VideoControls` abandona la fila inferior de botones: reproducción/pausa central con saltos laterales, sonido flotante, pantalla completa secundaria y progreso blanco de 2 px en el borde. El thumb aparece al interactuar con el rango. Los adjuntos cortos de comentarios tienen un ajuste compacto que evita superponer controles.
+
+`useVideoControls` separa la visibilidad de la lógica multimedia. La inactividad de 1800 ms oculta los controles secundarios durante reproducción, dejando sonido y progreso; puntero/teclado los recuperan. Pausa, foco de teclado y arrastre mantienen la interfaz visible. El foco dejado por un clic de ratón no bloquea la ocultación; pointerup/cancel de ventana libera el estado de arrastre, incluso si termina fuera. Los temporizadores y listeners se limpian al desmontar. Opacidad 160 ms con `--ease`; sin transición con teclado ni movimiento reducido.
+
+Referencias consultadas: [controles documentados por TikTok](https://developers.tiktok.com/docs/en/embed-player) y [separación de pausa/sonido en Reels](https://www.socialmediatoday.com/news/instagram-adds-ability-to-pause-reels-with-a-single-tap/815150/). La composición y el reproductor son propios de BuzzUp; no se embeben esas plataformas.

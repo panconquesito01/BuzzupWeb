@@ -1,0 +1,227 @@
+:root {
+  --canvas: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #18243d;
+  --muted: #626f85;
+  --line: #e3e8f1;
+  --soft: #edf1f9;
+  --accent: #3455f5;
+  --accent-soft: #eaf0ff;
+  --yellow: #ffe082;
+  --mint: #d8f3e9;
+  --coral: var(--accent);
+  --coral-soft: var(--accent-soft);
+  --blue: #2948d4;
+  --danger: #bb384f;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --canvas: #101522;
+  --surface: #191f30;
+  --ink: #eef2ff;
+  --muted: #a4b0ca;
+  --line: #30394f;
+  --soft: #242d43;
+  --accent: #8a9fff;
+  --accent-soft: #263559;
+  --blue: #a7b8ff;
+  --danger: #ffa3ae;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Source Sans 3 Variable", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 120ms var(--ease);
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+::selection {
+  background: #dbe2ff;
+  color: #18243d;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: -70px;
+  left: 20px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+.skip-link:focus {
+  top: 10px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.button-coral {
+  background: #3455f5;
+  color: white;
+  box-shadow: 0 4px 12px #3455f51a;
+}
+.button-ink {
+  background: var(--ink);
+  color: var(--surface);
+}
+.button-outline {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.button-small {
+  min-height: 40px;
+  padding: 8px 17px;
+  font-size: 14px;
+}
+.icon-button {
+  background: transparent;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+  padding: 9px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  font-family: "Sora Variable", sans-serif;
+  font-size: 25px;
+  font-weight: 760;
+  letter-spacing: -1.5px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+.brand-up {
+  color: var(--blue);
+  font-weight: 650;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  font-family: "Sora Variable", sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+}
+.avatar.small {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+  font-size: 10px;
+}
+.avatar.large {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  font-size: 20px;
+}
+.avatar.rose {
+  background: #f3dce6;
+  color: #70455c;
+}
+.avatar.ocean {
+  background: #dce5ff;
+  color: #3853a0;
+}
+.avatar.sage {
+  background: #ddede5;
+  color: #3b6655;
+}
+.avatar.peach {
+  background: #f9e6ce;
+  color: #785739;
+}
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover,
+  .button-outline:hover {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .button-coral:hover {
+    background: #2745d8;
+  }
+  .button-ink:hover {
+    opacity: 0.9;
+  }
+}

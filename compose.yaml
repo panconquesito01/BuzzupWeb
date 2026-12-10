@@ -1,0 +1,17 @@
+name: buzzup-local
+services:
+  postgres:
+    image: postgres:17.7-alpine
+    ports: ["127.0.0.1:54329:5432"]
+    environment:
+      POSTGRES_DB: buzzup
+      POSTGRES_USER: buzzup
+      POSTGRES_PASSWORD: buzzup_local_only
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buzzup -d buzzup"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  postgres-data:
