@@ -146,22 +146,19 @@
   margin-top: 12px;
 }
 .popular-gif-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-height: 320px;
-  overflow: auto;
+  max-width: 660px;
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+  scrollbar-width: thin;
 }
-.popular-gif-grid .catalog-gif {
-  max-width: 100%;
-}
-.popular-gif-grid button {
-  border: 1px solid var(--line);
-  background: var(--soft);
-  color: var(--ink);
-  width: 100%;
-  padding: 8px;
-  border-radius: 8px;
+.popular-giphy-attribution {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--muted);
 }
 .compose-selected-gif {
   max-width: 300px;

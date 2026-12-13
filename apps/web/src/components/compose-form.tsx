@@ -195,6 +195,7 @@ export function ComposeForm({
         />
         <div className="compose-gif-tools">
           <GifPicker
+            compact={false}
             locale={locale}
             disabled={disabled || !!draft.media.length}
             onSelect={(gifId) =>

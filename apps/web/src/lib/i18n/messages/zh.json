@@ -590,5 +590,18 @@
   "Open GIF and comments": "打开 GIF 和评论",
   "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "打开照片或 GIF，即可放大查看并阅读评论。使用箭头或缩略图浏览帖子的文件；在手机上可以横向滑动。浏览时会保留您的回复草稿。",
   "Back to post": "返回帖子",
-  "Attachments in comments use the same viewer. Choose Back to post to return.": "评论附件使用同一个查看器。选择返回帖子即可返回。"
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "评论附件使用同一个查看器。选择返回帖子即可返回。",
+  "Clear search": "清空搜索",
+  "GIF results": "GIF 搜索结果",
+  "Loading GIF search…": "正在准备 GIF 搜索…",
+  "A GIF for every moment": "每个时刻都有合适的 GIF",
+  "Search for a reaction or try an idea below.": "搜索一种反应，或试试下面的建议。",
+  "{0} GIFs loaded": "已加载 {0} 个 GIF",
+  "Happy": "开心",
+  "Applause": "鼓掌",
+  "Thanks": "谢谢",
+  "Surprised": "惊讶",
+  "Love": "爱",
+  "Funny": "搞笑",
+  "Search for a reaction, scroll through the results and choose a GIF. Load more keeps your place. Escape closes the GIF picker without closing your post or reply.": "搜索一种反应，滚动浏览结果并选择 GIF。加载更多时会保留您的位置。按 Escape 可关闭 GIF 选择器，而不会关闭帖子或回复。"
 }

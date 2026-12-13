@@ -62,6 +62,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E68
 		apps\web\src\app\controls.css = apps\web\src\app\controls.css
 		apps\web\src\app\not-found.tsx = apps\web\src\app\not-found.tsx
 		apps\web\src\app\media-viewer.css = apps\web\src\app\media-viewer.css
+		apps\web\src\app\gif-picker.css = apps\web\src\app\gif-picker.css
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
@@ -269,6 +270,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "gifs", "gifs", "{78986F7A-1
 	ProjectSection(SolutionItems) = preProject
 		apps\web\src\components\gifs\catalog-gif.tsx = apps\web\src\components\gifs\catalog-gif.tsx
 		apps\web\src\components\gifs\gif-picker.tsx = apps\web\src\components\gifs\gif-picker.tsx
+		apps\web\src\components\gifs\gif-results.tsx = apps\web\src\components\gifs\gif-results.tsx
+		apps\web\src\components\gifs\use-gif-search.ts = apps\web\src\components\gifs\use-gif-search.ts
+		apps\web\src\components\gifs\use-catalog-gifs.ts = apps\web\src\components\gifs\use-catalog-gifs.ts
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "security", "security", "{A819F69A-3B02-5191-8658-07A48C638A0C}"

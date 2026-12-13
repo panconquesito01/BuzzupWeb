@@ -590,5 +590,18 @@
   "Open GIF and comments": "Ouvrir le GIF et les commentaires",
   "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "Ouvrez une photo ou un GIF pour l’agrandir avec les commentaires. Utilisez les flèches ou les miniatures pour parcourir la publication ; sur téléphone, balayez horizontalement. Le brouillon de votre réponse est conservé.",
   "Back to post": "Revenir à la publication",
-  "Attachments in comments use the same viewer. Choose Back to post to return.": "Les pièces jointes des commentaires utilisent la même visionneuse. Choisissez Revenir à la publication pour retourner aux fichiers d’origine."
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "Les pièces jointes des commentaires utilisent la même visionneuse. Choisissez Revenir à la publication pour retourner aux fichiers d’origine.",
+  "Clear search": "Effacer la recherche",
+  "GIF results": "Résultats GIF",
+  "Loading GIF search…": "Préparation de la recherche de GIF…",
+  "A GIF for every moment": "Un GIF pour chaque moment",
+  "Search for a reaction or try an idea below.": "Cherchez une réaction ou essayez une idée ci-dessous.",
+  "{0} GIFs loaded": "{0} GIF chargés",
+  "Happy": "Heureux",
+  "Applause": "Applaudissements",
+  "Thanks": "Merci",
+  "Surprised": "Surprise",
+  "Love": "Amour",
+  "Funny": "Drôle",
+  "Search for a reaction, scroll through the results and choose a GIF. Load more keeps your place. Escape closes the GIF picker without closing your post or reply.": "Cherchez une réaction, parcourez les résultats et choisissez un GIF. Charger plus conserve votre position. Échap ferme le sélecteur de GIF sans fermer votre publication ou votre réponse."
 }

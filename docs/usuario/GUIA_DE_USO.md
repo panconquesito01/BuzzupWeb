@@ -204,3 +204,11 @@ Pulsa una imagen o un GIF de una publicación para abrir el visor. Se muestra ex
 El GIF conserva un botón de pausa independiente en su esquina. Cierra el visor con la X o Escape para volver al archivo original. Iniciar sesión para responder reemplaza temporalmente el visor y, al regresar, conserva el archivo seleccionado.
 
 Las imágenes y los GIF de los comentarios también se amplían en el mismo visor. Usa **Volver a la publicación** para recuperar los archivos originales; no se abre una segunda ventana.
+
+## Buscar y elegir GIF
+
+Pulsa **Buscar GIF** en la publicación o el botón **GIF** al comentar. Escribe una palabra o usa las sugerencias de reacciones. El panel permite desplazarse con rueda del ratón o gesto vertical del teléfono; la búsqueda permanece visible. **Ver más** añade resultados conservando los anteriores. Si falla una carga, puedes **Reintentar** sin perderlos.
+
+Pasa el cursor o enfoca un resultado con el teclado para ver su animación silenciosa. Con movimiento reducido se muestran imágenes estáticas. Pulsa el GIF elegido para adjuntarlo al borrador. La X, Escape o un clic fuera del selector vuelven al editor/comentario sin cerrarlo ni borrar el texto. **GIF populares en BuzzUp** mantiene las tendencias de uso de la plataforma como opción independiente.
+
+En **GIF populares en BuzzUp** solo aparecen miniaturas seleccionables, sin botones de reproducción ni «Usar GIF». Haz clic en una miniatura o enfócala y pulsa Enter para adjuntarla. Puedes previsualizar la animación pasando el cursor o con el foco; se respeta la preferencia de movimiento reducido.

@@ -590,5 +590,18 @@
   "Open GIF and comments": "Открыть GIF и комментарии",
   "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "Откройте фото или GIF, чтобы увеличить его и увидеть комментарии. Переключайте файлы стрелками или миниатюрами; на телефоне проводите по изображению вбок. Черновик ответа сохраняется при просмотре.",
   "Back to post": "Вернуться к публикации",
-  "Attachments in comments use the same viewer. Choose Back to post to return.": "Вложения комментариев открываются в том же окне. Выберите «Вернуться к публикации», чтобы вернуться к её файлам."
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "Вложения комментариев открываются в том же окне. Выберите «Вернуться к публикации», чтобы вернуться к её файлам.",
+  "Clear search": "Очистить поиск",
+  "GIF results": "Результаты поиска GIF",
+  "Loading GIF search…": "Подготовка поиска GIF…",
+  "A GIF for every moment": "GIF на любой случай",
+  "Search for a reaction or try an idea below.": "Найдите реакцию или попробуйте одну из идей ниже.",
+  "{0} GIFs loaded": "Загружено GIF: {0}",
+  "Happy": "Радость",
+  "Applause": "Аплодисменты",
+  "Thanks": "Спасибо",
+  "Surprised": "Удивление",
+  "Love": "Любовь",
+  "Funny": "Смешно",
+  "Search for a reaction, scroll through the results and choose a GIF. Load more keeps your place. Escape closes the GIF picker without closing your post or reply.": "Найдите реакцию, прокрутите результаты и выберите GIF. Загрузка дополнительных результатов сохраняет позицию. Escape закрывает выбор GIF, не закрывая публикацию или ответ."
 }

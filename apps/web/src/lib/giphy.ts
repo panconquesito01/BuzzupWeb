@@ -120,7 +120,8 @@ export async function searchGifs(
   locale: Locale,
   signal: AbortSignal,
 ) {
-  if (!query.trim()) return { items: [] as CatalogGif[], more: false };
+  if (!query.trim())
+    return { items: [] as CatalogGif[], more: false, nextOffset: 0 };
   const params = new URLSearchParams({ limit: "24", offset: String(offset) });
   if (query) {
     params.set("q", query);
@@ -136,6 +137,7 @@ export async function searchGifs(
   ).filter((gif): gif is CatalogGif => !!gif);
   return {
     items,
+    nextOffset: offset + response.data.length,
     more:
       response.data.length > 0 &&
       offset + response.data.length <

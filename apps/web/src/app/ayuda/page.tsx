@@ -176,6 +176,16 @@ export default function HelpPage() {
           "Los adjuntos de los comentarios usan el mismo visor. Elige Volver a la publicación para regresar.",
         )}
       </p>
+      <section>
+        <h2>{message(locale, "Find a GIF", "Busca un GIF")}</h2>
+        <p>
+          {message(
+            locale,
+            "Search for a reaction, scroll through the results and choose a GIF. Load more keeps your place. Escape closes the GIF picker without closing your post or reply.",
+            "Busca una reacción, desplázate por los resultados y elige un GIF. Ver más conserva tu posición. Escape cierra el selector de GIF sin cerrar tu publicación o respuesta.",
+          )}
+        </p>
+      </section>
       <div className="help-actions">
         <Link className="button button-coral" href="/">
           {message(locale, "Back to BuzzUp", "Volver a BuzzUp")}

@@ -222,3 +222,11 @@
   outline: 2px solid #b3c2ff;
   outline-offset: 2px;
 }
+
+@media (max-width: 650px) {
+  .dialog-content.dialog-media {
+    left: 0;
+    right: auto;
+    transform: none;
+  }
+}

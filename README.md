@@ -141,3 +141,5 @@ Editor de publicación ampliado y desplegables unificados: consulta [sistema vis
 Correcciones de interacción: Guardar cambios del perfil guarda también los acuerdos pendientes seleccionados; Configuración muestra sus aceptaciones. Los GIF publicados respetan tamaño/proporción de origen dentro de la pantalla, la descripción precede a los medios y Compartir permite republicar contenido público o compartir el enlace de un perfil. Detalle en las guías de [perfiles](docs/tecnica/PERFILES_Y_SEGURIDAD.md) y [multimedia](docs/tecnica/MULTIMEDIA_Y_CONVERSACIONES.md).
 
 Visor ampliado: pulsar una imagen/GIF abre el archivo elegido con comentarios; galerías con flechas, miniaturas, teclado y deslizamiento móvil. Conserva el borrador de respuesta y el archivo al volver desde acceso. Ver [guía multimedia](docs/tecnica/MULTIMEDIA_Y_CONVERSACIONES.md).
+
+Buscador de GIF rediseñado: panel modal adaptable, búsqueda fija, rueda/tacto funcional, columnas estables al cargar más, reintentos sin perder resultados y preview silencioso por hover/foco. Guías de usuario y multimedia actualizadas.

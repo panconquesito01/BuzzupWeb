@@ -590,5 +590,18 @@
   "Open GIF and comments": "GIF とコメントを開く",
   "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "写真や GIF を開くと、コメントと一緒に大きく表示できます。矢印やサムネイルで投稿内のファイルを切り替えられます。スマートフォンでは横にスワイプしてください。閲覧中も返信の下書きは保持されます。",
   "Back to post": "投稿に戻る",
-  "Attachments in comments use the same viewer. Choose Back to post to return.": "コメントの添付ファイルも同じビューアーを使います。「投稿に戻る」を選択すると元の表示に戻れます。"
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "コメントの添付ファイルも同じビューアーを使います。「投稿に戻る」を選択すると元の表示に戻れます。",
+  "Clear search": "検索をクリア",
+  "GIF results": "GIF の検索結果",
+  "Loading GIF search…": "GIF 検索を準備しています…",
+  "A GIF for every moment": "どんな瞬間にもぴったりの GIF",
+  "Search for a reaction or try an idea below.": "リアクションを検索するか、下の候補を試してください。",
+  "{0} GIFs loaded": "{0} 件の GIF を読み込みました",
+  "Happy": "うれしい",
+  "Applause": "拍手",
+  "Thanks": "ありがとう",
+  "Surprised": "びっくり",
+  "Love": "愛",
+  "Funny": "面白い",
+  "Search for a reaction, scroll through the results and choose a GIF. Load more keeps your place. Escape closes the GIF picker without closing your post or reply.": "リアクションを検索し、結果をスクロールして GIF を選択してください。追加読み込みでも表示位置は保持されます。Escape を押すと、投稿や返信を閉じずに GIF 選択画面を閉じられます。"
 }
