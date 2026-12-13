@@ -56,11 +56,15 @@ export function Sheet({
   layout = "default",
   onClosed,
   layer = 0,
+  role = "dialog",
+  closeDisabled = false,
 }: {
   wide?: boolean;
   layout?: "default" | "media" | "profile" | "compose" | "photo";
   onClosed?: () => void;
   layer?: 0 | 1 | 2;
+  role?: "dialog" | "alertdialog";
+  closeDisabled?: boolean;
   open: boolean;
   onOpenChange: (value: boolean) => void;
   title: string;
@@ -107,6 +111,7 @@ export function Sheet({
           style={layer ? { zIndex: 40 + layer * 20 } : undefined}
         />
         <Dialog.Content
+          role={role}
           ref={content}
           style={layer ? { zIndex: 41 + layer * 20 } : undefined}
           data-media-modal
@@ -152,6 +157,7 @@ export function Sheet({
           }}
         >
           <Dialog.Close
+            disabled={closeDisabled}
             className="icon-button dialog-close"
             aria-label={closeLabel}
           >

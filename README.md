@@ -147,3 +147,5 @@ Buscador de GIF rediseñado: panel modal adaptable, búsqueda fija, rueda/tacto 
 La edición de publicaciones desde feed, perfil y visor permite cambiar texto, GIF, archivos y visibilidad, conserva interacciones y detecta cambios simultáneos. Consulta [la implementación y sus límites](docs/tecnica/EDICION_DE_PUBLICACIONES.md). La migración EditablePosts se aplica con la inicialización de desarrollo al reiniciar la API.
 
 El título de las publicaciones es opcional y aparece en negrita. Las fotos admiten recorte/giro/ajustes antes de publicar; comentarios y respuestas distinguen acciones y contexto. Consulta [el alcance y los límites](docs/tecnica/COMENTARIOS_Y_EDICION_DE_FOTOS.md). OptionalPostTitles se aplica al reiniciar la API con la inicialización de desarrollo.
+
+La retirada de publicaciones usa una confirmación accesible de BuzzUp con errores y reintento. No se permiten alert/confirm/prompt nativos en la UI: npm run lint lo comprueba y npm run test:ui-dialogs valida la regla.

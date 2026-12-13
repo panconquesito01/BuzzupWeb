@@ -3,7 +3,7 @@ import { message } from "@/lib/i18n/messages";
 
 import { useState } from "react";
 import { api, type Post, type Account, type Locale } from "@/lib/api";
-import { copy, errorText } from "@/lib/copy";
+import { errorText } from "@/lib/copy";
 import { postEditPatch } from "@/lib/post-edits";
 import { PostCard } from "@/components/post-card";
 export function SocialPost({
@@ -14,6 +14,7 @@ export function SocialPost({
   onChanged,
   onAuth,
   hideMedia = false,
+  onWithdrawn,
 }: {
   post: Post;
   me: Account | null;
@@ -22,6 +23,7 @@ export function SocialPost({
   onChanged: () => Promise<unknown>;
   onAuth: () => void;
   hideMedia?: boolean;
+  onWithdrawn?: () => void;
 }) {
   const [notice, setNotice] = useState("");
   const [patch, setPatch] = useState<Partial<Post>>({}),
@@ -33,7 +35,6 @@ export function SocialPost({
       ? {}
       : patch),
   };
-  const t = copy(locale);
   async function toggle(field: "isLiked" | "isSaved" | "isReposted") {
     if (!me || me.needsAgreements) {
       onAuth();
@@ -84,13 +85,9 @@ export function SocialPost({
     }
   }
   async function remove() {
-    if (!confirm(t.withdrawConfirm)) return;
-    try {
-      await api(`/posts/${p.id}`, { method: "DELETE" });
-      await onChanged();
-    } catch (e) {
-      setError(errorText(e, locale));
-    }
+    await api(`/posts/${p.id}`, { method: "DELETE" });
+    onWithdrawn?.();
+    await Promise.allSettled([onChanged()]);
   }
   async function copyLink() {
     const url = `${location.origin}/post/${p.id}`;
@@ -133,7 +130,7 @@ export function SocialPost({
         onRepost={() => void toggle("isReposted")}
         onFollow={() => void follow()}
         onShare={() => void copyLink()}
-        onRemove={() => void remove()}
+        onRemove={remove}
         onDownloads={() => void downloads()}
         likePending={pending === "isLiked"}
         savePending={pending === "isSaved"}

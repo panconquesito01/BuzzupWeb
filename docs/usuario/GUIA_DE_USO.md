@@ -232,3 +232,9 @@ Al crear o editar una publicación puedes escribir un **Título (opcional)** de 
 Después de seleccionar una foto, la vista previa muestra la imagen completa. Pulsa **Editar foto** para elegir su proporción, arrastrarla o moverla con flechas, acercar, girar y ajustar brillo/contraste. **Restablecer** vuelve al origen disponible en ese editor. **Aplicar cambios** prepara el archivo para el borrador; todavía debes publicar o guardar la publicación. **Cancelar** mantiene la foto anterior. Si falla la preparación, puedes reintentar sin perder el encuadre. GIF y vídeos conservan sus controles propios.
 
 En los comentarios, **Me gusta**, **Responder** y **Compartir** son acciones distintas. Las respuestas muestran a quién contestan; al responder verás su nombre y un fragmento encima del editor. Puedes ocultar/mostrar respuestas sin perder una edición abierta. Los tres puntos reúnen editar o eliminar según tus permisos. Eliminar pide confirmación y conserva las respuestas del hilo. Compartir permite copiar un enlace al comentario; Escape cierra ese menú sin cerrar el visor.
+
+## Retirar una publicación
+
+En los tres puntos de una publicación tuya, pulsa **Retirar publicación**. BuzzUp abre su propia confirmación: **Cancelar** conserva la publicación; **Retirar publicación** ejecuta la retirada. También puedes cancelar con Escape o cerrando el diálogo antes de confirmar.
+
+Mientras se procesa, los botones quedan bloqueados. Si la petición falla, la publicación permanece visible y puedes reintentar desde el mismo diálogo. Al completarse desaparece de la lista; si la abriste en el visor, este se cierra. La retirada no usa ventanas de confirmación del navegador.

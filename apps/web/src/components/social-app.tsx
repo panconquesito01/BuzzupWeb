@@ -786,9 +786,22 @@ export function SocialApp({
                       openPost(post.id);
                     }
                   }}
-                  onRemove={() => {
-                    if (window.confirm(t.withdrawConfirm))
-                      void act(`/posts/${post.id}`, undefined, "DELETE");
+                  onRemove={async () => {
+                    await api(`/posts/${post.id}`, { method: "DELETE" });
+                    setToast(
+                      message(locale, "Post withdrawn", "Publicación retirada"),
+                    );
+                    await Promise.allSettled([
+                      refreshFeed(
+                        (current) =>
+                          current?.map((page) => ({
+                            ...page,
+                            items: page.items.filter((p) => p.id !== post.id),
+                          })),
+                        { revalidate: false },
+                      ),
+                    ]);
+                    await Promise.allSettled([refresh(), mutate("discovery")]);
                   }}
                 />
               ))
@@ -1073,6 +1086,12 @@ export function SocialApp({
               }))
             }
             onAuth={() => requireAccount(() => {})}
+            onWithdrawn={() => {
+              setToast(
+                message(locale, "Post withdrawn", "Publicación retirada"),
+              );
+              dismiss();
+            }}
             onReplied={() => refreshFeed()}
           />
         )}

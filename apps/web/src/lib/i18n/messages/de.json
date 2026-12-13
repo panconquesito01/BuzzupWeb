@@ -640,5 +640,10 @@
   "Photos and optional titles": "Fotos und optionale Titel",
   "Comments and replies": "Kommentare und Antworten",
   "A title is optional and appears in bold above the description. Use Edit photo to crop, rotate, zoom and adjust brightness or contrast. Apply changes prepares the photo; publish or save to update the post.": "Ein Titel ist optional und wird fett über der Beschreibung angezeigt. Mit Foto bearbeiten kannst du zuschneiden, drehen, zoomen sowie Helligkeit und Kontrast ändern. Änderungen anwenden bereitet das Foto vor; veröffentliche oder speichere anschließend den Beitrag.",
-  "Like, reply or share from each comment. Replies show who they address. Hiding replies keeps an open edit. The three-dot menu contains edit and delete; deletion asks for confirmation.": "Jeder Kommentar kann gelikt, beantwortet oder geteilt werden. Antworten zeigen ihren Empfänger. Beim Ausblenden bleibt eine offene Bearbeitung erhalten. Im Dreipunktmenü findest du Bearbeiten und Löschen; das Löschen erfordert eine Bestätigung."
+  "Like, reply or share from each comment. Replies show who they address. Hiding replies keeps an open edit. The three-dot menu contains edit and delete; deletion asks for confirmation.": "Jeder Kommentar kann gelikt, beantwortet oder geteilt werden. Antworten zeigen ihren Empfänger. Beim Ausblenden bleibt eine offene Bearbeitung erhalten. Im Dreipunktmenü findest du Bearbeiten und Löschen; das Löschen erfordert eine Bestätigung.",
+  "This post will no longer be available. You can cancel to keep it.": "Dieser Beitrag ist anschließend nicht mehr verfügbar. Du kannst abbrechen, um ihn zu behalten.",
+  "Withdrawing post…": "Beitrag wird zurückgezogen…",
+  "Post withdrawn": "Beitrag zurückgezogen",
+  "Withdraw a post": "Einen Beitrag zurückziehen",
+  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "Öffne das Menü deines Beitrags und wähle Beitrag zurückziehen. Prüfe die BuzzUp-Bestätigung und bestätige oder brich ab. Schlägt die Anfrage fehl, bleibt der Beitrag sichtbar und du kannst es erneut versuchen."
 }

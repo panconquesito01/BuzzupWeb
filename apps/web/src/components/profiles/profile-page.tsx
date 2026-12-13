@@ -437,6 +437,7 @@ export function ProfilePage({
             draft={replyDraft}
             onDraftChange={setReplyDraft}
             onAuth={auth}
+            onWithdrawn={() => setDialog((d) => ({ ...d, open: false }))}
             onReplied={refreshPosts}
           />
         )}{" "}

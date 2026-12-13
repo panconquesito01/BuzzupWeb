@@ -12,6 +12,7 @@ import {
   type Comment,
 } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
+import Link from "@/components/navigation/localized-link";
 import { SocialPost } from "./posts/social-post";
 import { MediaGallery } from "./media/media-gallery";
 import { CatalogGif } from "./gifs/catalog-gif";
@@ -34,10 +35,12 @@ export function Conversation({
   presentation = "dialog",
   initialMediaIndex,
   onMediaIndexChange,
+  onWithdrawn,
 }: {
   presentation?: "dialog" | "reel";
   initialMediaIndex?: number;
   onMediaIndexChange?: (index: number) => void;
+  onWithdrawn?: () => void;
   id: string;
   me: Account | null;
   locale: Locale;
@@ -48,6 +51,7 @@ export function Conversation({
   onDraftChange: (value: string) => void;
 }) {
   const t = copy(locale);
+  const [withdrawn, setWithdrawn] = useState(false);
   const [attachment, setAttachment] = useState<
     (CommentMediaSelection & { revision: number }) | null
   >(null);
@@ -79,6 +83,15 @@ export function Conversation({
       refreshComments.current?.() ?? Promise.resolve(),
     ]);
   }
+  if (withdrawn)
+    return (
+      <div className="post-withdrawn-state" role="status">
+        <h3>{message(locale, "Post withdrawn", "Publicación retirada")}</h3>
+        <Link className="button button-outline" href="/">
+          {message(locale, "Back to feed", "Volver al feed")}
+        </Link>
+      </div>
+    );
   if (error)
     return (
       <div className="form-stack">
@@ -151,6 +164,10 @@ export function Conversation({
         )}
         <div className="conversation-discussion">
           <SocialPost
+            onWithdrawn={() => {
+              setWithdrawn(true);
+              onWithdrawn?.();
+            }}
             post={post}
             me={me}
             locale={locale}

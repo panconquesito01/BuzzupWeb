@@ -45,6 +45,7 @@ These project rules apply to any AI coding agent reading this repository. Respon
 - Keep interactive client boundaries small; do not share mutable per-user server state or cache private responses globally.
 - Optimistic interactions must reconcile or roll back; preserve drafts and discard obsolete search responses.
 - No generic template styling, constant feed animation, artificial splash delays or effects that obstruct reading.
+- Do not use native browser alert/confirm/prompt for application UI. Use the shared ConfirmActionDialog for asynchronous destructive confirmations; retain cancellation, focus, pending lock and localized errors. npm run lint rejects native calls; npm run test:ui-dialogs verifies that rule.
 
 ## Skills and tools
 

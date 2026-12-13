@@ -640,5 +640,10 @@
   "Photos and optional titles": "Fotos e títulos opcionais",
   "Comments and replies": "Comentários e respostas",
   "A title is optional and appears in bold above the description. Use Edit photo to crop, rotate, zoom and adjust brightness or contrast. Apply changes prepares the photo; publish or save to update the post.": "O título é opcional e aparece em negrito acima da descrição. Use Editar foto para recortar, girar, ampliar e ajustar brilho ou contraste. Aplicar alterações prepara a foto; publique ou salve para atualizar a publicação.",
-  "Like, reply or share from each comment. Replies show who they address. Hiding replies keeps an open edit. The three-dot menu contains edit and delete; deletion asks for confirmation.": "Você pode curtir, responder ou compartilhar cada comentário. As respostas mostram a quem se destinam. Ocultá-las mantém uma edição aberta. O menu de três pontos permite editar e excluir; a exclusão exige confirmação."
+  "Like, reply or share from each comment. Replies show who they address. Hiding replies keeps an open edit. The three-dot menu contains edit and delete; deletion asks for confirmation.": "Você pode curtir, responder ou compartilhar cada comentário. As respostas mostram a quem se destinam. Ocultá-las mantém uma edição aberta. O menu de três pontos permite editar e excluir; a exclusão exige confirmação.",
+  "This post will no longer be available. You can cancel to keep it.": "Esta publicação deixará de estar disponível. Você pode cancelar para mantê-la.",
+  "Withdrawing post…": "Retirando publicação…",
+  "Post withdrawn": "Publicação retirada",
+  "Withdraw a post": "Retirar uma publicação",
+  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "Abra o menu da sua publicação e escolha Retirar publicação. Revise a confirmação do BuzzUp e confirme ou cancele. Se a solicitação falhar, a publicação continuará visível e você poderá tentar novamente."
 }

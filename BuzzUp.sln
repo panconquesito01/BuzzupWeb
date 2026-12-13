@@ -320,6 +320,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "controls", "controls", "{67CE528B-3855-51F0-B75F-56A1588FFE4C}"
 	ProjectSection(SolutionItems) = preProject
 		apps\web\src\components\controls\select-field.tsx = apps\web\src\components\controls\select-field.tsx
+		apps\web\src\components\controls\confirm-action-dialog.tsx = apps\web\src\components\controls\confirm-action-dialog.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "content", "content", "{DB07EBE3-2AEC-55CC-8448-32CA8565B4B5}"

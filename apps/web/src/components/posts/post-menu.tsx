@@ -106,7 +106,13 @@ export function PostMenu({
           </button>
         )}
         {isOwner && (
-          <button className="post-remove" onClick={onRemove}>
+          <button
+            className="post-remove"
+            onClick={() => {
+              menu.current?.querySelector("summary")?.focus();
+              onRemove();
+            }}
+          >
             <Trash2 size={17} />
             {t.remove}
           </button>

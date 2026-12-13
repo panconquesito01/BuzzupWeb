@@ -10,6 +10,7 @@ import { HashtagText } from "./discovery/hashtag-text";
 import { PostMenu } from "./posts/post-menu";
 import { PostActions } from "./posts/post-actions";
 import { Avatar } from "./ui";
+import { ConfirmActionDialog } from "./controls/confirm-action-dialog";
 import { EditPostDialog } from "./posts/edit-post-dialog";
 import { useState, type MouseEvent } from "react";
 import { Plus, LockKeyhole, Check, Tag } from "lucide-react";
@@ -41,7 +42,7 @@ export function PostCard({
   onSave: () => void;
   onFollow: () => void;
   onShare: () => void;
-  onRemove: () => void;
+  onRemove: () => Promise<void>;
   likePending?: boolean;
   savePending?: boolean;
   followPending?: boolean;
@@ -53,6 +54,7 @@ export function PostCard({
 }) {
   const t = copy(locale);
   const [editing, setEditing] = useState(false);
+  const [withdrawing, setWithdrawing] = useState(false);
   const [expanded, setExpanded] = useState(false);
   function openLink(event: MouseEvent<HTMLAnchorElement>) {
     if (
@@ -137,7 +139,7 @@ export function PostCard({
             onOpen={() => onOpen()}
             onShare={onShare}
             onSave={onSave}
-            onRemove={onRemove}
+            onRemove={() => setWithdrawing(true)}
             onDownloads={onDownloads}
             savePending={savePending}
           />
@@ -274,6 +276,25 @@ export function PostCard({
           repostPending={repostPending}
         />
       </article>
+      {withdrawing && me?.id === p.authorId && (
+        <ConfirmActionDialog
+          locale={locale}
+          title={t.remove}
+          description={message(
+            locale,
+            "This post will no longer be available. You can cancel to keep it.",
+            "Esta publicación dejará de estar disponible. Puedes cancelar para conservarla.",
+          )}
+          confirmLabel={t.remove}
+          pendingLabel={message(
+            locale,
+            "Withdrawing post…",
+            "Retirando publicación…",
+          )}
+          onConfirm={onRemove}
+          onClose={() => setWithdrawing(false)}
+        />
+      )}
       {editing && me?.id === p.authorId && onEdited && (
         <EditPostDialog
           post={p}

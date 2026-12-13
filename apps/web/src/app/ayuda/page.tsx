@@ -34,6 +34,10 @@ export default function HelpPage() {
           "Like, reply or share from each comment. Replies show who they address. Hiding replies keeps an open edit. The three-dot menu contains edit and delete; deletion asks for confirmation.",
         ],
         [
+          "Withdraw a post",
+          "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.",
+        ],
+        [
           "Edit your posts",
           "Open your post menu and choose Edit post. Change the text, GIF or files and save. Likes and comments stay. If another window changed it, load the latest version. Closing with unsaved changes asks for confirmation.",
         ],
@@ -98,6 +102,10 @@ export default function HelpPage() {
         [
           "Comentarios y respuestas",
           "Puedes dar me gusta, responder o compartir cada comentario. Las respuestas muestran a quién se dirigen. Ocultarlas conserva una edición abierta. Los tres puntos reúnen editar y eliminar; eliminar pide confirmación.",
+        ],
+        [
+          "Retirar una publicación",
+          "Abre los tres puntos de tu publicación y elige Retirar publicación. Revisa la confirmación de BuzzUp y confirma o cancela. Si la petición falla, la publicación sigue visible y puedes reintentar.",
         ],
         [
           "Edita tus publicaciones",
