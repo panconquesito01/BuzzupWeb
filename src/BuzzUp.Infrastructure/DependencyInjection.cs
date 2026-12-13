@@ -40,6 +40,8 @@ public static class DependencyInjection
         services.AddHttpClient<IGifCatalog,GiphyCatalog>(client=>client.Timeout=TimeSpan.FromSeconds(8)).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false}).RemoveAllLoggers();
         services.AddScoped<IProfileReader,ProfileReader>(); services.AddScoped<IConversationStore,ConversationStore>(); services.AddScoped<ConversationUseCases>();
         services.AddScoped<IDiscoveryReader,BuzzUp.Infrastructure.Discovery.DiscoveryReader>();
+        services.AddScoped<IPostEditor, BuzzUp.Infrastructure.Publishing.PostEditor>();
+        services.AddScoped<EditPostUseCase>();
         services.AddScoped<PostUseCases>(); services.AddScoped<ProfileUseCases>(); services.AddSingleton<IClock, SystemClock>();
         services.AddScoped<AccountUseCases>();
         services.AddScoped<IPasswordRecovery, PasswordRecoveryService>();

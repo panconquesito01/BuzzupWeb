@@ -129,3 +129,11 @@ Eventos cliente: MessageCreated, NotificationCountChanged, ContentAccessChanged,
 Visibilidad de nombre real, bio, ciudad/enlaces y contacto de perfil se configura por campo; campos de autenticación, evidencias, documento, resultados técnicos y dirección de facturación no son atributos públicos. Si se ofrece correo de contacto público, es un dato de perfil separado con advertencia y control explícito.
 
 Plazos exactos para cuenta, contenido retirado, mensajes, evidencias, backups y auditoría se fijan por finalidad/mercado. Exportación y borrado consideran derivados, índices, colas, backups y restauraciones; no afirmar borrado instantáneo universal. Restaurar una copia no debe publicar contenido retirado ni reactivar una cuenta eliminada: aplicar diario de supresiones y revocaciones.
+
+## Incremento implementado: edición de publicaciones (2026-12-13)
+
+PUT /api/v1/posts/{id} modifica solo publicaciones propias activas con sesión, CSRF y acuerdos actuales. Requiere requestId y revision; conserva identidad e interacciones, actualiza atómicamente texto/etiquetas/selección/audiencia/descripciones y detecta concurrencia. Véase [contrato y límites](../docs/tecnica/EDICION_DE_PUBLICACIONES.md). La clasificación sensible continúa deshabilitada en este incremento.
+
+## Título opcional (2026-12-13)
+
+Confirmado por el propietario: título general opcional, separado de la descripción y presentado en negrita. Incremento implementado: title de hasta 200 caracteres en creación, edición y lectura; búsqueda de texto incluye título. El texto alternativo de cada foto permanece independiente. Véase [contrato y límites](../docs/tecnica/COMENTARIOS_Y_EDICION_DE_FOTOS.md).

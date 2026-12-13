@@ -69,6 +69,8 @@ public sealed class BuzzUpDbContext(DbContextOptions<BuzzUpDbContext> options)
         });
         b.Entity<Post>(e =>
         {
+            e.Property(x => x.Title).HasMaxLength(200);
+            e.Property(x => x.Revision).IsConcurrencyToken();
             e.HasKey(x => x.Id); e.HasIndex(x => new { x.AuthorId, x.RequestId }).IsUnique();
             e.HasIndex(x => new { x.CreatedAt, x.Id }); e.Property(x => x.Topic).HasMaxLength(40);e.Property(x=>x.ProfileChange).HasMaxLength(20);
             e.HasOne<MemberProfile>().WithMany().HasForeignKey(x => x.AuthorId).OnDelete(DeleteBehavior.Restrict);

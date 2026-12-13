@@ -42,7 +42,7 @@ var app = builder.Build();
 app.UseExceptionHandler(handler => handler.Run(async context => {
     var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
     var code = exception is RuleViolation rule ? rule.Code : "service_unavailable";
-    var status = code is "post_unavailable" or "profile_unavailable" or "media_unavailable" or "comment_unavailable" ? 404 : code == "not_owner" ? 403 : code is "idempotency_conflict" or "comment_changed" or "profile_changed" ? 409 : code == "media_too_large" ? 413 : code is "gif_not_configured" or "gif_service_unavailable" or "gif_rate_limited" or "media_processor_unavailable" or "media_processing_timeout" ? 503 : exception is RuleViolation ? 400 : 503;
+    var status = code is "post_unavailable" or "profile_unavailable" or "media_unavailable" or "comment_unavailable" ? 404 : code == "not_owner" ? 403 : code is "idempotency_conflict" or "comment_changed" or "profile_changed" or "post_changed" ? 409 : code == "media_too_large" ? 413 : code is "gif_not_configured" or "gif_service_unavailable" or "gif_rate_limited" or "media_processor_unavailable" or "media_processing_timeout" ? 503 : exception is RuleViolation ? 400 : 503;
     await Results.Problem(statusCode: status, title: "The request could not be completed.",
         extensions: new Dictionary<string, object?> { ["code"] = code, ["traceId"] = context.TraceIdentifier }).ExecuteAsync(context);
 }));

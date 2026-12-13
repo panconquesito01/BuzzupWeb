@@ -168,6 +168,7 @@ export function Conversation({
           <div className="conversation-comments">
             <CommentThread
               postId={id}
+              totalCount={post.replies}
               postOwner={post.authorId}
               me={me}
               locale={locale}

@@ -354,6 +354,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsSample")
                         .HasColumnType("boolean");
 
+                    b.Property<Guid?>("LastEditRequestId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("ProfileChange")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -362,10 +365,22 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("RequestId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("Revision")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<string>("Topic")
                         .IsRequired()
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("Withdrawn")
                         .HasColumnType("boolean");

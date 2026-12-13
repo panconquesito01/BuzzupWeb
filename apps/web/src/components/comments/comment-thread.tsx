@@ -13,6 +13,7 @@ import {
   type CommentPage,
 } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
+import { Sheet } from "@/components/ui";
 import { CommentItem } from "./comment-item";
 export function CommentThread({
   postId,
@@ -23,9 +24,11 @@ export function CommentThread({
   onAuth,
   onChanged,
   onRefreshReady,
+  totalCount,
 }: {
   postId: string;
   postOwner: string;
+  totalCount?: number;
   me: Account | null;
   locale: Locale;
   onReply: (c: Comment) => void;
@@ -83,6 +86,7 @@ export function CommentThread({
   }, [mutate, onRefreshReady]);
   const [formError, setFormError] = useState(""),
     [pending, setPending] = useState<string[]>([]);
+  const [removal, setRemoval] = useState<Comment | null>(null);
   const locks = useRef(new Set<string>());
   const items = [
     ...new Map(
@@ -125,6 +129,8 @@ export function CommentThread({
         postId={postId}
         locale={locale}
         pending={pending.includes(c.id)}
+        parentUsername={items.find((p) => p.id === c.parentId)?.username}
+        replyCount={children.length}
         onReply={(c) => {
           if (!me || me.needsAgreements) onAuth();
           else onReply(c);
@@ -146,18 +152,8 @@ export function CommentThread({
           )
         }
         onRemove={(c) => {
-          if (
-            confirm(
-              message(
-                locale,
-                "Delete this comment? The thread will remain without its text.",
-                "¿Eliminar este comentario? El hilo se conservará sin su texto.",
-              ),
-            )
-          )
-            void action(c, () =>
-              api(`/comments/${c.id}`, { method: "DELETE" }),
-            );
+          setFormError("");
+          setRemoval(c);
         }}
       >
         {children.length ? children.map(render) : null}
@@ -166,7 +162,16 @@ export function CommentThread({
   }
   return (
     <section className="comment-thread" aria-busy={isLoading}>
-      <h3>{message(locale, "Comments", "Comentarios")}</h3>
+      <h3 className="comment-thread-heading">
+        {message(locale, "Comments", "Comentarios")}
+        {totalCount !== undefined && (
+          <span>
+            {new Intl.NumberFormat(locale, { notation: "compact" }).format(
+              totalCount,
+            )}
+          </span>
+        )}
+      </h3>
       {linkedError && (
         <p className="form-error" role="alert">
           {errorText(linkedError, locale)}
@@ -188,7 +193,7 @@ export function CommentThread({
       ) : (
         items.filter((c) => !c.parentId || !ids.has(c.parentId)).map(render)
       )}
-      {formError && (
+      {formError && !removal && (
         <p className="form-error" role="alert">
           {formError}
         </p>
@@ -201,6 +206,62 @@ export function CommentThread({
         >
           {message(locale, "Load more comments", "Ver más comentarios")}
         </button>
+      )}
+      {removal && (
+        <Sheet
+          open
+          onClosed={() => {
+            const element = document.getElementById(`comment-${removal.id}`);
+            if (
+              element?.querySelector(":scope > .comment-main .comment-removed")
+            )
+              element.focus({ preventScroll: true });
+          }}
+          layer={2}
+          onOpenChange={(open) => {
+            if (!open && !pending.includes(removal.id)) setRemoval(null);
+          }}
+          title={message(locale, "Delete comment", "Eliminar comentario")}
+          description={message(
+            locale,
+            "Delete this comment? The thread will remain without its text.",
+            "¿Eliminar este comentario? El hilo se conservará sin su texto.",
+          )}
+          closeLabel={copy(locale).close}
+        >
+          {formError && (
+            <p className="form-error" role="alert">
+              {formError}
+            </p>
+          )}
+          <div className="confirmation-actions">
+            <button
+              type="button"
+              className="button button-outline"
+              disabled={pending.includes(removal.id)}
+              onClick={() => setRemoval(null)}
+            >
+              {copy(locale).cancel}
+            </button>
+            <button
+              type="button"
+              className="button button-ink"
+              disabled={pending.includes(removal.id)}
+              onClick={async () => {
+                if (
+                  await action(removal, () =>
+                    api(`/comments/${removal.id}`, { method: "DELETE" }),
+                  )
+                )
+                  setRemoval(null);
+              }}
+            >
+              {pending.includes(removal.id)
+                ? copy(locale).loading
+                : message(locale, "Delete", "Eliminar")}
+            </button>
+          </div>
+        </Sheet>
       )}
     </section>
   );

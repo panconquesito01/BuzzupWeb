@@ -19,13 +19,13 @@ public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetSto
         var prior = await store.FindRequestAsync(actor, request.RequestId, ct);
         if (prior is not null)
         {
-            if (prior.Body != (request.Body??"").Trim() || prior.Topic != topic || prior.Audience != request.Audience || prior.Category != request.Category || prior.AllowDownloads!=request.AllowDownloads || prior.IsReel!=request.IsReel || prior.GifId!=request.GifId)
+            if (prior.Title != (request.Title??"").Trim() || prior.Body != (request.Body??"").Trim() || prior.Topic != topic || prior.Audience != request.Audience || prior.Category != request.Category || prior.AllowDownloads!=request.AllowDownloads || prior.IsReel!=request.IsReel || prior.GifId!=request.GifId)
                 throw new RuleViolation("idempotency_conflict");
             var priorView=await store.ReadPostAsync(prior.Id,actor,ct)??throw new RuleViolation("post_unavailable");
             if(!(priorView.Media??[]).Select(m=>m.Id).SequenceEqual(ids))throw new RuleViolation("idempotency_conflict");return priorView;
         }
         if(request.GifId is not null)await gifs.ValidateAsync(request.GifId,ct);
-        var post = Post.Create(actor, request.RequestId, request.Body??"", topic, request.Audience, request.Category, clock.UtcNow,ids.Count>0||request.GifId is not null);
+        var post = Post.Create(actor, request.RequestId, request.Body??"", topic, request.Audience, request.Category, clock.UtcNow,ids.Count>0||request.GifId is not null,request.Title);
         post.SetGif(request.GifId);
         post.ConfigureMedia(request.AllowDownloads,request.IsReel);
         post = await store.AddPostAsync(post, ct,ids);

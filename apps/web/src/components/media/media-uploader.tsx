@@ -3,9 +3,12 @@ import { message, formatMessage } from "@/lib/i18n/messages";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ImagePlus, X, Film } from "lucide-react";
-import { api, type Locale, type Media } from "@/lib/api";
+import { ImagePlus, X, Film, SlidersHorizontal } from "lucide-react";
+import { type Locale, type Media } from "@/lib/api";
 import { errorText } from "@/lib/copy";
+import { uploadMedia } from "@/lib/media-upload";
+import { usePhotoEditor } from "./use-photo-editor";
+import { PhotoEditor } from "./photo-editor";
 
 export function MediaUploader({
   locale,
@@ -28,13 +31,21 @@ export function MediaUploader({
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const photo = usePhotoEditor({
+    media,
+    purpose,
+    locale,
+    onChange,
+    onBusyChange,
+  });
+  const container = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null),
     abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
   const stillOnly = purpose === "Avatar" || purpose === "Cover";
   const full = media.length >= max || media.some((m) => m.kind !== "image");
   async function select(files: FileList | null) {
-    if (!files?.length || busy || disabled) return;
+    if (!files?.length || busy || !!photo.active || disabled) return;
     const picked = [...files];
     if (media.length + picked.length > max) {
       setError(
@@ -82,15 +93,8 @@ export function MediaUploader({
               "El archivo supera el tamaño permitido. Imágenes/GIF: 8 MB; vídeos: 50 MB.",
             ),
           );
-        const data = new FormData();
-        data.set("file", file);
-        data.set("purpose", purpose);
-        data.set("alt", "");
-        const uploaded = await api<Media>("/media/uploads", {
-          method: "POST",
-          body: data,
-          signal: abort.current.signal,
-        });
+        const uploaded = await uploadMedia(file, purpose, abort.current.signal);
+        photo.remember(uploaded, file);
         next.push(uploaded);
         onChange([...next]);
       }
@@ -117,7 +121,7 @@ export function MediaUploader({
       if (input.current) input.current.value = "";
     }
   }
-  const blocked = busy || disabled || full;
+  const blocked = busy || !!photo.active || disabled || full;
   const label =
     purpose === "Avatar"
       ? message(locale, "Choose profile photo", "Elegir foto de perfil")
@@ -129,7 +133,10 @@ export function MediaUploader({
             "Adjuntar imágenes o vídeo",
           );
   return (
-    <div className={`media-uploader ${compact ? "upload-compact" : ""}`}>
+    <div
+      ref={container}
+      className={`media-uploader ${compact ? "upload-compact" : ""}`}
+    >
       <input
         ref={input}
         type="file"
@@ -151,13 +158,13 @@ export function MediaUploader({
       {media.length > 0 && (
         <div className="upload-preview-list">
           {media.map((m, i) => (
-            <div className="upload-preview" key={m.id}>
-              <div>
+            <div className="upload-preview" key={m.id} data-media-id={m.id}>
+              <div className="upload-preview-visual">
                 {m.kind === "image" || m.posterUrl ? (
                   <Image
                     src={m.posterUrl ?? m.url}
-                    width={120}
-                    height={100}
+                    width={m.width}
+                    height={m.height}
                     alt={m.alt || ""}
                     unoptimized
                   />
@@ -172,17 +179,33 @@ export function MediaUploader({
                 <button
                   type="button"
                   className="icon-button"
-                  disabled={busy || disabled}
+                  disabled={busy || !!photo.active || disabled}
                   aria-label={message(locale, "Remove file", "Quitar archivo")}
                   onClick={() => onChange(media.filter((x) => x.id !== m.id))}
                 >
                   <X size={15} />
                 </button>
               </div>
+              {!stillOnly && m.kind === "image" && (
+                <div className="upload-photo-actions">
+                  <button
+                    type="button"
+                    className="button button-outline button-small upload-edit-photo"
+                    disabled={busy || disabled}
+                    onClick={() => photo.open(m)}
+                  >
+                    <SlidersHorizontal size={15} />
+                    {message(locale, "Edit photo", "Editar foto")}
+                  </button>
+                  <span>
+                    {m.width} × {m.height}
+                  </span>
+                </div>
+              )}
               {!stillOnly && (
                 <details className="upload-description">
                   <summary>
-                    {message(locale, "Description", "Descripción")}
+                    {message(locale, "Alternative text", "Texto alternativo")}
                   </summary>
                   <label>
                     {message(
@@ -193,7 +216,7 @@ export function MediaUploader({
                     <input
                       value={m.alt}
                       maxLength={500}
-                      disabled={busy || disabled}
+                      disabled={busy || !!photo.active || disabled}
                       onChange={(e) =>
                         onChange(
                           media.map((x, j) =>
@@ -259,6 +282,28 @@ export function MediaUploader({
         <p className="form-error" role="alert">
           {error}
         </p>
+      )}
+      {photo.active && (
+        <PhotoEditor
+          key={photo.active.media.id}
+          media={photo.active.media}
+          source={photo.active.url}
+          initial={photo.active.settings}
+          locale={locale}
+          busy={photo.saving}
+          error={photo.error}
+          onClosed={() => {
+            const id = photo.takeFocusId();
+            if (id)
+              container.current
+                ?.querySelector<HTMLElement>(
+                  `[data-media-id="${id}"] .upload-edit-photo`,
+                )
+                ?.focus({ preventScroll: true });
+          }}
+          onClose={photo.close}
+          onApply={photo.apply}
+        />
       )}
     </div>
   );

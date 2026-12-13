@@ -1,0 +1,524 @@
+/* Clear thread rhythm and compact labelled actions, without nested card stacks. */
+.comment-thread .comment-thread-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.comment-thread-heading > span {
+  min-width: 23px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--soft);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+.comment-thread > .comment-node + .comment-node {
+  border-top: 1px solid var(--line);
+}
+.comment-node {
+  padding: 16px 0;
+  scroll-margin: 20px;
+}
+.comment-main {
+  gap: 10px;
+}
+.comment-main > a {
+  flex-shrink: 0;
+}
+.comment-content {
+  position: relative;
+}
+.comment-author {
+  min-height: 24px;
+  gap: 4px 7px;
+  padding-right: 30px;
+}
+.comment-author > a {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.comment-author time {
+  white-space: nowrap;
+}
+.comment-author-badge {
+  font-size: 10px;
+  color: var(--blue);
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 650;
+}
+.comment-parent-context {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.comment-body {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 5px 0 9px;
+}
+.comment-body:empty {
+  display: none;
+}
+.comment-content > .media-gallery {
+  margin: 8px 0;
+}
+.comment-content > .catalog-gif {
+  margin: 8px 0;
+}
+.comment-node .comment-actions {
+  align-items: center;
+  gap: 3px 6px;
+  margin-top: 7px;
+}
+.comment-node .comment-actions > button,
+.comment-node .comment-actions .share-menu summary {
+  min-height: 32px;
+  min-width: 0;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  gap: 4px;
+  white-space: nowrap;
+}
+.comment-node .comment-actions > button:hover,
+.comment-node .comment-actions .share-menu summary:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.comment-node .comment-actions > .liked {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.comment-actions .comment-like-count {
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+.comment-content > .comment-more {
+  position: absolute;
+  right: 0;
+  top: 0;
+  margin: 0;
+}
+.comment-more > summary {
+  min-height: 28px;
+  width: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.comment-more > summary:hover {
+  background: var(--soft);
+}
+.comment-more-options {
+  z-index: 15;
+  min-width: 160px;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.comment-more-options > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  font-size: 12px;
+}
+.comment-more-options .comment-delete {
+  color: var(--danger);
+}
+.comment-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0;
+  min-height: 32px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.reply-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.comment-children {
+  margin: 3px 0 0 15px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.comment-children .comment-children {
+  margin-left: 6px;
+  padding-left: 10px;
+}
+.comment-children[hidden] {
+  display: none;
+}
+.comment-children .comment-node {
+  padding: 12px 0 4px;
+}
+.comment-children .avatar {
+  width: 28px;
+  height: 28px;
+}
+.comment-edit-actions .button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.comment-replying {
+  gap: 8px;
+  padding: 9px 10px;
+  margin-bottom: 9px;
+}
+.comment-replying strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+.comment-replying small {
+  display: block;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Optional post heading has its own typographic hierarchy. */
+.post-title {
+  margin: 10px 0 9px;
+  font-family: "Sora Variable", sans-serif;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.post-title a:hover {
+  color: var(--blue);
+}
+.conversation-discussion .post-title {
+  font-size: 18px;
+}
+.compose-title-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+}
+.compose-title-field > span {
+  font-size: 12px;
+  font-weight: 650;
+}
+.compose-title-field input {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 12px;
+}
+.compose-title-field > small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 10px;
+}
+.dialog-compose .compose-text {
+  min-height: 130px;
+}
+/* Full-image upload previews and explicit editing affordance. */
+.upload-preview-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.dialog-compose .upload-preview {
+  max-height: none;
+}
+.upload-preview > .upload-preview-visual {
+  height: clamp(180px, 32dvh, 320px);
+  min-height: 0;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+}
+.upload-preview-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.upload-preview > .upload-photo-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border-radius: 0;
+  min-height: 0;
+  padding: 8px 0;
+  overflow: visible;
+}
+.upload-photo-actions > span {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.upload-photo-actions > .button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.upload-compact .upload-preview > .upload-preview-visual {
+  height: 160px;
+}
+/* Local photo adjustment UI. Final files still pass the normal protected upload pipeline. */
+.dialog-content.dialog-photo {
+  width: min(880px, calc(100vw - 40px));
+  max-height: 94dvh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+}
+.dialog-photo > .dialog-title {
+  padding: 24px 26px 4px;
+  margin: 0;
+  font-size: 23px;
+}
+.dialog-photo > .dialog-description {
+  padding: 0 26px 18px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  max-width: none;
+}
+.photo-editor-body {
+  padding: 18px 24px;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.photo-editor-stage {
+  height: clamp(180px, 38dvh, 370px);
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.photo-crop-frame {
+  position: relative;
+  overflow: hidden;
+  background: #101522;
+  cursor: grab;
+  touch-action: none;
+  border: 1px solid #ffffffa6;
+}
+.photo-crop-frame:active {
+  cursor: grabbing;
+}
+.photo-crop-frame img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  object-fit: fill;
+  user-select: none;
+  pointer-events: none;
+}
+.photo-crop-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      transparent 33.2%,
+      #ffffff60 33.3%,
+      transparent 33.6%,
+      transparent 66.5%,
+      #ffffff60 66.6%,
+      transparent 66.9%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 33.2%,
+      #ffffff60 33.3%,
+      transparent 33.6%,
+      transparent 66.5%,
+      #ffffff60 66.6%,
+      transparent 66.9%
+    );
+}
+.photo-loading {
+  position: absolute;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.photo-editor-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  align-items: end;
+}
+.photo-editor-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  min-width: 0;
+}
+.photo-editor-controls label:nth-of-type(2) {
+  grid-column: 1/-1;
+}
+.photo-editor-controls label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.photo-editor-controls output {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.photo-editor-controls input[type="range"] {
+  padding: 0;
+  min-height: 28px;
+  width: 100%;
+  accent-color: var(--blue);
+}
+.photo-rotate {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.photo-rotate .icon-button {
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.photo-editor-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.photo-editor-footer .form-error {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .post-title {
+    font-size: 18px;
+  }
+  .dialog-content.dialog-photo {
+    width: 100vw;
+    max-height: 94dvh;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    transform: none;
+    border-radius: 20px 20px 0 0;
+  }
+  .dialog-photo > .dialog-title {
+    padding: 21px 18px 3px;
+    font-size: 21px;
+  }
+  .dialog-photo > .dialog-description {
+    padding: 0 18px 14px;
+    font-size: 12px;
+  }
+  .photo-editor-body {
+    padding: 14px;
+  }
+  .photo-editor-controls {
+    gap: 12px;
+  }
+  .photo-editor-footer {
+    padding: 12px 14px max(14px, env(safe-area-inset-bottom));
+  }
+  .photo-editor-footer .button {
+    font-size: 12px;
+    padding: 9px;
+    min-height: 40px;
+  }
+  .upload-preview > .upload-preview-visual {
+    height: 240px;
+  }
+  .comment-children {
+    margin-left: 9px;
+    padding-left: 12px;
+  }
+  .comment-children .comment-children {
+    margin-left: 4px;
+    padding-left: 7px;
+  }
+  .comment-node .comment-actions {
+    gap: 2px;
+  }
+  .comment-node .comment-actions > button,
+  .comment-node .comment-actions .share-menu summary {
+    padding: 4px 3px;
+    font-size: 10.5px;
+  }
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 650px) {
+  .conversation-split:not(.conversation-reel) > .conversation-discussion {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .conversation-split:not(.conversation-reel) .conversation-comments {
+    flex: none;
+    min-height: 220px;
+    overflow: visible;
+  }
+  .conversation-split:not(.conversation-reel) .conversation-compose {
+    position: sticky;
+    bottom: 0;
+    z-index: 9;
+    max-height: 45dvh;
+    background: var(--surface);
+  }
+  .comment-replying > span {
+    min-width: 0;
+    flex: 1;
+  }
+  .comment-replying small {
+    max-width: 100%;
+  }
+  .comment-replying strong {
+    overflow-wrap: anywhere;
+  }
+  .comment-content > .comment-more > summary {
+    min-height: 32px;
+    width: 32px;
+  }
+}

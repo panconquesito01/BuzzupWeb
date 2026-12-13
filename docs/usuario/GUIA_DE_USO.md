@@ -212,3 +212,23 @@ Pulsa **Buscar GIF** en la publicación o el botón **GIF** al comentar. Escribe
 Pasa el cursor o enfoca un resultado con el teclado para ver su animación silenciosa. Con movimiento reducido se muestran imágenes estáticas. Pulsa el GIF elegido para adjuntarlo al borrador. La X, Escape o un clic fuera del selector vuelven al editor/comentario sin cerrarlo ni borrar el texto. **GIF populares en BuzzUp** mantiene las tendencias de uso de la plataforma como opción independiente.
 
 En **GIF populares en BuzzUp** solo aparecen miniaturas seleccionables, sin botones de reproducción ni «Usar GIF». Haz clic en una miniatura o enfócala y pulsa Enter para adjuntarla. Puedes previsualizar la animación pasando el cursor o con el foco; se respeta la preferencia de movimiento reducido.
+
+## Editar algo que ya publicaste
+
+1. Abre los **tres puntos** de una publicación tuya y elige **Editar publicación**. También funciona desde tu perfil y desde el visor con comentarios.
+2. Cambia el texto, sus hashtags o la categoría. Puedes añadir o quitar imágenes/vídeo, sustituir un GIF y ajustar la visibilidad y las descargas. Para reemplazar un GIF por archivos, pulsa primero **Quitar GIF**.
+3. Pulsa **Guardar cambios**. Se conservan los me gusta, comentarios, guardados y republicaciones; aparece **editado** junto a la fecha original.
+
+Si intentas cerrar con cambios, BuzzUp te pregunta si quieres descartarlos. **Cancelar** te devuelve al editor. Si falla el guardado, tu texto y selección siguen en el editor para reintentar. El borrador de edición no se recupera después de recargar o cerrar la pestaña.
+
+Si otra ventana modificó la publicación, verás un aviso y podrás **Cargar versión actual**. Confirma solo si quieres descartar el borrador local y empezar con esa versión. No se sobrescriben cambios ajenos silenciosamente.
+
+Cambiar la visibilidad a **Seguidores** restringe el acceso desde BuzzUp; no elimina copias externas que alguien haya guardado antes. Retirar un archivo de esta publicación no elimina una foto de perfil/portada que siga usándose allí. Editar la publicación de un cambio de avatar/portada no cambia el perfil actual.
+
+## Título opcional, fotos y respuestas
+
+Al crear o editar una publicación puedes escribir un **Título (opcional)** de hasta 200 caracteres. Aparece en negrita encima de la descripción y de las fotos. Déjalo vacío si no lo necesitas. No es el texto alternativo de la imagen.
+
+Después de seleccionar una foto, la vista previa muestra la imagen completa. Pulsa **Editar foto** para elegir su proporción, arrastrarla o moverla con flechas, acercar, girar y ajustar brillo/contraste. **Restablecer** vuelve al origen disponible en ese editor. **Aplicar cambios** prepara el archivo para el borrador; todavía debes publicar o guardar la publicación. **Cancelar** mantiene la foto anterior. Si falla la preparación, puedes reintentar sin perder el encuadre. GIF y vídeos conservan sus controles propios.
+
+En los comentarios, **Me gusta**, **Responder** y **Compartir** son acciones distintas. Las respuestas muestran a quién contestan; al responder verás su nombre y un fragmento encima del editor. Puedes ocultar/mostrar respuestas sin perder una edición abierta. Los tres puntos reúnen editar o eliminar según tus permisos. Eliminar pide confirmación y conserva las respuestas del hilo. Compartir permite copiar un enlace al comentario; Escape cierra ese menú sin cerrar el visor.

@@ -266,6 +266,10 @@ const errors: Record<"es" | "en", Record<string, string>> = {
       "Puedes añadir hasta 20 hashtags distintos en una publicación.",
     crop_invalid:
       "El recorte no es válido. Ajusta de nuevo la imagen y vuelve a intentarlo.",
+    post_title_invalid:
+      "El título puede tener hasta 200 caracteres. También puedes dejarlo vacío.",
+    post_changed:
+      "Esta publicación cambió en otra ventana. Tu borrador sigue aquí. Carga la versión actual antes de volver a editarla.",
     profile_changed:
       "El perfil cambió en otra ventana. Vuelve a abrir el editor para revisar los cambios.",
     profile_details_invalid:
@@ -369,6 +373,10 @@ const errors: Record<"es" | "en", Record<string, string>> = {
       "Use a category of 2–40 characters: letters, numbers, spaces or hyphens.",
     hashtags_limit: "You can add up to 20 different hashtags to a post.",
     crop_invalid: "The crop is invalid. Adjust the image and try again.",
+    post_title_invalid:
+      "The title can have up to 200 characters. You can also leave it blank.",
+    post_changed:
+      "This post changed in another window. Your draft is still here. Load the latest version before editing it again.",
     profile_changed:
       "The profile changed in another window. Reopen the editor to review it.",
     profile_details_invalid:

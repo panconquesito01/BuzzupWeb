@@ -23,6 +23,7 @@ import { MediaUploader } from "./media/media-uploader";
 import { useDraftStorage } from "./privacy/draft-storage";
 import { functionalAllowed } from "@/lib/cookie-preferences";
 type Draft = {
+  title: string;
   gifId: string | null;
   body: string;
   topic: string;
@@ -34,6 +35,7 @@ type Draft = {
 };
 function readDraft(raw: string | null): Draft {
   const empty: Draft = {
+    title: "",
     gifId: null,
     body: "",
     topic: "general",
@@ -46,7 +48,10 @@ function readDraft(raw: string | null): Draft {
   if (!raw) return empty;
   try {
     const d = JSON.parse(raw);
-    if ((d.version === 2 || d.version === 3) && typeof d.body === "string") {
+    if (
+      (d.version === 2 || d.version === 3 || d.version === 4) &&
+      typeof d.body === "string"
+    ) {
       const media: Media[] = Array.isArray(d.media)
         ? d.media
             .filter(
@@ -66,6 +71,7 @@ function readDraft(raw: string | null): Draft {
         : [];
       return {
         ...empty,
+        title: typeof d.title === "string" ? d.title.slice(0, 200) : "",
         body: d.body.slice(0, 10000),
         gifId:
           typeof d.gifId === "string" && /^[a-z0-9]{1,100}$/i.test(d.gifId)
@@ -90,19 +96,51 @@ export function ComposeForm({
   me,
   locale,
   onDone,
+  initialPost,
+  onStatusChange,
+  onCancel,
+  onReload,
 }: {
   me: Account;
   locale: Locale;
   onDone: (post: Post) => Promise<void>;
+  initialPost?: Post;
+  onStatusChange?: (status: { dirty: boolean; busy: boolean }) => void;
+  onCancel?: () => void;
+  onReload?: () => Promise<void>;
 }) {
   const t = copy(locale);
   const store = useDraftStorage();
   const key = `buzzup:draft:${me.id}`;
-  const [draft, setDraft] = useState(() => readDraft(store.read(key)));
+  const [initial] = useState<Draft>(() =>
+    initialPost
+      ? {
+          ...readDraft(null),
+          title: initialPost.title ?? "",
+          body: initialPost.body,
+          topic: initialPost.topic,
+          audience: initialPost.audience,
+          media: initialPost.media ?? [],
+          gifId: initialPost.gifId ?? null,
+          allowDownloads: initialPost.allowDownloads,
+          isReel: initialPost.isReel,
+        }
+      : readDraft(store.read(key)),
+  );
+  const [draft, setDraft] = useState(initial);
   const latest = useRef(draft);
   const [busy, setBusy] = useState(false),
     [uploading, setUploading] = useState(false),
     [error, setError] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const content = (d: Draft) => JSON.stringify({ ...d, requestId: undefined });
+  const dirty = content(draft) !== content(initial);
+  function reportBusy(value: boolean) {
+    onStatusChange?.({
+      dirty: content(latest.current) !== content(initial),
+      busy: value,
+    });
+  }
   function change(update: Partial<Omit<Draft, "requestId">>) {
     const next = {
       ...latest.current,
@@ -111,44 +149,66 @@ export function ComposeForm({
     };
     latest.current = next;
     setDraft(next);
-    store.write(key, JSON.stringify({ version: 3, ...next }));
+    reportBusy(busy || uploading);
+    if (!initialPost) store.write(key, JSON.stringify({ version: 4, ...next }));
   }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (
       busy ||
       uploading ||
-      (!draft.body.trim() && !draft.media.length && !draft.gifId)
+      (!draft.title.trim() &&
+        !draft.body.trim() &&
+        !draft.media.length &&
+        !draft.gifId)
     )
       return;
     setBusy(true);
+    reportBusy(true);
     setError("");
+    setConflict(false);
     try {
-      for (const m of draft.media)
-        await api(`/media/${m.id}/description`, {
-          method: "PUT",
-          body: JSON.stringify({ alt: m.alt }),
-        });
-      const post = await api<Post>("/posts", {
-        method: "POST",
-        body: JSON.stringify({
-          body: draft.body,
-          topic: categoryName(draft.topic),
-          gifId: draft.gifId,
-          audience: draft.audience,
-          requestId: draft.requestId,
-          mediaIds: draft.media.map((m) => m.id),
-          allowDownloads: draft.allowDownloads,
-          isReel: draft.isReel,
-          category: "General",
-        }),
-      });
-      store.remove(key);
+      if (!initialPost)
+        for (const m of draft.media)
+          await api(`/media/${m.id}/description`, {
+            method: "PUT",
+            body: JSON.stringify({ alt: m.alt }),
+          });
+      const post = await api<Post>(
+        initialPost ? `/posts/${initialPost.id}` : "/posts",
+        {
+          method: initialPost ? "PUT" : "POST",
+          body: JSON.stringify({
+            revision: initialPost?.revision ?? 0,
+            mediaDescriptions: initialPost
+              ? draft.media.map(({ id, alt }) => ({ id, alt }))
+              : undefined,
+            title: draft.title,
+            body: draft.body,
+            topic: categoryName(draft.topic),
+            gifId: draft.gifId,
+            audience: draft.audience,
+            requestId: draft.requestId,
+            mediaIds: draft.media.map((m) => m.id),
+            allowDownloads: draft.allowDownloads,
+            isReel: draft.isReel,
+            category: "General",
+          }),
+        },
+      );
+      if (!initialPost) store.remove(key);
       await onDone(post);
     } catch (e) {
+      setConflict(
+        !!e &&
+          typeof e === "object" &&
+          "code" in e &&
+          e.code === "post_changed",
+      );
       setError(errorText(e, locale));
     } finally {
       setBusy(false);
+      reportBusy(false);
     }
   }
   const disabled = busy || uploading;
@@ -159,23 +219,49 @@ export function ComposeForm({
           <Avatar name={me.username} src={me.avatarUrl} />
           <strong>@{me.username}</strong>
         </div>
+        <label className="compose-title-field">
+          <span>
+            {message(locale, "Title (optional)", "Título (opcional)")}
+          </span>
+          <input
+            name="postTitle"
+            value={draft.title}
+            maxLength={200}
+            disabled={disabled}
+            placeholder={message(
+              locale,
+              "Give your post a title",
+              "Dale un título a tu publicación",
+            )}
+            onChange={(e) => change({ title: e.target.value })}
+          />
+          <small>{draft.title.length} / 200</small>
+        </label>
         <HashtagEditor
           value={draft.body}
           onChange={(body) => change({ body })}
           disabled={disabled}
           locale={locale}
-          hasAttachment={!!draft.media.length || !!draft.gifId}
+          hasAttachment={
+            !!draft.title.trim() || !!draft.media.length || !!draft.gifId
+          }
         />
         <small className="draft-note">
-          {draft.body || draft.media.length
-            ? functionalAllowed()
-              ? t.draft
-              : message(
-                  locale,
-                  "Draft kept while this session is open",
-                  "Borrador conservado mientras esta sesión esté abierta",
-                )
-            : " "}
+          {initialPost
+            ? message(
+                locale,
+                "Changes are saved only when you confirm.",
+                "Los cambios se guardan cuando los confirmas.",
+              )
+            : draft.body || draft.media.length
+              ? functionalAllowed()
+                ? t.draft
+                : message(
+                    locale,
+                    "Draft kept while this session is open",
+                    "Borrador conservado mientras esta sesión esté abierta",
+                  )
+              : " "}
           <span>{draft.body.length} / 10 000</span>
         </small>
         <MediaUploader
@@ -191,7 +277,10 @@ export function ComposeForm({
                   : false,
             })
           }
-          onBusyChange={setUploading}
+          onBusyChange={(value) => {
+            setUploading(value);
+            reportBusy(value || busy);
+          }}
         />
         <div className="compose-gif-tools">
           <GifPicker
@@ -294,14 +383,44 @@ export function ComposeForm({
             {error}
           </p>
         )}
+        {conflict && onReload && (
+          <button
+            type="button"
+            className="button button-outline"
+            disabled={disabled}
+            onClick={async () => {
+              try {
+                await onReload();
+              } catch (e) {
+                setError(errorText(e, locale));
+              }
+            }}
+          >
+            {message(locale, "Load latest version", "Cargar versión actual")}
+          </button>
+        )}
+        {onCancel && (
+          <button
+            type="button"
+            className="button button-outline"
+            disabled={disabled}
+            onClick={onCancel}
+          >
+            {t.cancel}
+          </button>
+        )}
         <button
           className="button button-coral"
           disabled={
             disabled ||
-            (!draft.body.trim() && !draft.media.length && !draft.gifId)
+            (initialPost && !dirty) ||
+            (!draft.title.trim() &&
+              !draft.body.trim() &&
+              !draft.media.length &&
+              !draft.gifId)
           }
         >
-          {busy ? t.loading : t.publish}
+          {busy ? t.loading : initialPost ? t.saveChanges : t.publish}
           <Send size={17} />
         </button>
       </footer>

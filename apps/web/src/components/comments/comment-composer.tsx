@@ -140,8 +140,14 @@ export function CommentComposer({
       {parent && (
         <div className="comment-replying">
           <span>
-            {message(locale, "Replying to ", "Respondiendo a ")}@
-            {parent.username}
+            <strong>
+              {message(locale, "Replying to ", "Respondiendo a ")}@
+              {parent.username}
+            </strong>
+            <small>
+              {parent.body.slice(0, 110) ||
+                message(locale, "Attachment", "Archivo adjunto")}
+            </small>
           </span>
           <button
             type="button"

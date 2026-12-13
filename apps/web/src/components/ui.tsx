@@ -54,9 +54,13 @@ export function Sheet({
   children,
   wide = false,
   layout = "default",
+  onClosed,
+  layer = 0,
 }: {
   wide?: boolean;
-  layout?: "default" | "media" | "profile" | "compose";
+  layout?: "default" | "media" | "profile" | "compose" | "photo";
+  onClosed?: () => void;
+  layer?: 0 | 1 | 2;
   open: boolean;
   onOpenChange: (value: boolean) => void;
   title: string;
@@ -97,11 +101,24 @@ export function Sheet({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay ref={overlay} className="dialog-overlay" />
+        <Dialog.Overlay
+          ref={overlay}
+          className="dialog-overlay"
+          style={layer ? { zIndex: 40 + layer * 20 } : undefined}
+        />
         <Dialog.Content
           ref={content}
+          style={layer ? { zIndex: 41 + layer * 20 } : undefined}
           data-media-modal
-          className={`dialog-content ${wide ? "dialog-wide" : ""} ${layout === "media" ? "dialog-media" : layout === "profile" ? "dialog-profile" : layout === "compose" ? "dialog-compose" : ""}`}
+          className={`dialog-content ${wide ? "dialog-wide" : ""} ${layout === "media" ? "dialog-media" : layout === "profile" ? "dialog-profile" : layout === "compose" ? "dialog-compose" : layout === "photo" ? "dialog-photo" : ""}`}
+          onEscapeKeyDown={(event) => {
+            if (
+              content.current?.querySelector(
+                ".share-menu[open], .post-menu[open], .comment-more[open]",
+              )
+            )
+              event.preventDefault();
+          }}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             releasePlayback.current?.();
@@ -131,6 +148,7 @@ export function Sheet({
             )
               target.tabIndex = -1;
             target?.focus({ preventScroll: true });
+            onClosed?.();
           }}
         >
           <Dialog.Close

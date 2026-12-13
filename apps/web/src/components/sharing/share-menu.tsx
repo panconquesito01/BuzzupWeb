@@ -42,15 +42,17 @@ export function ShareMenu({
     };
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
         setOpen(false);
         root.current?.querySelector("summary")?.focus();
       }
     };
     document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", escape);
+    document.addEventListener("keydown", escape, true);
     return () => {
       document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", escape);
+      document.removeEventListener("keydown", escape, true);
     };
   }, [open]);
   function url() {
@@ -87,7 +89,13 @@ export function ShareMenu({
         aria-label={
           profileUsername
             ? message(locale, "Share profile", "Compartir perfil")
-            : message(locale, "Share post", "Compartir publicación")
+            : commentId
+              ? message(
+                  locale,
+                  "Share this comment",
+                  "Comparte este comentario",
+                )
+              : message(locale, "Share post", "Compartir publicación")
         }
         onClick={(e) => {
           e.preventDefault();

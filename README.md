@@ -143,3 +143,7 @@ Correcciones de interacción: Guardar cambios del perfil guarda también los acu
 Visor ampliado: pulsar una imagen/GIF abre el archivo elegido con comentarios; galerías con flechas, miniaturas, teclado y deslizamiento móvil. Conserva el borrador de respuesta y el archivo al volver desde acceso. Ver [guía multimedia](docs/tecnica/MULTIMEDIA_Y_CONVERSACIONES.md).
 
 Buscador de GIF rediseñado: panel modal adaptable, búsqueda fija, rueda/tacto funcional, columnas estables al cargar más, reintentos sin perder resultados y preview silencioso por hover/foco. Guías de usuario y multimedia actualizadas.
+
+La edición de publicaciones desde feed, perfil y visor permite cambiar texto, GIF, archivos y visibilidad, conserva interacciones y detecta cambios simultáneos. Consulta [la implementación y sus límites](docs/tecnica/EDICION_DE_PUBLICACIONES.md). La migración EditablePosts se aplica con la inicialización de desarrollo al reiniciar la API.
+
+El título de las publicaciones es opcional y aparece en negrita. Las fotos admiten recorte/giro/ajustes antes de publicar; comentarios y respuestas distinguen acciones y contexto. Consulta [el alcance y los límites](docs/tecnica/COMENTARIOS_Y_EDICION_DE_FOTOS.md). OptionalPostTitles se aplica al reiniciar la API con la inicialización de desarrollo.

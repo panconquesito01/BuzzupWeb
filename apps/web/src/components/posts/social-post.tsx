@@ -4,6 +4,7 @@ import { message } from "@/lib/i18n/messages";
 import { useState } from "react";
 import { api, type Post, type Account, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
+import { postEditPatch } from "@/lib/post-edits";
 import { PostCard } from "@/components/post-card";
 export function SocialPost({
   post,
@@ -22,10 +23,16 @@ export function SocialPost({
   onAuth: () => void;
   hideMedia?: boolean;
 }) {
+  const [notice, setNotice] = useState("");
   const [patch, setPatch] = useState<Partial<Post>>({}),
     [pending, setPending] = useState<string | null>(null),
     [error, setError] = useState("");
-  const p = { ...post, ...patch };
+  const p = {
+    ...post,
+    ...((post.revision ?? 0) > (patch.revision ?? Number.MAX_SAFE_INTEGER)
+      ? {}
+      : patch),
+  };
   const t = copy(locale);
   async function toggle(field: "isLiked" | "isSaved" | "isReposted") {
     if (!me || me.needsAgreements) {
@@ -89,7 +96,7 @@ export function SocialPost({
     const url = `${location.origin}/post/${p.id}`;
     try {
       await navigator.clipboard.writeText(url);
-      setError(message(locale, "Link copied", "Enlace copiado"));
+      setNotice(message(locale, "Link copied", "Enlace copiado"));
     } catch {
       setError(
         message(locale, "Copy this link: ", "Copia este enlace: ") + url,
@@ -111,6 +118,11 @@ export function SocialPost({
   return (
     <div>
       <PostCard
+        onEdited={(saved) => {
+          setPatch((current) => ({ ...current, ...postEditPatch(saved) }));
+          setNotice(message(locale, "Post updated", "Publicación actualizada"));
+          void onChanged().catch(() => {});
+        }}
         hideMedia={hideMedia}
         post={p}
         me={me}
@@ -128,6 +140,11 @@ export function SocialPost({
         repostPending={pending === "isReposted"}
         followPending={pending === "follow"}
       />
+      {notice && (
+        <p className="post-status" role="status">
+          {notice}
+        </p>
+      )}
       {error && (
         <p className="form-error" role="alert">
           {error}

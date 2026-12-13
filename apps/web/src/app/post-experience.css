@@ -1,0 +1,228 @@
+/* Post hierarchy: identity, context, content, then a distinct action rail. */
+.post-card {
+  scroll-margin-top: 140px;
+  scroll-margin-bottom: 90px;
+  padding: 20px 20px 12px;
+  border-radius: 20px;
+  box-shadow: 0 3px 16px color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.post-header {
+  gap: 10px;
+}
+.post-header .avatar {
+  width: 42px;
+  height: 42px;
+}
+.post-author > strong {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.post-author > span {
+  margin-top: 3px;
+}
+.post-edited {
+  font-style: italic;
+}
+.post-context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.post-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+}
+.post-body {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 10px 0 16px;
+  max-width: 76ch;
+}
+.post-text:not(:has(.post-media-frame)) .post-body {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.post-media-frame {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 0 -5px 14px;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.post-media-frame .media-gallery {
+  width: 100%;
+  margin: 0;
+}
+.post-media-frame .post-art {
+  margin: 0;
+  border-radius: 0;
+}
+.post-media-frame .post-catalog-gif {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.post-media-frame .catalog-gif {
+  margin: 0;
+}
+.post-media-frame .catalog-gif > a {
+  display: block;
+  padding: 5px 8px;
+}
+.post-media-frame .media-grid {
+  border-radius: 0;
+}
+.post-card .post-actions {
+  justify-content: flex-start;
+  gap: 7px;
+  border: 0;
+  padding: 0;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+.post-card .post-actions > button,
+.post-card .post-actions > .share-menu > summary {
+  min-height: 38px;
+  min-width: 38px;
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--muted);
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.post-card .post-actions > .share-menu {
+  min-width: 0;
+}
+.post-card .post-actions > .save-action {
+  margin-left: auto;
+  background: transparent;
+}
+.post-card .post-actions > button:hover,
+.post-card .post-actions > .share-menu > summary:hover {
+  background: var(--accent-soft);
+  color: var(--blue);
+}
+.post-card .post-actions > .liked {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+}
+.post-card .post-actions > .is-reposted,
+.post-card .post-actions > .is-saved {
+  color: var(--blue);
+}
+.post-card .post-menu > div {
+  min-width: 225px;
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.post-menu > div > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.post-menu > div > button svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.post-menu > div > button:hover {
+  background: var(--soft);
+}
+.post-menu > div > .post-remove {
+  color: var(--danger);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  margin-top: 4px;
+}
+.post-menu > div > .post-remove svg {
+  color: var(--danger);
+}
+.compose-footer:has(> button:nth-of-type(2)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.compose-footer:has(> button:nth-of-type(2)) > .form-error {
+  width: 100%;
+  margin: 0;
+}
+.compose-footer:has(> button:nth-of-type(2)) > .button {
+  width: auto;
+  flex: 1;
+}
+.conversation-discussion .post-context {
+  margin-top: 12px;
+}
+.conversation-discussion .post-action-label {
+  display: none;
+}
+.conversation-discussion .post-card .post-actions {
+  gap: 4px;
+}
+@media (max-width: 650px) {
+  .post-card {
+    padding: 16px 14px 10px;
+    border-radius: 16px;
+  }
+  .post-media-frame {
+    margin: 0 -5px 12px;
+    border-radius: 10px;
+  }
+  .post-card .post-actions {
+    gap: 4px;
+  }
+  .post-card .post-actions > button,
+  .post-card .post-actions > .share-menu > summary {
+    padding: 8px;
+    font-size: 11px;
+  }
+  .post-card .post-actions > button > .post-action-label {
+    display: none;
+  }
+  .post-body {
+    font-size: 16px;
+  }
+  .post-text:not(:has(.post-media-frame)) .post-body {
+    font-size: 17px;
+  }
+  .post-menu > div {
+    max-width: calc(100vw - 38px);
+  }
+}
+
+.post-discard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.post-status {
+  color: var(--blue);
+  font-size: 13px;
+  margin: 0 14px 12px;
+}
+
+.compose-footer:has(> button:nth-of-type(2)) > .button-outline {
+  flex: 0 0 auto;
+}
+.compose-footer:has(> button:nth-of-type(2)) > .button-coral {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}

@@ -26,6 +26,18 @@ export default function HelpPage() {
           "Sign in and choose Create post. Your text, topic and audience stay in this browser for your account when storage is available. After publishing to Followers, your conversation opens directly. Attach up to four JPEG/PNG/WebP images (8 MB each) or one MP4/WebM video (50 MB, 3 minutes). You choose whether downloads are allowed.",
         ],
         [
+          "Photos and optional titles",
+          "A title is optional and appears in bold above the description. Use Edit photo to crop, rotate, zoom and adjust brightness or contrast. Apply changes prepares the photo; publish or save to update the post.",
+        ],
+        [
+          "Comments and replies",
+          "Like, reply or share from each comment. Replies show who they address. Hiding replies keeps an open edit. The three-dot menu contains edit and delete; deletion asks for confirmation.",
+        ],
+        [
+          "Edit your posts",
+          "Open your post menu and choose Edit post. Change the text, GIF or files and save. Likes and comments stay. If another window changed it, load the latest version. Closing with unsaved changes asks for confirmation.",
+        ],
+        [
           "Keep the conversation going",
           "Like, save, copy a link or choose Reply. Sign in to reply replaces the conversation temporarily; closing access or signing in returns you to it. Comment drafts and attachments stay scoped to your account and thread. Optional functional storage can keep them between visits. Failed reply loads offer Retry. Use Close or Escape to return to your feed.",
         ],
@@ -78,6 +90,18 @@ export default function HelpPage() {
         [
           "Continúa la conversación",
           "Da Me gusta, guarda, copia un enlace o pulsa Responder. Entrar para responder sustituye temporalmente la conversación; al cancelar el acceso o entrar vuelves a ella. Los borradores y adjuntos de comentarios pertenecen a tu cuenta e hilo. El almacenamiento funcional opcional puede conservarlos entre visitas. Si falla la carga de respuestas, pulsa Reintentar. Usa Cerrar o Escape para volver al feed.",
+        ],
+        [
+          "Fotos y título opcional",
+          "El título es opcional y aparece en negrita encima de la descripción. Usa Editar foto para recortar, girar, acercar y ajustar brillo o contraste. Aplicar cambios prepara la foto; publica o guarda para actualizar la publicación.",
+        ],
+        [
+          "Comentarios y respuestas",
+          "Puedes dar me gusta, responder o compartir cada comentario. Las respuestas muestran a quién se dirigen. Ocultarlas conserva una edición abierta. Los tres puntos reúnen editar y eliminar; eliminar pide confirmación.",
+        ],
+        [
+          "Edita tus publicaciones",
+          "Abre los tres puntos de tu publicación y elige Editar publicación. Cambia el texto, GIF o archivos y guarda. Los me gusta y comentarios se conservan. Si otra ventana la modificó, carga la versión actual. Cerrar con cambios sin guardar requiere confirmación.",
         ],
         [
           "Vídeos, Reels y GIF",

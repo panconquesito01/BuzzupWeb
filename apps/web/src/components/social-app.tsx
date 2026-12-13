@@ -47,6 +47,7 @@ import { copy, errorText } from "@/lib/copy";
 import { PeopleResults } from "./discovery/people-results";
 import { DiscoveryPanel } from "./discovery/discovery-panel";
 import { Avatar, Brand, Sheet } from "./ui";
+import { postEditPatch } from "@/lib/post-edits";
 import { PostCard } from "./post-card";
 import { AuthForm } from "./auth-form";
 import { ComposeForm } from "./compose-form";
@@ -158,7 +159,10 @@ export function SocialApp({
   ]
     .map((p) => ({
       ...p,
-      ...patches[`${identity}:${p.id}`],
+      ...((p.revision ?? 0) >
+      (patches[`${identity}:${p.id}`]?.revision ?? Number.MAX_SAFE_INTEGER)
+        ? {}
+        : patches[`${identity}:${p.id}`]),
     }))
     .filter((p) => kind !== "saved" || p.isSaved);
   useEffect(() => {
@@ -716,6 +720,23 @@ export function SocialApp({
             ) : (
               items.map((post) => (
                 <PostCard
+                  onEdited={(saved) => {
+                    setPatches((current) => ({
+                      ...current,
+                      [`${identity}:${saved.id}`]: {
+                        ...current[`${identity}:${saved.id}`],
+                        ...postEditPatch(saved),
+                      },
+                    }));
+                    setToast(
+                      message(
+                        locale,
+                        "Post updated",
+                        "Publicación actualizada",
+                      ),
+                    );
+                    void refresh().catch(() => {});
+                  }}
                   key={post.id}
                   post={post}
                   me={me ?? null}

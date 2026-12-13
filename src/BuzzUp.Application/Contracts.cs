@@ -10,11 +10,11 @@ public sealed record MyAccount(Guid Id, string Username, string FirstName, strin
     string Email, string Bio, bool ShowRealName, string? AvatarUrl = null, string? CoverUrl = null,bool NeedsAgreements=true, BuzzUp.Domain.Profiles.ProfileDetails? Details=null,int Revision=0,DateTimeOffset? UpdatedAt=null,DateTimeOffset? LastLoginAt=null,bool EmailVerified=false,string Status="active",string Role="member",bool EmailNotifications=true,bool InAppNotifications=true);
 public sealed record PostView(Guid Id, Guid AuthorId, string Username, string DisplayName, string Accent,
     string Body, string Topic, string Audience, DateTimeOffset CreatedAt, int Likes, int Replies,
-    bool IsLiked, bool IsSaved, bool IsFollowing, bool IsSample, string? Illustration, IReadOnlyList<MediaView>? Media = null, bool AllowDownloads = false, bool IsReel = false, int Reposts = 0, bool IsReposted = false, string? AvatarUrl = null,string ProfileChange="", string? GifId=null);
+    bool IsLiked, bool IsSaved, bool IsFollowing, bool IsSample, string? Illustration, IReadOnlyList<MediaView>? Media = null, bool AllowDownloads = false, bool IsReel = false, int Reposts = 0, bool IsReposted = false, string? AvatarUrl = null,string ProfileChange="", string? GifId=null,int Revision=0,DateTimeOffset? UpdatedAt=null,string Title="");
 public sealed record ReplyView(Guid Id, string Username, string DisplayName, string Accent, string Body, DateTimeOffset CreatedAt);
 public sealed record FeedPage(IReadOnlyList<PostView> Items, string? NextCursor);
 public sealed record CreatePostRequest(Guid RequestId, string Body, string Topic = "general",
-    PostAudience Audience = PostAudience.Public, ContentCategory Category = ContentCategory.General, IReadOnlyList<Guid>? MediaIds = null, bool AllowDownloads = false, bool IsReel = false, string? GifId=null);
+    PostAudience Audience = PostAudience.Public, ContentCategory Category = ContentCategory.General, IReadOnlyList<Guid>? MediaIds = null, bool AllowDownloads = false, bool IsReel = false, string? GifId=null,string? Title=null);
 public sealed record RegisterRequest(string Email, string Password, string Username, string FirstName,
     string LastName, DateOnly BirthDate, bool AcceptTerms, string Locale = "es",RegistrationAgreements? Agreements=null);
 public sealed record LoginRequest(string Email, string Password, bool Remember = false);

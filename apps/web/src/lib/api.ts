@@ -57,6 +57,9 @@ export type Post = {
   reposts: number;
   isReposted: boolean;
   gifId?: string | null;
+  title?: string;
+  revision?: number;
+  updatedAt?: string | null;
   profileChange?: "" | "avatar" | "cover";
   avatarUrl: string | null;
 };

@@ -46,6 +46,8 @@ internal static class Endpoints
         { var x = await p.PublishAsync(Actor(u), r, ct); return Results.Created($"/api/v1/posts/{x.Id}", x); }).RequireAuthorization().AddEndpointFilter<LegalAgreementFilter>();
         api.MapGet("/posts/{id:guid}", async (Guid id, ClaimsPrincipal u, ISocialStore s, CancellationToken ct) =>
         { var p = await s.ReadPostAsync(id, Viewer(u), ct); return p is null ? Results.NotFound() : Results.Ok(p); });
+        api.MapPut("/posts/{id:guid}", async (Guid id, EditPostRequest r, ClaimsPrincipal u, EditPostUseCase edit, CancellationToken ct) =>
+            Results.Ok(await edit.ExecuteAsync(id, Actor(u), r, ct))).RequireAuthorization().AddEndpointFilter<LegalAgreementFilter>();
         api.MapDelete("/posts/{id:guid}", async (Guid id, ClaimsPrincipal u, PostUseCases p, CancellationToken ct) =>
         { await p.WithdrawAsync(id, Actor(u), ct); return Results.NoContent(); }).RequireAuthorization().AddEndpointFilter<LegalAgreementFilter>();
         api.MapGet("/posts/{id:guid}/replies", async (Guid id, ClaimsPrincipal u, PostUseCases p, ISocialStore s, CancellationToken ct) =>

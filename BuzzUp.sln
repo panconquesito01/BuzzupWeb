@@ -63,6 +63,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E68
 		apps\web\src\app\not-found.tsx = apps\web\src\app\not-found.tsx
 		apps\web\src\app\media-viewer.css = apps\web\src\app\media-viewer.css
 		apps\web\src\app\gif-picker.css = apps\web\src\app\gif-picker.css
+		apps\web\src\app\post-experience.css = apps\web\src\app\post-experience.css
+		apps\web\src\app\comment-photo-experience.css = apps\web\src\app\comment-photo-experience.css
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
@@ -89,6 +91,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{42EE131A-897
 		apps\web\src\lib\passkeys.ts = apps\web\src\lib\passkeys.ts
 		apps\web\src\lib\profile.ts = apps\web\src\lib\profile.ts
 		apps\web\src\lib\discovery.ts = apps\web\src\lib\discovery.ts
+		apps\web\src\lib\post-edits.ts = apps\web\src\lib\post-edits.ts
+		apps\web\src\lib\media-upload.ts = apps\web\src\lib\media-upload.ts
+		apps\web\src\lib\photo-edit.ts = apps\web\src\lib\photo-edit.ts
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ayuda", "ayuda", "{FC1265E5-C942-5231-AF29-464A6CD652D6}"
@@ -218,6 +223,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{A0DEBFEA
 		apps\web\src\components\media\motion-image.tsx = apps\web\src\components\media\motion-image.tsx
 		apps\web\src\components\media\use-media-navigation.ts = apps\web\src\components\media\use-media-navigation.ts
 		apps\web\src\components\media\media-viewer-context.tsx = apps\web\src\components\media\media-viewer-context.tsx
+		apps\web\src\components\media\photo-editor.tsx = apps\web\src\components\media\photo-editor.tsx
+		apps\web\src\components\media\use-photo-editor.ts = apps\web\src\components\media\use-photo-editor.ts
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", "{FDC5D428-2329-5A6E-BCE9-9FF798C010B1}"
@@ -238,6 +245,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "posts", "posts", "{47A0C9C2
 		apps\web\src\components\posts\reels-page.tsx = apps\web\src\components\posts\reels-page.tsx
 		apps\web\src\components\posts\use-reel-navigation.ts = apps\web\src\components\posts\use-reel-navigation.ts
 		apps\web\src\components\posts\social-post.tsx = apps\web\src\components\posts\social-post.tsx
+		apps\web\src\components\posts\edit-post-dialog.tsx = apps\web\src\components\posts\edit-post-dialog.tsx
+		apps\web\src\components\posts\post-actions.tsx = apps\web\src\components\posts\post-actions.tsx
+		apps\web\src\components\posts\post-menu.tsx = apps\web\src\components\posts\post-menu.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "privacy", "privacy", "{E3DD797A-8665-58C8-832B-BE2B047B896C}"
