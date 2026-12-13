@@ -1,9 +1,11 @@
 "use client";
+import { message, formatMessage } from "@/lib/i18n/messages";
+
 import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
+import { useRouter } from "@/components/navigation/use-localized-router";
+import Link from "@/components/navigation/localized-link";
+import { MotionImage } from "@/components/media/motion-image";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import { Settings, ArrowLeft, CalendarDays } from "lucide-react";
@@ -21,6 +23,7 @@ import { SettingsForm } from "@/components/profile-settings";
 import { Conversation } from "@/components/conversation";
 import { AgreementReview } from "@/components/legal/agreement-review";
 import { PeopleList } from "./people-list";
+import { ShareMenu } from "@/components/sharing/share-menu";
 type Pane = {
   kind: "followers" | "following" | "edit" | "post" | "legal";
   id?: string;
@@ -33,8 +36,7 @@ export function ProfilePage({
 }) {
   const router = useRouter();
   const { locale } = useSitePreferences();
-  const t = copy(locale),
-    en = locale === "en";
+  const t = copy(locale);
   const [tab, setTab] = useState("all"),
     [dialog, setDialog] = useState<{ open: boolean; pane: Pane }>({
       open: false,
@@ -136,9 +138,7 @@ export function ProfilePage({
       : pane.kind === "post"
         ? t.conversation
         : pane.kind === "legal"
-          ? en
-            ? "Review agreements"
-            : "Revisar acuerdos"
+          ? message(locale, "Review agreements", "Revisar acuerdos")
           : pane.kind === "followers"
             ? t.followers
             : t.following;
@@ -147,15 +147,18 @@ export function ProfilePage({
       <header className="social-page-top">
         <Brand />
         <nav>
-          <Link href="/" aria-label={en ? "Back to feed" : "Volver al feed"}>
+          <Link
+            href="/"
+            aria-label={message(locale, "Back to feed", "Volver al feed")}
+          >
             <ArrowLeft size={18} />
-            {en ? "Feed" : "Inicio"}
+            {message(locale, "Feed", "Inicio")}
           </Link>
           <Link href="/reels">Reels</Link>
           {me && (
             <Link
               href="/settings"
-              aria-label={en ? "Settings" : "Configuración"}
+              aria-label={message(locale, "Settings", "Configuración")}
             >
               <Settings size={20} />
             </Link>
@@ -166,7 +169,9 @@ export function ProfilePage({
         {isLoading && <p role="status">{t.loading}…</p>}
         {error && (
           <div className="empty-state">
-            <h1>{en ? "Profile unavailable" : "Perfil no disponible"}</h1>
+            <h1>
+              {message(locale, "Profile unavailable", "Perfil no disponible")}
+            </h1>
             <p>{errorText(error, locale)}</p>
             <button
               className="button button-outline"
@@ -181,15 +186,15 @@ export function ProfilePage({
             <section className="profile-header">
               <div className="profile-cover">
                 {p.coverUrl ? (
-                  <Image
+                  <MotionImage
                     src={p.coverUrl}
-                    alt={
-                      en
-                        ? `Cover for ${p.displayName}`
-                        : `Portada de ${p.displayName}`
-                    }
+                    alt={formatMessage(
+                      locale,
+                      "Cover for {0}",
+                      "Portada de {0}",
+                      [p.displayName],
+                    )}
                     fill
-                    unoptimized
                   />
                 ) : (
                   <span aria-hidden="true">↗</span>
@@ -197,31 +202,65 @@ export function ProfilePage({
               </div>
               <div className="profile-heading-row">
                 <Avatar name={p.username} src={p.avatarUrl} size="large" />
-                {me?.id === p.id ? (
-                  <button
-                    className="button button-outline"
-                    onClick={() => show({ kind: "edit" })}
-                  >
-                    {en ? "Edit profile" : "Editar perfil"}
-                  </button>
-                ) : (
-                  <button
-                    className="button button-ink"
-                    onClick={() => void follow()}
-                    disabled={pending}
-                    aria-pressed={p.isFollowing}
-                  >
-                    {p.isFollowing ? t.following : t.follow}
-                  </button>
-                )}
+                <div className="profile-heading-actions">
+                  <ShareMenu
+                    profileUsername={p.username}
+                    locale={locale}
+                    labeled
+                  />
+                  {me?.id === p.id ? (
+                    <button
+                      className="button button-outline"
+                      onClick={() => show({ kind: "edit" })}
+                    >
+                      {message(locale, "Edit profile", "Editar perfil")}
+                    </button>
+                  ) : (
+                    <button
+                      className="button button-ink"
+                      onClick={() => void follow()}
+                      disabled={pending}
+                      aria-pressed={p.isFollowing}
+                    >
+                      {p.isFollowing ? t.following : t.follow}
+                    </button>
+                  )}
+                </div>
               </div>
               <h1>{p.displayName}</h1>
               <p className="profile-username">@{p.username}</p>
               {p.bio && <p className="profile-bio">{p.bio}</p>}
+              {p.details && (
+                <div className="profile-public-details">
+                  {p.details.pronouns && <span>{p.details.pronouns}</span>}
+                  {p.details.gender && <span>{p.details.gender}</span>}
+                  {(p.details.country || p.details.city) && (
+                    <span>
+                      {[p.details.city, p.details.country]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>
+                  )}
+                  {p.details.website && (
+                    <a
+                      href={p.details.website}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow ugc"
+                    >
+                      {p.details.website.replace(/^https?:\/\//, "")}
+                    </a>
+                  )}
+                  {p.details.interests?.map((interest) => (
+                    <span className="profile-interest" key={interest}>
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              )}
               {p.joinedAt && (
                 <p className="profile-joined">
                   <CalendarDays size={15} />
-                  {en ? "Joined " : "Se unió en "}
+                  {message(locale, "Joined ", "Se unió en ")}
                   {new Intl.DateTimeFormat(locale, {
                     month: "long",
                     year: "numeric",
@@ -231,13 +270,15 @@ export function ProfilePage({
               <div className="profile-stats">
                 <button onClick={() => show({ kind: "followers" })}>
                   <strong>{p.followers}</strong>{" "}
-                  {en ? "followers" : "seguidores"}
+                  {message(locale, "followers", "seguidores")}
                 </button>
                 <button onClick={() => show({ kind: "following" })}>
-                  <strong>{p.following}</strong> {en ? "following" : "seguidos"}
+                  <strong>{p.following}</strong>{" "}
+                  {message(locale, "following", "seguidos")}
                 </button>
                 <span>
-                  <strong>{p.posts}</strong> {en ? "posts" : "publicaciones"}
+                  <strong>{p.posts}</strong>{" "}
+                  {message(locale, "posts", "publicaciones")}
                 </span>
               </div>
               {actionError && (
@@ -248,28 +289,34 @@ export function ProfilePage({
               {me?.id === p.id && me.needsAgreements && (
                 <div className="session-notice">
                   <span>
-                    {en
-                      ? "Review your agreements before interacting."
-                      : "Revisa tus acuerdos antes de interactuar."}
+                    {message(
+                      locale,
+                      "Review your agreements before interacting.",
+                      "Revisa tus acuerdos antes de interactuar.",
+                    )}
                   </span>
                   <button
                     className="button button-outline"
                     onClick={() => show({ kind: "legal" })}
                   >
-                    {en ? "Review" : "Revisar"}
+                    {message(locale, "Review", "Revisar")}
                   </button>
                 </div>
               )}
             </section>
             <nav
               className="profile-tabs"
-              aria-label={en ? "Profile content" : "Contenido del perfil"}
+              aria-label={message(
+                locale,
+                "Profile content",
+                "Contenido del perfil",
+              )}
             >
               {[
-                ["all", en ? "All" : "Todo"],
-                ["photos", en ? "Photos" : "Fotos"],
-                ["videos", en ? "Videos" : "Vídeos"],
-                ["reposts", en ? "Reposts" : "Republicaciones"],
+                ["all", message(locale, "All", "Todo")],
+                ["photos", message(locale, "Photos", "Fotos")],
+                ["videos", message(locale, "Videos", "Vídeos")],
+                ["reposts", message(locale, "Reposts", "Republicaciones")],
               ].map(([key, label]) => (
                 <button
                   key={key}
@@ -296,14 +343,18 @@ export function ProfilePage({
               {!feedLoading && !feedError && !posts.length && (
                 <div className="empty-state">
                   <h2>
-                    {en
-                      ? "Nothing here yet."
-                      : "Todavía no hay contenido aquí."}
+                    {message(
+                      locale,
+                      "Nothing here yet.",
+                      "Todavía no hay contenido aquí.",
+                    )}
                   </h2>
                   <p>
-                    {en
-                      ? "Posts visible to you will appear in this section."
-                      : "Aquí aparecerán las publicaciones que puedas ver en esta sección."}
+                    {message(
+                      locale,
+                      "Posts visible to you will appear in this section.",
+                      "Aquí aparecerán las publicaciones que puedas ver en esta sección.",
+                    )}
                   </p>
                 </div>
               )}
@@ -311,7 +362,7 @@ export function ProfilePage({
                 <div key={`${viewer}:${post.id}`}>
                   {post.authorId !== p.id && (
                     <p className="repost-label">
-                      {p.displayName} {en ? "reposted" : "republicó"}
+                      {p.displayName} {message(locale, "reposted", "republicó")}
                     </p>
                   )}
                   <SocialPost
@@ -341,12 +392,20 @@ export function ProfilePage({
         )}
       </main>
       <footer className="social-page-footer">
-        <Link href="/legal">{en ? "Legal center" : "Centro legal"}</Link>
-        <Link href="/ayuda">{en ? "Help" : "Ayuda"}</Link>
+        <Link href="/legal">
+          {message(locale, "Legal center", "Centro legal")}
+        </Link>
+        <Link href="/ayuda">{message(locale, "Help", "Ayuda")}</Link>
       </footer>
       <Sheet
         wide={pane.kind === "post"}
-        layout={pane.kind === "post" ? "media" : "default"}
+        layout={
+          pane.kind === "post"
+            ? "media"
+            : pane.kind === "edit"
+              ? "profile"
+              : "default"
+        }
         open={dialog.open}
         onOpenChange={(open) => setDialog((d) => ({ ...d, open }))}
         title={title}

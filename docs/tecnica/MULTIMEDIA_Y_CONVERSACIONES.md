@@ -80,3 +80,13 @@ La revisión del catálogo legal `2026-12-09.1-draft` documenta la cookie funcio
 `useVideoControls` separa la visibilidad de la lógica multimedia. La inactividad de 1800 ms oculta los controles secundarios durante reproducción, dejando sonido y progreso; puntero/teclado los recuperan. Pausa, foco de teclado y arrastre mantienen la interfaz visible. El foco dejado por un clic de ratón no bloquea la ocultación; pointerup/cancel de ventana libera el estado de arrastre, incluso si termina fuera. Los temporizadores y listeners se limpian al desmontar. Opacidad 160 ms con `--ease`; sin transición con teclado ni movimiento reducido.
 
 Referencias consultadas: [controles documentados por TikTok](https://developers.tiktok.com/docs/en/embed-player) y [separación de pausa/sonido en Reels](https://www.socialmediatoday.com/news/instagram-adds-ability-to-pause-reels-with-a-single-tap/815150/). La composición y el reproductor son propios de BuzzUp; no se embeben esas plataformas.
+
+## Tamaño de GIF y orden de publicaciones (2026-12-13)
+
+`resolveGif` solicita las dimensiones/rendición original para publicaciones y comentarios; las búsquedas y previews conservan la rendición compacta. `CatalogGif` recibe presentación post/comment/preview y calcula un tamaño sin ampliar por encima de la fuente ni deformar su relación de aspecto. Los límites de altura son640/320/160px respectivamente y el ancho nunca supera al contenedor. Se eliminaron los límites fijos250×180 de la vista publicada. El vídeo animado permanece silencioso y sin controles nativos.
+
+Las tarjetas siguen el orden del DOM: autor, texto, medios/GIF, categoría y acciones. Se retiró el reordenamiento flex que adelantaba medios no etiquetados y arte de muestra. Los lectores de pantalla y la presentación visual coinciden.
+
+ShareMenu expone opcionalmente onRepost/isReposted/repostPending; PostCard solo proporciona la acción cuando Audience es Public. Los handlers existentes conservan la autorización, reversión en error e idempotencia. El menú del perfil acepta un destino discriminado profileUsername en lugar de postId; construye únicamente la ruta pública `/u/{username}`. Copiar/compartir no agrega información privada al enlace. El backend mantiene la prohibición de republicar Followers.
+
+La presentación stage del GIF ocupa el visor y utiliza object-fit: contain en un área flexible, conservando la proporción sin invadir los comentarios de móvil. La pausa sigue disponible y el contenido animado respeta movimiento reducido.

@@ -18,7 +18,8 @@
     "lint": "npm run lint -w @buzzup/web",
     "test:api": "dotnet test",
     "test:e2e": "playwright test",
-    "format:check": "prettier --check \"apps/web/src/**/*.{ts,tsx,css}\" \"apps/web/*.ts\" \"apps/web/*.mjs\" \"scripts/*.mjs\" \"tests/browser/*.ts\" \"playwright.config.ts\""
+    "format:check": "prettier --check \"apps/web/src/**/*.{ts,tsx,css}\" \"apps/web/*.ts\" \"apps/web/*.mjs\" \"scripts/*.mjs\" \"tests/browser/*.ts\" \"playwright.config.ts\"",
+    "i18n:check": "node scripts/check-i18n.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

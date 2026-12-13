@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="../../content/email/catalog.json" LogicalName="BuzzUp.Email.Catalog.json" />
     <EmbeddedResource Include="../../content/legal/catalog.json" LogicalName="BuzzUp.Legal.Catalog.json" />
     <EmbeddedResource Include="Email/Assets/buzzup-symbol.png" LogicalName="BuzzUp.Email.Logo.png" />
     <PackageReference Include="MailKit" />

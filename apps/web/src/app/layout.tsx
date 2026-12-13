@@ -1,3 +1,5 @@
+import { SkipLink } from "@/components/navigation/skip-link";
+import { copy } from "@/lib/copy";
 import type { Metadata } from "next";
 import { serverPreferences } from "@/lib/server-preferences";
 import { CookiePreferences } from "@/components/privacy/cookie-preferences";
@@ -6,7 +8,7 @@ import { SitePreferences } from "@/components/navigation/site-preferences";
 import { RouteShell } from "@/components/navigation/route-shell";
 import { PlaybackPreferencesProvider } from "@/components/media/playback-preferences";
 import "./globals.css";
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "BuzzUp — Lo que te mueve, nos conecta",
   description:
     "Un espacio para compartir ideas, descubrir personas y empezar buenas conversaciones.",
@@ -16,6 +18,14 @@ export const metadata: Metadata = {
     apple: "/brand/buzzup-symbol.svg",
   },
 };
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await serverPreferences();
+  return {
+    ...baseMetadata,
+    title: `BuzzUp — ${copy(locale).tagline}`,
+    description: copy(locale).subheading,
+  };
+}
 export default async function RootLayout({
   children,
 }: {
@@ -27,12 +37,10 @@ export default async function RootLayout({
     // Limit tolerance to this element; descendant content retains hydration validation.
     <html lang={locale} data-theme={theme} suppressHydrationWarning>
       <body>
-        <a className="skip-link" href="#main">
-          {locale === "es" ? "Saltar al contenido" : "Skip to content"}
-        </a>
         <DraftStorageProvider>
-          <CookiePreferences initial={choice} locale={locale} />
           <SitePreferences locale={locale} theme={theme}>
+            <SkipLink />
+            <CookiePreferences initial={choice} />
             <PlaybackPreferencesProvider initialMuted={muted}>
               <RouteShell>{children}</RouteShell>
             </PlaybackPreferencesProvider>

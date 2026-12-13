@@ -17,6 +17,7 @@ public sealed class AccountUseCases(IAccounts accounts, IClock clock,ILegalPolic
             throw new RuleViolation("password_length");
         var profile = MemberProfile.Create(Guid.CreateVersion7(), request.Username, request.FirstName,
             request.LastName, request.BirthDate, clock.UtcNow);
+        profile.SetDetails(new ProfileDetails(Locale:request.Locale));
         return accounts.CreateAsync(profile, email.Address, request.Password, ct, request.Locale,request.Agreements);
     }
 }

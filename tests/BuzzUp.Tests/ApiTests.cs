@@ -36,7 +36,7 @@ public sealed partial class ApiTests : IAsyncLifetime
         await using var c = new NpgsqlConnection(Admin); await c.OpenAsync();
         await using var command = new NpgsqlCommand($"DROP DATABASE IF EXISTS \"{database}\" WITH (FORCE)", c); await command.ExecuteNonQueryAsync();
     }
-    private static RegistrationAgreements AcceptedAgreements()=>new("2026-12-08.2-draft",true,true,true,true);
+    private RegistrationAgreements AcceptedAgreements()=>new(factory.Services.GetRequiredService<ILegalPolicy>().Version,true,true,true,true);
     private HttpClient NewClient() => factory.CreateClient(new() { BaseAddress = new Uri("http://localhost"), AllowAutoRedirect = false, HandleCookies = true });
     private static async Task<HttpResponseMessage> Write(HttpClient c, HttpMethod method, string path, object? body = null)
     {
@@ -46,10 +46,10 @@ public sealed partial class ApiTests : IAsyncLifetime
         if (body is not null) request.Content = JsonContent.Create(body);
         return await c.SendAsync(request);
     }
-    private async Task<(MyAccount Account, RegisterRequest Registration)> Register(HttpClient c, bool confirm = true)
+    private async Task<(MyAccount Account, RegisterRequest Registration)> Register(HttpClient c, bool confirm = true, string locale = "es")
     {
         var key = "test" + Guid.NewGuid().ToString("N")[..10];
-        var r = new RegisterRequest(key + "@example.invalid", "a private test passphrase 42", key, "PrivateFirst", "PrivateLast", new(1992, 2, 1), true, "es", AcceptedAgreements());
+        var r = new RegisterRequest(key + "@example.invalid", "a private test passphrase 42", key, "PrivateFirst", "PrivateLast", new(1992, 2, 1), true, locale, AcceptedAgreements());
         var registered = await Write(c, HttpMethod.Post, "/auth/register", r);
         Assert.Equal(HttpStatusCode.Accepted, registered.StatusCode);
         var file = Directory.GetFiles(mail).Select(File.ReadAllText).Select(x => JsonDocument.Parse(x)).Single(x => x.RootElement.GetProperty("to").GetString() == r.Email);

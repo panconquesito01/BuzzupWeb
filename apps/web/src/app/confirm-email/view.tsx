@@ -1,13 +1,15 @@
 "use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useSearchParams } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import { Mail, Check, ArrowUpRight, ShieldCheck, RotateCw } from "lucide-react";
-import { api, ApiError, type Locale } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
 import { AccountPage } from "@/components/auth/account-page";
 import { accountCopy } from "@/components/auth/account-copy";
-export function Confirmation({ locale }: { locale: Locale }) {
+export function Confirmation() {
+  const { locale } = useSitePreferences();
   const params = useSearchParams();
   const [status, setStatus] = useState<"ready" | "ok" | "invalid" | "network">(
       "ready",
@@ -37,7 +39,11 @@ export function Confirmation({ locale }: { locale: Locale }) {
         body: JSON.stringify({ accountId: id, code }),
       });
       setStatus("ok");
-      window.history.replaceState(null, "", location.pathname);
+      window.history.replaceState(
+        null,
+        "",
+        location.pathname + "?lang=" + locale,
+      );
     } catch (e) {
       setStatus(
         e instanceof ApiError && e.code === "confirmation_invalid"

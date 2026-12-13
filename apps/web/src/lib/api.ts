@@ -1,4 +1,4 @@
-export type Locale = "es" | "en";
+export type { Locale } from "./i18n/locales";
 export type Account = {
   id: string;
   username: string;
@@ -11,6 +11,13 @@ export type Account = {
   avatarUrl: string | null;
   coverUrl: string | null;
   needsAgreements: boolean;
+  details?: import("./profile").ProfileDetails;
+  revision?: number;
+  updatedAt?: string | null;
+  lastLoginAt?: string | null;
+  emailVerified?: boolean;
+  status?: string;
+  role?: string;
 };
 export type Profile = {
   id: string;
@@ -25,6 +32,7 @@ export type Profile = {
   avatarUrl: string | null;
   coverUrl: string | null;
   joinedAt: string | null;
+  details?: import("./profile").PublicProfileDetails;
 };
 export type Post = {
   id: string;
@@ -48,6 +56,8 @@ export type Post = {
   isReel: boolean;
   reposts: number;
   isReposted: boolean;
+  gifId?: string | null;
+  profileChange?: "" | "avatar" | "cover";
   avatarUrl: string | null;
 };
 export type Reply = {

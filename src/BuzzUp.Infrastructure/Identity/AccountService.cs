@@ -23,7 +23,7 @@ public sealed class AccountService(UserManager<Account> users, SignInManager<Acc
         Guid eventId;
         await using (var transaction = await db.Database.BeginTransactionAsync(ct))
         {
-            var user = new Account { Id = profile.Id, Email = email, UserName = profile.Username, AcceptedTerms = true };
+            var user = new Account { Id = profile.Id, Email = email, UserName = profile.Username, AcceptedTerms = true,CreatedAt=clock.UtcNow,UpdatedAt=clock.UtcNow };
             try
             {
                 var result = await users.CreateAsync(user, password);
@@ -83,10 +83,11 @@ public sealed class AccountService(UserManager<Account> users, SignInManager<Acc
         var user = await users.FindByEmailAsync(r.Email.Trim());
         if (user is null) return new(false, "login_invalid");
         var result = await signIn.PasswordSignInAsync(user, r.Password, r.Remember, lockoutOnFailure: true);
-        return new(result.Succeeded, result.IsLockedOut ? "account_locked" : result.IsNotAllowed ? "email_confirmation_required" : result.Succeeded ? null : "login_invalid");
+        if(result.Succeeded){user.LastLoginAt=clock.UtcNow;await users.UpdateAsync(user);}
+        return new(result.Succeeded, result.RequiresTwoFactor ? "two_factor_required" : result.IsLockedOut ? "account_locked" : result.IsNotAllowed ? "email_confirmation_required" : result.Succeeded ? null : "login_invalid");
     }
     public Task LogoutAsync() => signIn.SignOutAsync();
     public Task<MyAccount?> GetMeAsync(Guid id, CancellationToken ct) =>
         (from p in db.Profiles.AsNoTracking() join u in db.Users on p.Id equals u.Id where p.Id == id
-         select new MyAccount(p.Id, p.Username, p.FirstName, p.LastName, p.BirthDate, u.Email!, p.Bio, p.ShowRealName,p.AvatarId!=null?"/api/v1/media/"+p.AvatarId:null,p.CoverId!=null?"/api/v1/media/"+p.CoverId:null,!db.AgreementReceipts.Any(a=>a.AccountId==p.Id&&a.Version==legal.Version&&a.ContentHash==legal.ContentHash))).SingleOrDefaultAsync(ct);
+         select new MyAccount(p.Id, p.Username, p.FirstName, p.LastName, p.BirthDate, u.Email!, p.Bio, p.ShowRealName,p.AvatarId!=null?"/api/v1/media/"+p.AvatarId+(db.MediaAssets.Any(m=>m.Id==p.AvatarId&&m.Kind==BuzzUp.Domain.Media.MediaKind.Gif)?"?animated=1":""):null,p.CoverId!=null?"/api/v1/media/"+p.CoverId+(db.MediaAssets.Any(m=>m.Id==p.CoverId&&m.Kind==BuzzUp.Domain.Media.MediaKind.Gif)?"?animated=1":""):null,!db.AgreementReceipts.Any(a=>a.AccountId==p.Id&&a.Version==legal.Version&&a.ContentHash==legal.ContentHash),new ProfileDetails(p.Gender,p.Pronouns,p.Country,p.City,p.Website,p.SecondaryPhone,p.PreferredLocale,p.Interests,p.ShowGender,p.ShowPronouns,p.ShowLocation,p.ShowWebsite,p.ShowInterests,p.CommercialConsent),p.Revision,p.UpdatedAt,u.LastLoginAt,u.EmailConfirmed,u.Status,u.Role,u.EmailNotifications,u.InAppNotifications)).SingleOrDefaultAsync(ct);
 }

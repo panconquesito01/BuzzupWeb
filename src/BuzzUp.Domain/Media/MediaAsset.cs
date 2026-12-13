@@ -20,7 +20,7 @@ public sealed class MediaAsset
  private MediaAsset() { }
  public static MediaAsset Create(Guid id, Guid owner, MediaKind kind, MediaPurpose purpose, string key, string? poster, string mime, int width, int height, double duration, string alt, DateTimeOffset now)
  {
-  if (owner == Guid.Empty || !Enum.IsDefined(kind) || !Enum.IsDefined(purpose) || (purpose is MediaPurpose.Avatar or MediaPurpose.Cover && kind != MediaKind.Image)) throw new RuleViolation("media_invalid");
+  if (owner == Guid.Empty || !Enum.IsDefined(kind) || !Enum.IsDefined(purpose) || (purpose is MediaPurpose.Avatar or MediaPurpose.Cover && kind == MediaKind.Video)) throw new RuleViolation("media_invalid");
   if (width <= 0 || height <= 0 || duration < 0 || duration > 180 || !double.IsFinite(duration) || alt.Length > 500) throw new RuleViolation("media_invalid");
   return new() { Id=id, OwnerId=owner, Kind=kind, Purpose=purpose, StorageKey=key, PosterKey=poster, MimeType=mime, Width=width, Height=height, Duration=duration, Alt=alt.Trim(), CreatedAt=now };
  }

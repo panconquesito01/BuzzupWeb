@@ -1,6 +1,6 @@
 # Referencia técnica de BuzzUp
 
-Actualizada: 9 de diciembre de 2026. Complementa el [README](../../README.md), el [ADR inicial](../adr/0001-first-increment.md) y la [especificación futura](../../BUZZUP_PLAN_DE_PRODUCCION.md).
+Actualizada: 12 de diciembre de 2026. Complementa el [README](../../README.md), el [ADR inicial](../adr/0001-first-increment.md) y la [especificación futura](../../BUZZUP_PLAN_DE_PRODUCCION.md).
 
 ## Estado implementado
 
@@ -106,7 +106,7 @@ Separar casos de uso, composición, persistencia, transportes, plantillas y work
 
 `.editorconfig` fija UTF-8 para archivos de texto. La solución clásica `BuzzUp.sln` usa UTF-8 con BOM y CRLF para que Visual Studio reconozca nombres como «BuzzUp.Web (código)». Los textos visibles deben conservar tildes; los identificadores técnicos estables no se renombran para introducirlas. Guardar un archivo en UTF-8 no corrige por sí solo un texto ya mal codificado: comprobar también su contenido. No se reescriben en bloque archivos ajenos o generados.
 
-Las pantallas de cuenta usan AccountPage para composición, PasswordField para visibilidad/Bloq Mayús y formularios separados para acceso, solicitud de recuperación y nueva contraseña. Confirmation conserva solo el estado de esa acción. La hoja account.css contiene su estilo y account-copy.ts su traducción ES/EN. No se añadió la recuperación al componente central del feed.
+Las pantallas de cuenta usan AccountPage para composición, PasswordField para visibilidad/Bloq Mayús y formularios separados para acceso, solicitud de recuperación y nueva contraseña. Confirmation conserva solo el estado de esa acción. La hoja account.css contiene su estilo y account-copy.ts y los catálogos de i18n sus traducciones en ocho idiomas. No se añadió la recuperación al componente central del feed.
 
 
 ## Paginación de perfiles, comentarios y reels
@@ -120,3 +120,33 @@ El feed utiliza `useActionLocks` para impedir solicitudes simultáneas de la mis
 
 
 La implementación de archivos, comentarios enriquecidos, navegación compartida y Reels se detalla en [multimedia y conversaciones](MULTIMEDIA_Y_CONVERSACIONES.md). La ruta Next de subida transmite el archivo a la API; las autorizaciones y transformaciones se conservan en los adaptadores/casos de uso, sin trasladar reglas de negocio al visor.
+
+
+## SDK, runtime y parches de seguridad
+
+`global.json` establece SDK 10.0.303 como mínimo probado, `latestFeature` y `allowPrerelease=false`: selecciona la banda estable más reciente instalada dentro de 10.0, compatible con el entorno local y sin exigir 10.0.404. SDK y runtime son versiones distintas. `Directory.Build.props` fija el runtime mínimo 10.0.16; tanto Microsoft.NETCore.App como Microsoft.AspNetCore.App figuran con ese mínimo en el runtimeconfig generado. Instalar esos runtimes o un parche compatible posterior en otros equipos.
+
+Los paquetes centrales Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.AspNetCore.Mvc.Testing y Microsoft.EntityFrameworkCore.Design se alinean en 10.0.16; Identity.Core se resuelve transitivamente en 10.0.16. `dotnet-ef` usa la misma versión mediante `dotnet-tools.json`. Esta actualización responde a [GHSA-47j5-f64q-w7xc](https://github.com/advisories/GHSA-47j5-f64q-w7xc) y [GHSA-fq9x-gv3c-8fxr](https://github.com/advisories/GHSA-fq9x-gv3c-8fxr). La auditoría NuGet y TreatWarningsAsErrors permanecen activas.
+
+Comprobaciones desde la raíz:
+
+```powershell
+dotnet --version
+dotnet --list-sdks
+dotnet --list-runtimes
+dotnet restore BuzzUp.sln
+dotnet tool restore --tool-manifest dotnet-tools.json
+dotnet build BuzzUp.sln -c Release --no-restore
+dotnet test BuzzUp.sln -c Release --no-restore
+dotnet list BuzzUp.sln package --vulnerable --include-transitive --no-restore
+```
+
+Las pruebas de API crean y eliminan bases temporales `buzzup_test_*` con correo Local. El helper de acuerdos obtiene la versión de ILegalPolicy vigente para evitar que una fecha copiada bloquee el registro de las cuentas sintéticas. En Visual Studio, detener depuración, cerrar/reabrir la solución y recompilar permite recargar el SDK y assets NuGet tras el cambio.
+
+## Perfil y acceso seguro
+
+Ver [perfiles y seguridad de cuenta](PERFILES_Y_SEGURIDAD.md) para módulos, recortes/GIF, publicaciones automáticas, privacidad por campo, migración aditiva, TOTP, recuperación y passkeys nativas. La fecha de nacimiento sigue declarada y el teléfono secundario no tiene recuperación SMS.
+
+## Descubrimiento e idiomas
+
+Ver [descubrimiento, comentarios e idiomas](DESCUBRIMIENTO_E_IDIOMAS.md) para categorías creadas por autores, ranking público24h, hashtags, GIF populares internos, enlaces a comentarios, navegación de Reels y ocho locales de interfaz.

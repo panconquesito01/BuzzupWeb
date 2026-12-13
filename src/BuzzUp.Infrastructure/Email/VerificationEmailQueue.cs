@@ -13,10 +13,10 @@ public sealed class VerificationEmailQueue(UserManager<Account> users, BuzzUpDbC
     {
         ct.ThrowIfCancellationRequested();
         var token = await users.GenerateEmailConfirmationTokenAsync(user);
-        var url = AccountActionLinks.Create(config, "/confirm-email", user.Id, token);
+        var url = AccountActionLinks.Create(config, "/confirm-email", user.Id, token,locale);
         var entry = new OutboxEntry { Type = VerificationEmailDispatcher.EventType, SubjectId = user.Id,
             CreatedAt = clock.UtcNow, AvailableAt = clock.UtcNow,
-            Payload = JsonSerializer.Serialize(new VerificationEmail(user.Id, user.Email!, url, locale == "en" ? "en" : "es")) };
+            Payload = JsonSerializer.Serialize(new VerificationEmail(user.Id, user.Email!, url, BuzzUp.Domain.Common.SupportedLocales.Normalize(locale))) };
         db.Outbox.Add(entry);
         return entry.Id;
     }

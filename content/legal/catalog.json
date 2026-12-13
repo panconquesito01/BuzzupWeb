@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-09.1-draft",
+  "version": "2026-12-12.2-draft",
   "status": "draft",
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "operator": {
     "name": "David Steven Rivera Alfonso",
     "kind": "natural-person",
@@ -23,58 +23,124 @@
       "slug": "terminos",
       "title": {
         "es": "Términos y condiciones de uso",
-        "en": "Terms of use"
+        "en": "Terms of use",
+        "pt": "Termos de uso",
+        "fr": "Conditions d'utilisation",
+        "de": "Nutzungsbedingungen",
+        "ru": "Условия использования",
+        "zh": "使用条款",
+        "ja": "利用規約"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Servicio y responsable",
-            "en": "Service and operator"
+            "en": "Service and operator",
+            "pt": "Serviço e operadora",
+            "fr": "Service et opérateur",
+            "de": "Service und Betreiber",
+            "ru": "Сервис и оператор",
+            "zh": "服务和运营商",
+            "ja": "サービスとオペレーター"
           },
           "text": {
             "es": "BuzzUp es una red social en desarrollo operada por David Steven Rivera Alfonso, persona natural en Colombia. Canal: davidrivera0712@gmail.com. Esta edición local no acredita disponibilidad permanente ni un lanzamiento público.",
-            "en": "BuzzUp is a social network in development operated by David Steven Rivera Alfonso, a natural person in Colombia. Contact: davidrivera0712@gmail.com. This local edition does not establish continuous availability or public launch."
+            "en": "BuzzUp is a social network in development operated by David Steven Rivera Alfonso, a natural person in Colombia. Contact: davidrivera0712@gmail.com. This local edition does not establish continuous availability or public launch.",
+            "pt": "BuzzUp é uma rede social em desenvolvimento operada por David Steven Rivera Alfonso, pessoa física na Colômbia. Contato: davidrivera0712@gmail.com. Esta edição local não estabelece disponibilidade contínua ou lançamento público.",
+            "fr": "BuzzUp est un réseau social en développement exploité par David Steven Rivera Alfonso, une personne physique en Colombie. Contact: davidrivera0712@gmail.com. Cette édition locale n'établit pas de disponibilité continue ni de lancement public.",
+            "de": "BuzzUp ist ein in der Entwicklung befindliches soziales Netzwerk, das von David Steven Rivera Alfonso, einer natürlichen Person in Kolumbien, betrieben wird. Kontakt: davidrivera0712@gmail.com. Diese lokale Ausgabe stellt keine kontinuierliche Verfügbarkeit oder öffentliche Veröffentlichung dar.",
+            "ru": "BuzzUp — это развивающаяся социальная сеть, которой управляет David Steven Rivera Alfonso, физическое лицо из Колумбии. Контактное лицо: davidrivera0712@gmail.com. Это локальное издание не обеспечивает постоянную доступность или публичный запуск.",
+            "zh": "BuzzUp is a social network in development operated by David Steven Rivera Alfonso, a natural person in Colombia.联系人：davidrivera0712@gmail.com。此本地版本不建立持续可用性或公开发布。",
+            "ja": "BuzzUp は、コロンビアの自然人 David Steven Rivera Alfonso によって運営されている開発中のソーシャル ネットワークです。連絡先: davidrivera0712@gmail.com。このローカル エディションは、継続的な可用性や一般公開を確立しません。"
           }
         },
         {
           "heading": {
             "es": "Cuenta y privacidad",
-            "en": "Account and privacy"
+            "en": "Account and privacy",
+            "pt": "Conta e privacidade",
+            "fr": "Compte et confidentialité",
+            "de": "Konto und Datenschutz",
+            "ru": "Учетная запись и конфиденциальность",
+            "zh": "账户与隐私",
+            "ja": "アカウントとプライバシー"
           },
           "text": {
             "es": "El registro exige información real, usuario único, mayoría de edad declarada y confirmación del correo. La edad declarada no es verificación documental. Custodia tu contraseña y no suplantes a otras personas. El nombre real permanece oculto hasta que su titular decida mostrarlo.",
-            "en": "Registration requires accurate information, a unique username, declared adulthood and email confirmation. Declared age is not documentary verification. Protect your password and do not impersonate others. Real names stay hidden until their owner chooses to display them."
+            "en": "Registration requires accurate information, a unique username, declared adulthood and email confirmation. Declared age is not documentary verification. Protect your password and do not impersonate others. Real names stay hidden until their owner chooses to display them.",
+            "pt": "O registro requer informações precisas, nome de usuário exclusivo, idade declarada e confirmação por e-mail. A idade declarada não é verificação documental. Proteja sua senha e não se faça passar por outra pessoa. Os nomes reais permanecem ocultos até que o proprietário decida exibi-los.",
+            "fr": "L'inscription nécessite des informations précises, un nom d'utilisateur unique, une majorité déclarée et une confirmation par e-mail. L'âge déclaré ne constitue pas une vérification documentaire. Protégez votre mot de passe et n'usurpez pas l'identité d'autrui. Les vrais noms restent cachés jusqu'à ce que leur propriétaire choisisse de les afficher.",
+            "de": "Für die Registrierung sind genaue Angaben, ein eindeutiger Benutzername, die Angabe der Volljährigkeit und eine E-Mail-Bestätigung erforderlich. Das angegebene Alter ist kein dokumentarischer Nachweis. Schützen Sie Ihr Passwort und geben Sie sich nicht als andere aus. Echte Namen bleiben verborgen, bis ihr Besitzer sie anzeigt.",
+            "ru": "Для регистрации требуется точная информация, уникальное имя пользователя, заявленное совершеннолетие и подтверждение по электронной почте. Заявленный возраст не является документальным подтверждением. Защитите свой пароль и не выдавайте себя за других. Настоящие имена остаются скрытыми до тех пор, пока их владелец не решит их показать.",
+            "zh": "注册需要准确的信息、唯一的用户名、成年声明和电子邮件确认。申报年龄并非文件验证。保护您的密码，不要冒充他人。真实姓名会一直隐藏，直到其所有者选择显示它们为止。",
+            "ja": "登録には、正確な情報、一意のユーザー名、成人であることの宣言、電子メールでの確認が必要です。申告年齢は書類による確認ではありません。パスワードを保護し、他人になりすまさないでください。本名は、所有者が表示を選択するまで非表示のままです。"
           }
         },
         {
           "heading": {
             "es": "Contenido y derechos",
-            "en": "Content and rights"
+            "en": "Content and rights",
+            "pt": "Conteúdo e direitos",
+            "fr": "Contenu et droits",
+            "de": "Inhalt und Rechte",
+            "ru": "Контент и права",
+            "zh": "内容与权利",
+            "ja": "内容と権利"
           },
           "text": {
             "es": "Conservas tus derechos sobre lo que publicas y autorizas el almacenamiento, procesamiento y distribución necesarios según su audiencia. Publica solo material propio o autorizado. Republicar referencia el original, sin transferir autoría ni ampliar su audiencia. Retirar una publicación limita su lectura; no borra por sí solo todas las copias.",
-            "en": "You keep rights to your content and permit storage, processing and distribution needed for its audience. Publish content you own or are authorized to share. Reposting references the original without transferring authorship or expanding its audience. Withdrawing a post restricts access; it does not itself erase every copy."
+            "en": "You keep rights to your content and permit storage, processing and distribution needed for its audience. Publish content you own or are authorized to share. Reposting references the original without transferring authorship or expanding its audience. Withdrawing a post restricts access; it does not itself erase every copy.",
+            "pt": "Você mantém os direitos sobre seu conteúdo e permite o armazenamento, processamento e distribuição necessários para seu público. Publique conteúdo que você possui ou está autorizado a compartilhar. A repostagem faz referência ao original sem transferir autoria ou ampliar seu público. Retirar uma postagem restringe o acesso; ele próprio não apaga todas as cópias.",
+            "fr": "Vous conservez les droits sur votre contenu et autorisez le stockage, le traitement et la diffusion nécessaires à son audience. Publiez du contenu que vous possédez ou que vous êtes autorisé à partager. La republication fait référence à l’original sans transférer la paternité ni élargir son audience. Le retrait d'un message restreint l'accès ; il n’efface pas lui-même chaque copie.",
+            "de": "Sie behalten die Rechte an Ihren Inhalten und gestatten die Speicherung, Verarbeitung und Verbreitung, die für das Publikum erforderlich sind. Veröffentlichen Sie Inhalte, deren Eigentümer Sie sind oder zu deren Weitergabe Sie berechtigt sind. Beim erneuten Posten wird auf das Original verwiesen, ohne die Urheberschaft zu übertragen oder das Publikum zu erweitern. Durch das Zurückziehen eines Beitrags wird der Zugriff eingeschränkt. Es löscht nicht selbst jede Kopie.",
+            "ru": "Вы сохраняете права на свой контент и разрешаете его хранение, обработку и распространение, необходимые для его аудитории. Публикуйте контент, которым вы владеете или которым имеете право делиться. Репост ссылается на оригинал без передачи авторства и расширения аудитории. Удаление публикации ограничивает доступ; он сам не стирает каждую копию.",
+            "zh": "您保留对您的内容的权利，并允许其受众所需的存储、处理和分发。发布您拥有或有权共享的内容。重新发布引用的原始内容，而不转移作者身份或扩大其受众。撤回帖子会限制访问；它本身不会删除每个副本。",
+            "ja": "あなたは、自分のコンテンツに対する権利を保持し、その視聴者に必要な保存、処理、配布を許可します。自分が所有するコンテンツ、または共有が許可されているコンテンツを公開します。再投稿では、著作権を譲渡したり対象読者を拡大したりすることなく、オリジナルを参照します。投稿を取り消すとアクセスが制限されます。それ自体がすべてのコピーを消去するわけではありません。"
           }
         },
         {
           "heading": {
             "es": "Audiencias y descargas",
-            "en": "Audiences and downloads"
+            "en": "Audiences and downloads",
+            "pt": "Públicos e downloads",
+            "fr": "Audiences et téléchargements",
+            "de": "Zielgruppen und Downloads",
+            "ru": "Аудитории и загрузки",
+            "zh": "受众和下载量",
+            "ja": "視聴者数とダウンロード数"
           },
           "text": {
             "es": "Guardar es una referencia privada en BuzzUp. Descargar un archivo es distinto y depende del permiso del autor. Desactivar esa función no recupera archivos ya obtenidos ni impide capturas. Una descarga no concede licencia comercial.",
-            "en": "Saving is a private BuzzUp bookmark. File downloads are different and depend on author permission. Disabling downloads cannot recall existing copies or prevent screenshots. Downloading grants no commercial license."
+            "en": "Saving is a private BuzzUp bookmark. File downloads are different and depend on author permission. Disabling downloads cannot recall existing copies or prevent screenshots. Downloading grants no commercial license.",
+            "pt": "Salvar é um marcador BuzzUp privado. Os downloads de arquivos são diferentes e dependem da permissão do autor. Desativar downloads não pode recuperar cópias existentes nem impedir capturas de tela. O download não concede licença comercial.",
+            "fr": "L'enregistrement est un signet privé BuzzUp. Les téléchargements de fichiers sont différents et dépendent de l'autorisation de l'auteur. La désactivation des téléchargements ne peut pas rappeler les copies existantes ni empêcher les captures d'écran. Le téléchargement n’accorde aucune licence commerciale.",
+            "de": "Das Speichern ist ein privates BuzzUp-Lesezeichen. Das Herunterladen von Dateien ist unterschiedlich und hängt von der Erlaubnis des Autors ab. Durch das Deaktivieren von Downloads können weder vorhandene Kopien zurückgerufen noch Screenshots verhindert werden. Durch das Herunterladen wird keine kommerzielle Lizenz gewährt.",
+            "ru": "Сохранение — это частная закладка BuzzUp. Загрузка файлов различна и зависит от разрешения автора. Отключение загрузок не приведет к вызову существующих копий или предотвращению создания снимков экрана. Загрузка не предоставляет коммерческую лицензию.",
+            "zh": "Saving is a private BuzzUp bookmark. File downloads are different and depend on author permission. Disabling downloads cannot recall existing copies or prevent screenshots.下载不授予任何商业许可。",
+            "ja": "保存はプライベート BuzzUp ブックマークです。ファイルのダウンロードは異なり、作成者の許可に応じて異なります。ダウンロードを無効にすると、既存のコピーを呼び出したり、スクリーンショットを防止したりできません。ダウンロードには商用ライセンスは付与されません。"
           }
         },
         {
           "heading": {
             "es": "Restricciones y evolución",
-            "en": "Restrictions and changes"
+            "en": "Restrictions and changes",
+            "pt": "Restrições e alterações",
+            "fr": "Restrictions et modifications",
+            "de": "Einschränkungen und Änderungen",
+            "ru": "Ограничения и изменения",
+            "zh": "限制和变更",
+            "ja": "制限事項と変更点"
           },
           "text": {
             "es": "Se aplican las Normas de la comunidad. Las categorías adultas previstas requieren controles específicos y siguen deshabilitadas; no se autoriza explotación de menores, material íntimo no consentido, amenazas o fraude. Clubs, cobros, anuncios y verificación real requieren entregas y condiciones separadas. Los cambios materiales tendrán versión y aceptación cuando corresponda. Se preservan derechos legales irrenunciables.",
-            "en": "Community rules apply. Planned adult categories require specific safeguards and remain disabled; child exploitation, non-consensual intimate material, threats and fraud are prohibited. Clubs, billing, ads and actual verification need separate releases and terms. Material changes receive versions and acceptance where appropriate. Non-waivable legal rights remain protected."
+            "en": "Community rules apply. Planned adult categories require specific safeguards and remain disabled; child exploitation, non-consensual intimate material, threats and fraud are prohibited. Clubs, billing, ads and actual verification need separate releases and terms. Material changes receive versions and acceptance where appropriate. Non-waivable legal rights remain protected.",
+            "pt": "Aplicam-se regras comunitárias. As categorias planeadas de adultos exigem salvaguardas específicas e permanecem incapacitadas; exploração infantil, material íntimo não consensual, ameaças e fraudes são proibidos. Clubes, faturamento, anúncios e verificação real precisam de lançamentos e termos separados. Mudanças materiais recebem versões e aceitação quando apropriado. Os direitos legais irrenunciáveis ​​permanecem protegidos.",
+            "fr": "Community rules apply. Les catégories adultes prévues nécessitent des garanties spécifiques et restent handicapées ; L’exploitation des enfants, le matériel intime non consensuel, les menaces et la fraude sont interdits. Les clubs, la facturation, les publicités et la vérification réelle nécessitent des autorisations et des conditions distinctes. Les modifications importantes reçoivent des versions et une acceptation le cas échéant. Non-waivable legal rights remain protected.",
+            "de": "Es gelten die Community-Regeln. Geplante Erwachsenenkategorien erfordern besondere Schutzmaßnahmen und bleiben behindert; Ausbeutung von Kindern, nicht einvernehmliches intimes Material, Drohungen und Betrug sind verboten. Für Clubs, Abrechnung, Anzeigen und tatsächliche Verifizierung sind separate Freigaben und Bedingungen erforderlich. Wesentliche Änderungen erhalten gegebenenfalls Versionen und Zustimmung. Unverzichtbare gesetzliche Ansprüche bleiben gewahrt.",
+            "ru": "Применяются правила сообщества. Запланированные категории взрослых требуют особых мер защиты и остаются инвалидами; эксплуатация детей, материалы интимного характера без согласия, угрозы и мошенничество запрещены. Клубы, выставление счетов, реклама и фактическая проверка требуют отдельных выпусков и условий. Существенные изменения получают версии и одобрение, где это необходимо. Законные права, от которых невозможно отказаться, остаются защищенными.",
+            "zh": "社区规则适用。计划中的成人类别需要特定的保障措施并保持禁用状态；禁止剥削儿童、未经同意的亲密材料、威胁和欺诈。 Clubs, billing, ads and actual verification need separate releases and terms. Material changes receive versions and acceptance where appropriate.不可放弃的合法权利仍然受到保护。",
+            "ja": "コミュニティルールが適用されます。計画されている成人向けカテゴリには特別な保護手段が必要であり、無効のままです。児童搾取、同意のない親密な内容、脅迫、詐欺は禁止されています。クラブ、請求、広告、実際の認証には、個別のリリースと規約が必要です。重要な変更には、必要に応じてバージョンと承認が与えられます。放棄できない法的権利は引き続き保護されます。"
           }
         }
       ]
@@ -83,78 +149,190 @@
       "slug": "privacidad",
       "title": {
         "es": "Política de privacidad y tratamiento de datos personales",
-        "en": "Privacy and personal data policy"
+        "en": "Privacy and personal data policy",
+        "pt": "Política de privacidade e dados pessoais",
+        "fr": "Politique de confidentialité et de données personnelles",
+        "de": "Datenschutz- und personenbezogene Datenrichtlinie",
+        "ru": "Политика конфиденциальности и персональных данных",
+        "zh": "隐私与个人数据政策",
+        "ja": "プライバシーと個人データのポリシー"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Responsable y alcance",
-            "en": "Controller and scope"
+            "en": "Controller and scope",
+            "pt": "Controlador e escopo",
+            "fr": "Contrôleur et périmètre",
+            "de": "Verantwortlicher und Geltungsbereich",
+            "ru": "Контроллер и область применения",
+            "zh": "数据控制者与适用范围",
+            "ja": "コントローラーとスコープ"
           },
           "text": {
             "es": "David Steven Rivera Alfonso, persona natural en Colombia, decide finalidades y medios del tratamiento. Canal público: davidrivera0712@gmail.com. Domicilio, dirección de notificación y teléfono públicos están pendientes; este borrador debe completarse antes de operar públicamente.",
-            "en": "David Steven Rivera Alfonso, a natural person in Colombia, determines processing purposes and means. Public contact: davidrivera0712@gmail.com. Public domicile, notification address and phone are pending; this draft must be completed before public operation."
+            "en": "David Steven Rivera Alfonso, a natural person in Colombia, determines processing purposes and means. Public contact: davidrivera0712@gmail.com. Public domicile, notification address and phone are pending; this draft must be completed before public operation.",
+            "pt": "David Steven Rivera Alfonso, pessoa física na Colômbia, determina as finalidades e meios de processamento. Contato público: davidrivera0712@gmail.com. Pendência de domicílio público, endereço de notificação e telefone; este projeto deve ser concluído antes da operação pública.",
+            "fr": "David Steven Rivera Alfonso, personne physique en Colombie, détermine les finalités et les moyens du traitement. Contact public : davidrivera0712@gmail.com. Le domicile public, l'adresse de notification et le téléphone sont en attente ; ce projet doit être achevé avant la mise en service publique.",
+            "de": "David Steven Rivera Alfonso, eine natürliche Person in Kolumbien, bestimmt die Zwecke und Mittel der Verarbeitung. Öffentlicher Kontakt: davidrivera0712@gmail.com. Öffentlicher Wohnsitz, Benachrichtigungsadresse und Telefonnummer stehen noch aus; Dieser Entwurf muss vor dem öffentlichen Betrieb fertiggestellt sein.",
+            "ru": "David Steven Rivera Alfonso, физическое лицо в Колумбии, определяет цели и средства обработки. Контактное лицо: davidrivera0712@gmail.com. Публичное место жительства, адрес для уведомления и телефон находятся на рассмотрении; этот проект должен быть завершен до публичной эксплуатации.",
+            "zh": "David Steven Rivera Alfonso，哥伦比亚自然人，确定处理目的和手段。公共联系人：davidrivera0712@gmail.com。公开住所、通知地址、电话待定；该草案必须在公开运行前完成。",
+            "ja": "コロンビアの自然人である David Steven Rivera Alfonso が処理の目的と手段を決定します。公開連絡先: davidrivera0712@gmail.com。公の住所、通知先住所、電話番号は保留中です。この草案は公開運用の前に完成させなければなりません。"
           }
         },
         {
           "heading": {
             "es": "Datos y finalidades",
-            "en": "Data and purposes"
+            "en": "Data and purposes",
+            "pt": "Dados e finalidades",
+            "fr": "Données et finalités",
+            "de": "Daten und Zwecke",
+            "ru": "Данные и цели",
+            "zh": "数据和目的",
+            "ja": "データと目的"
           },
           "text": {
             "es": "Se tratan correo, nombres, fecha de nacimiento declarada, usuario, contraseña protegida mediante hash, perfil, publicaciones, archivos, relaciones, comentarios, likes, guardados y acuerdos. Los datos técnicos permiten sesión, seguridad y diagnóstico. Se usan para administrar la cuenta, prestar las funciones solicitadas, enviar mensajes transaccionales y atender derechos. No se solicitan documentos ni biometría en esta entrega.",
-            "en": "Processing covers email, names, declared birth date, username, hashed password, profile, posts, files, relationships, comments, likes, bookmarks and agreements. Technical data supports sessions, security and diagnosis. Uses include account administration, requested features, transactional messages and rights handling. This release requests no documents or biometrics."
+            "en": "Processing covers email, names, declared birth date, username, hashed password, profile, posts, files, relationships, comments, likes, bookmarks and agreements. Technical data supports sessions, security and diagnosis. Uses include account administration, requested features, transactional messages and rights handling. This release requests no documents or biometrics.",
+            "pt": "O processamento abrange e-mail, nomes, data de nascimento declarada, nome de usuário, senha com hash, perfil, postagens, arquivos, relacionamentos, comentários, curtidas, favoritos e acordos. Os dados técnicos suportam sessões, segurança e diagnóstico. Os usos incluem administração de conta, recursos solicitados, mensagens transacionais e tratamento de direitos. Esta versão não solicita documentos ou dados biométricos.",
+            "fr": "Le traitement couvre les e-mails, les noms, la date de naissance déclarée, le nom d'utilisateur, le mot de passe haché, le profil, les publications, les fichiers, les relations, les commentaires, les likes, les signets et les accords. Les données techniques prennent en charge les sessions, la sécurité et le diagnostic. Les utilisations incluent l'administration de compte, les fonctionnalités demandées, les messages transactionnels et la gestion des droits. Cette version ne demande aucun document ni biométrie.",
+            "de": "Die Verarbeitung umfasst E-Mail, Namen, angegebenes Geburtsdatum, Benutzername, gehashtes Passwort, Profil, Beiträge, Dateien, Beziehungen, Kommentare, Likes, Lesezeichen und Vereinbarungen. Technische Daten unterstützen Sitzungen, Sicherheit und Diagnose. Zu den Verwendungszwecken gehören die Kontoverwaltung, angeforderte Funktionen, Transaktionsnachrichten und die Rechteverwaltung. Für diese Version sind keine Dokumente oder biometrischen Daten erforderlich.",
+            "ru": "Обработка охватывает электронную почту, имена, заявленную дату рождения, имя пользователя, хешированный пароль, профиль, сообщения, файлы, отношения, комментарии, лайки, закладки и соглашения. Технические данные поддерживают сеансы, безопасность и диагностику. Использование включает администрирование учетных записей, запрошенные функции, транзакционные сообщения и обработку прав. Этот выпуск не требует никаких документов или биометрических данных.",
+            "zh": "处理范围包括电子邮件、姓名、声明的出生日期、用户名、散列密码、个人资料、帖子、文件、关系、评论、喜欢、书签和协议。技术数据支持会话、安全和诊断。用途包括帐户管理、请求的功能、事务消息和权限处理。此版本不需要任何文件或生物识别信息。",
+            "ja": "処理の対象となるのは、電子メール、名前、宣言された生年月日、ユーザー名、ハッシュ化されたパスワード、プロフィール、投稿、ファイル、関係、コメント、いいね、ブックマーク、同意事項です。技術データはセッション、セキュリティ、診断をサポートします。用途には、アカウント管理、要求された機能、トランザクション メッセージ、権利処理が含まれます。このリリースでは文書や生体認証は必要ありません。"
           }
         },
         {
           "heading": {
             "es": "Visibilidad y elecciones",
-            "en": "Visibility and choices"
+            "en": "Visibility and choices",
+            "pt": "Visibilidade e escolhas",
+            "fr": "Visibilité et choix",
+            "de": "Sichtbarkeit und Auswahlmöglichkeiten",
+            "ru": "Видимость и выбор",
+            "zh": "可见性和选择",
+            "ja": "可視性と選択肢"
           },
           "text": {
             "es": "Correo y fecha de nacimiento no aparecen en perfiles públicos ni listas. El nombre real es privado inicialmente. La foto y portada elegidas son públicas. Tú controlas biografía, audiencia y permiso de descarga; tus guardados son privados. Publicar permite que otras personas conozcan y eventualmente copien el contenido.",
-            "en": "Email and birth date do not appear in public profiles or lists. Real names start private. Chosen avatars and covers are public. You control bio, audience and download permission; bookmarks are private. Posting lets others view and potentially copy content."
+            "en": "Email and birth date do not appear in public profiles or lists. Real names start private. Chosen avatars and covers are public. You control bio, audience and download permission; bookmarks are private. Posting lets others view and potentially copy content.",
+            "pt": "E-mail e data de nascimento não aparecem em perfis ou listas públicas. Nomes reais começam privados. Os avatares e capas escolhidos são públicos. Você controla a biografia, o público e a permissão de download; os favoritos são privados. A postagem permite que outras pessoas visualizem e potencialmente copiem o conteúdo.",
+            "fr": "L'e-mail et la date de naissance n'apparaissent pas dans les profils ou listes publics. Les vrais noms commencent par être privés. Les avatars et couvertures choisis sont publics. Vous contrôlez la biographie, l'audience et l'autorisation de téléchargement ; les signets sont privés. La publication permet aux autres de visualiser et éventuellement de copier du contenu.",
+            "de": "E-Mail-Adresse und Geburtsdatum erscheinen nicht in öffentlichen Profilen oder Listen. Echte Namen beginnen privat. Ausgewählte Avatare und Cover sind öffentlich. Sie kontrollieren Biografie, Zielgruppe und Download-Erlaubnis; Lesezeichen sind privat. Durch das Posten können andere Inhalte anzeigen und möglicherweise kopieren.",
+            "ru": "Адрес электронной почты и дата рождения не отображаются в общедоступных профилях или списках. Настоящие имена начинаются с личного характера. Выбранные аватары и обложки являются общедоступными. Вы контролируете биографию, аудиторию и разрешение на загрузку; закладки являются личными. Публикация позволяет другим просматривать и, возможно, копировать контент.",
+            "zh": "Email and birth date do not appear in public profiles or lists.实名从私密开始。选定的头像和封面是公开的。您可以控制简介、受众和下载权限；书签是私人的。 Posting lets others view and potentially copy content.",
+            "ja": "メールアドレスと生年月日は公開プロフィールやリストには表示されません。本名は非公開から始まります。選択されたアバターとカバーは公開されます。あなたはプロフィール、視聴者、ダウンロードの許可を管理します。ブックマークは非公開です。投稿すると、他の人がコンテンツを閲覧したり、コピーしたりできるようになります。"
           }
         },
         {
           "heading": {
             "es": "Autorización informada",
-            "en": "Informed authorization"
+            "en": "Informed authorization",
+            "pt": "Autorização informada",
+            "fr": "Autorisation éclairée",
+            "de": "Informierte Autorisierung",
+            "ru": "Информированная авторизация",
+            "zh": "知情授权",
+            "ja": "情報に基づいた承認"
           },
           "text": {
             "es": "La autorización cubre las finalidades descritas; leer la política no equivale a consentir cualquier uso. Marketing y publicidad no se incluyen por defecto. No publiques datos sensibles de terceros sin legitimación. Las futuras garantías de edad, documentos, biometría y contenido sobre vida sexual requieren evaluación y consentimiento específicos; el registro no los autoriza automáticamente.",
-            "en": "Authorization covers the described purposes; reading the policy does not authorize every use. Marketing and advertising are not included by default. Do not publish others’ sensitive data without a lawful basis. Future age assurance, documents, biometrics and sexual-life content require specific assessment and consent; registration does not automatically authorize them."
+            "en": "Authorization covers the described purposes; reading the policy does not authorize every use. Marketing and advertising are not included by default. Do not publish others’ sensitive data without a lawful basis. Future age assurance, documents, biometrics and sexual-life content require specific assessment and consent; registration does not automatically authorize them.",
+            "pt": "A autorização abrange as finalidades descritas; a leitura da política não autoriza todos os usos. Marketing e publicidade não estão incluídos por padrão. Não publique dados confidenciais de terceiros sem base legal. A garantia de idade futura, os documentos, a biometria e o conteúdo da vida sexual exigem avaliação e consentimento específicos; o registro não os autoriza automaticamente.",
+            "fr": "L'autorisation couvre les finalités décrites ; la lecture de la politique n’autorise pas toutes les utilisations. Le marketing et la publicité ne sont pas inclus par défaut. Ne publiez pas les données sensibles d’autrui sans base légale. La garantie de l'âge futur, les documents, la biométrie et le contenu sur la vie sexuelle nécessitent une évaluation et un consentement spécifiques ; l'inscription ne les autorise pas automatiquement.",
+            "de": "Die Genehmigung deckt die beschriebenen Zwecke ab; Das Lesen der Richtlinie berechtigt nicht zu jeder Nutzung. Marketing und Werbung sind standardmäßig nicht enthalten. Veröffentlichen Sie die sensiblen Daten anderer nicht ohne gesetzliche Grundlage. Zukünftige Alterssicherung, Dokumente, biometrische Daten und Inhalte zum Sexualleben bedürfen einer besonderen Beurteilung und Einwilligung; Durch die Registrierung werden sie nicht automatisch autorisiert.",
+            "ru": "Разрешение распространяется на описанные цели; чтение политики не разрешает любое использование. Маркетинг и реклама не включены по умолчанию. Не публикуйте конфиденциальные данные других лиц без законного основания. Обеспечение будущего возраста, документы, биометрические данные и информация о сексуальной жизни требуют специальной оценки и согласия; регистрация не авторизует их автоматически.",
+            "zh": "Authorization covers the described purposes;阅读该政策并不意味着每次使用都获得授权。 Marketing and advertising are not included by default.没有合法依据，不得公开他人敏感数据。 Future age assurance, documents, biometrics and sexual-life content require specific assessment and consent; registration does not automatically authorize them.",
+            "ja": "認可には、記載された目的が含まれます。ポリシーを読んでも、すべての使用が許可されるわけではありません。マーケティングと広告はデフォルトでは含まれていません。法的根拠なしに他人の機密データを公開しないでください。将来の年齢保証、文書、生体認証、性生活のコンテンツには、特別な評価と同意が必要です。登録によって自動的に認証されるわけではありません。"
           }
         },
         {
           "heading": {
             "es": "Proveedores e internacionalidad",
-            "en": "Providers and international processing"
+            "en": "Providers and international processing",
+            "pt": "Provedores e processamento internacional",
+            "fr": "Fournisseurs et traitement international",
+            "de": "Anbieter und internationale Abwicklung",
+            "ru": "Провайдеры и международный процессинг",
+            "zh": "供应商和国际处理",
+            "ja": "プロバイダーと国際処理"
           },
           "text": {
             "es": "Brevo recibe destinatario y contenido necesario para enviar correo SMTP; no se le envían las fotos o vídeos de publicaciones por esa función. Deben completarse contratos, países de procesamiento y evaluación de transferencias/transmisiones antes del lanzamiento. No se afirma que todos los datos permanezcan en Colombia. La oferta global requiere evaluar los mercados habilitados.",
-            "en": "Brevo receives recipient and necessary content for SMTP delivery; this function does not send post photos or videos to it. Contracts, processing countries and international transfer assessments must be completed before launch. We do not claim all data stays in Colombia. Global availability requires assessment of enabled markets."
+            "en": "Brevo receives recipient and necessary content for SMTP delivery; this function does not send post photos or videos to it. Contracts, processing countries and international transfer assessments must be completed before launch. We do not claim all data stays in Colombia. Global availability requires assessment of enabled markets.",
+            "pt": "Brevo recebe destinatário e conteúdo necessário para entrega SMTP; esta função não envia fotos ou vídeos para ela. Contratos, países de processamento e avaliações de transferências internacionais devem ser concluídos antes do lançamento. Não reivindicamos a permanência de todos os dados na Colômbia. A disponibilidade global requer avaliação dos mercados habilitados.",
+            "fr": "Brevo reçoit le destinataire et le contenu nécessaire pour la livraison SMTP ; cette fonction ne lui envoie pas de photos ou de vidéos. Les contrats, les pays de traitement et les évaluations des transferts internationaux doivent être complétés avant le lancement. We do not claim all data stays in Colombia. La disponibilité mondiale nécessite une évaluation des marchés activés.",
+            "de": "Brevo erhält den Empfänger und die notwendigen Inhalte für die SMTP-Zustellung; Diese Funktion sendet keine Postfotos oder Videos an sie. Verträge, Verarbeitungsländer und internationale Transferbewertungen müssen vor dem Start abgeschlossen sein. Wir erheben keinen Anspruch darauf, dass alle Daten in Kolumbien verbleiben. Die globale Verfügbarkeit erfordert eine Bewertung der aktivierten Märkte.",
+            "ru": "Brevo получает получателя и необходимый контент для доставки SMTP; эта функция не отправляет на нее фотографии или видео. Контракты, страны обработки и оценка международных переводов должны быть завершены до запуска. Мы не утверждаем, что все данные остаются в Колумбии. Глобальная доступность требует оценки имеющихся рынков.",
+            "zh": "Brevo receives recipient and necessary content for SMTP delivery; this function does not send post photos or videos to it. Contracts, processing countries and international transfer assessments must be completed before launch.我们并不声称所有数据都保留在哥伦比亚。全球可用性需要对可用市场进行评估。",
+            "ja": "Brevo は SMTP 配信に必要な受信者と必要なコンテンツを受け取ります。この機能では投稿写真や動画は送信されません。契約、処理国、および国際移転の評価は、発売前に完了する必要があります。すべてのデータがコロンビアに留まるとは主張しません。グローバルな可用性には、有効な市場の評価が必要です。"
           }
         },
         {
           "heading": {
             "es": "Derechos y canales",
-            "en": "Rights and contact"
+            "en": "Rights and contact",
+            "pt": "Direitos e contato",
+            "fr": "Droits et contact",
+            "de": "Rechte und Kontakt",
+            "ru": "Права и контакты",
+            "zh": "权利及联系方式",
+            "ja": "権利と連絡先"
           },
           "text": {
             "es": "Puedes solicitar acceso, actualización, rectificación, prueba de autorización e información sobre uso; también revocación o supresión cuando proceda. Escribe al canal público; se verificará legitimación proporcionalmente, sin pedir tu contraseña. Los trámites siguen los términos legales aplicables y las condiciones para acudir a la SIC.",
-            "en": "You may request access, updates, correction, proof of authorization and information on use, plus withdrawal or deletion where applicable. Contact the public channel; entitlement is verified proportionately without asking for your password. Requests follow applicable legal deadlines and prerequisites for approaching the SIC."
+            "en": "You may request access, updates, correction, proof of authorization and information on use, plus withdrawal or deletion where applicable. Contact the public channel; entitlement is verified proportionately without asking for your password. Requests follow applicable legal deadlines and prerequisites for approaching the SIC.",
+            "pt": "Você poderá solicitar acesso, atualizações, correção, comprovante de autorização e informações de uso, além de retirada ou exclusão quando aplicável. Entre em contato com o canal público; o direito é verificado proporcionalmente sem solicitar sua senha. As solicitações seguem os prazos e pré-requisitos legais aplicáveis ​​para abordagem ao SIC.",
+            "fr": "Vous pouvez demander l'accès, les mises à jour, la rectification, une preuve d'autorisation et des informations sur l'utilisation, ainsi que le retrait ou la suppression le cas échéant. Contactez la chaîne publique ; le droit est vérifié proportionnellement sans demander votre mot de passe. Les demandes respectent les délais légaux et les prérequis applicables pour solliciter le SIC.",
+            "de": "Sie können Zugriff, Aktualisierungen, Korrekturen, einen Berechtigungsnachweis und Informationen zur Nutzung sowie ggf. einen Widerruf oder eine Löschung beantragen. Kontaktieren Sie den öffentlichen Kanal; Die Berechtigung wird anteilig überprüft, ohne dass Sie nach Ihrem Passwort fragen müssen. Für Anfragen gelten die geltenden gesetzlichen Fristen und Voraussetzungen für die Kontaktaufnahme mit dem SIC.",
+            "ru": "Вы можете запросить доступ, обновления, исправления, подтверждение авторизации и информацию об использовании, а также отзыв или удаление, если это применимо. Свяжитесь с общедоступным каналом; право проверяется пропорционально без запроса пароля. Запросы соответствуют применимым юридическим срокам и предварительным условиям для обращения в SIC.",
+            "zh": "您可以请求访问、更新、更正、授权证明和使用信息，以及撤销或删除（如适用）。联系公共渠道；权利将按比例进行验证，无需询问您的密码。请求遵循适用的法律截止日期和联系 SIC 的先决条件。",
+            "ja": "お客様は、アクセス、更新、修正、認可の証明および使用に関する情報、さらに該当する場合には撤回または削除を要求することができます。パブリックチャネルに連絡してください。パスワードを要求することなく、資格が比例的に検証されます。リクエストは、適用される法的期限および SIC に近づくための前提条件に従います。"
           }
         },
         {
           "heading": {
             "es": "Conservación, seguridad y opcionales",
-            "en": "Retention, security and optional features"
+            "en": "Retention, security and optional features",
+            "pt": "Retenção, segurança e recursos opcionais",
+            "fr": "Rétention, sécurité et fonctionnalités optionnelles",
+            "de": "Aufbewahrung, Sicherheit und optionale Funktionen",
+            "ru": "Хранение, безопасность и дополнительные функции.",
+            "zh": "保存、安全与可选功能",
+            "ja": "保持、セキュリティ、およびオプション機能"
           },
           "text": {
             "es": "La conservación se vincula a finalidades y obligaciones; los plazos generales y respaldos deben aprobarse y automatizarse antes de operar públicamente. Retirar no equivale a borrar todas las copias. Se aplican controles de acceso sin prometer riesgo cero. No hay analítica o publicidad personalizada activa; rechazar tecnologías opcionales permite continuar con las funciones esenciales.",
-            "en": "Retention follows purposes and duties; general periods and backups must be approved and automated before public operation. Withdrawal does not erase every copy. Access controls apply without promising zero risk. Analytics and personalized advertising are not active; rejecting optional technologies leaves essential functions available."
+            "en": "Retention follows purposes and duties; general periods and backups must be approved and automated before public operation. Withdrawal does not erase every copy. Access controls apply without promising zero risk. Analytics and personalized advertising are not active; rejecting optional technologies leaves essential functions available.",
+            "pt": "A retenção segue finalidades e deveres; períodos gerais e backups devem ser aprovados e automatizados antes da operação pública. A retirada não apaga todas as cópias. Os controles de acesso se aplicam sem a promessa de risco zero. Analytics e publicidade personalizada não estão ativas; rejeitar tecnologias opcionais deixa disponíveis funções essenciais.",
+            "fr": "La rétention suit des finalités et des devoirs ; les périodes générales et les sauvegardes doivent être approuvées et automatisées avant la mise en service publique. Le retrait n’efface pas toutes les copies. Les contrôles d’accès s’appliquent sans promettre le risque zéro. Les analyses et la publicité personnalisée ne sont pas actives ; le rejet des technologies optionnelles laisse disponibles les fonctions essentielles.",
+            "de": "Die Aufbewahrung folgt Zwecken und Pflichten; Allgemeine Zeiträume und Backups müssen vor dem öffentlichen Betrieb genehmigt und automatisiert werden. Durch den Widerruf wird nicht jede Kopie gelöscht. Es gelten Zugangskontrollen, ohne dass ein Nullrisiko versprochen wird. Analysen und personalisierte Werbung sind nicht aktiv; Durch den Verzicht auf optionale Technologien bleiben wesentliche Funktionen verfügbar.",
+            "ru": "Удержание соответствует целям и обязанностям; общие периоды и резервное копирование должны быть утверждены и автоматизированы до публичной эксплуатации. При выводе средств не удаляются все копии. Контроль доступа применяется без обещания нулевого риска. Аналитика и персонализированная реклама не активны; отказ от дополнительных технологий оставляет доступными основные функции.",
+            "zh": "保留遵循目的和职责； general periods and backups must be approved and automated before public operation.提款并不会删除所有副本。 Access controls apply without promising zero risk. Analytics and personalized advertising are not active;拒绝可选技术留下了可用的基本功能。",
+            "ja": "保持は目的と義務に従います。一般的な期間とバックアップは、公開運用前に承認され、自動化されている必要があります。撤回してもすべてのコピーが消去されるわけではありません。アクセス制御は、ゼロリスクを約束することなく適用されます。分析とパーソナライズされた広告はアクティブではありません。オプションのテクノロジーを拒否すると、必須の機能が利用可能になります。"
+          }
+        },
+        {
+          "heading": {
+            "es": "Personalización y seguridad de tu cuenta",
+            "en": "Account personalization and security",
+            "pt": "Personalização e segurança da conta",
+            "fr": "Personnalisation et sécurité du compte",
+            "de": "Kontopersonalisierung und -sicherheit",
+            "ru": "Персонализация и безопасность учетной записи",
+            "zh": "账户个性化和安全",
+            "ja": "アカウントのパーソナライゼーションとセキュリティ"
+          },
+          "text": {
+            "es": "Después del registro puedes añadir voluntariamente género, pronombres, país, ciudad, intereses, sitio web y teléfono secundario. Comienzan ocultos; tú eliges qué campos se publican. Correo, fecha de nacimiento y teléfono secundario permanecen privados. Las nuevas fotos de perfil y portadas generan publicaciones públicas; puedes retirar esas publicaciones. Los GIF se procesan con su animación y una imagen fija accesible. Para 2FA y passkeys se tratan claves del autenticador, códigos de recuperación y credenciales públicas según el método. Las passkeys mantienen la clave privada y la verificación biométrica o PIN en el dispositivo: BuzzUp no solicita ni recibe datos biométricos. El teléfono secundario aún no permite recuperación por SMS.",
+            "en": "After registration, you may voluntarily add gender, pronouns, country, city, interests, website and a secondary phone. They start hidden; you choose which fields become public. Email, birth date and secondary phone remain private. New profile and cover pictures create public posts, which you can withdraw. GIF processing retains animation and an accessible still. 2FA and passkeys process authenticator keys, recovery codes and public credentials as applicable. Passkeys keep private keys and biometric or PIN verification on your device: BuzzUp does not request or receive biometric data. The secondary phone does not yet provide SMS recovery.",
+            "pt": "Após o registro, você poderá adicionar voluntariamente gênero, pronomes, país, cidade, interesses, site e um telefone secundário. Eles começam escondidos; você escolhe quais campos se tornarão públicos. E-mail, data de nascimento e telefone secundário permanecem privados. Novo perfil e fotos de capa criam postagens públicas, que você pode retirar. O processamento de GIF mantém a animação e uma imagem estática acessível. 2FA e chaves de acesso processam chaves de autenticador, códigos de recuperação e credenciais públicas, conforme aplicável. As chaves de acesso mantêm chaves privadas e verificação biométrica ou PIN em seu dispositivo: BuzzUp não solicita nem recebe dados biométricos. O telefone secundário ainda não oferece recuperação de SMS.",
+            "fr": "Après l'inscription, vous pouvez volontairement ajouter le sexe, les pronoms, le pays, la ville, les intérêts, le site Web et un téléphone secondaire. Ils commencent cachés ; vous choisissez quels champs deviennent publics. L'e-mail, la date de naissance et le téléphone secondaire restent privés. Les nouvelles photos de profil et de couverture créent des publications publiques que vous pouvez retirer. Le traitement GIF conserve l'animation et une image fixe accessible. 2FA et les clés d'accès traitent les clés d'authentification, les codes de récupération et les informations d'identification publiques, le cas échéant. Les clés d'accès conservent les clés privées et la vérification biométrique ou PIN sur votre appareil : BuzzUp ne demande ni ne reçoit de données biométriques. Le téléphone secondaire ne permet pas encore de récupérer les SMS.",
+            "de": "Nach der Registrierung können Sie freiwillig Geschlecht, Pronomen, Land, Stadt, Interessen, Website und eine sekundäre Telefonnummer hinzufügen. Sie beginnen im Verborgenen; Sie entscheiden, welche Felder öffentlich werden. E-Mail, Geburtsdatum und sekundäre Telefonnummer bleiben privat. Neue Profil- und Titelbilder erzeugen öffentliche Beiträge, die Sie zurückziehen können. Bei der GIF-Verarbeitung bleiben Animationen und ein zugängliches Standbild erhalten. 2FA und Passkeys verarbeiten gegebenenfalls Authentifizierungsschlüssel, Wiederherstellungscodes und öffentliche Anmeldeinformationen. Passkeys bewahren private Schlüssel und die biometrische oder PIN-Verifizierung auf Ihrem Gerät auf: BuzzUp fordert oder empfängt keine biometrischen Daten. Das Zweittelefon bietet noch keine SMS-Wiederherstellung.",
+            "ru": "После регистрации вы можете по своему желанию добавить пол, местоимения, страну, город, интересы, веб-сайт и дополнительный телефон. Они начинаются скрытно; вы выбираете, какие поля станут общедоступными. Электронная почта, дата рождения и дополнительный телефон остаются конфиденциальными. Новые изображения профиля и обложки создают общедоступные публикации, которые вы можете отозвать. Обработка GIF сохраняет анимацию и доступные кадры. 2FA и ключи доступа обрабатывают ключи аутентификации, коды восстановления и общедоступные учетные данные, если это применимо. Пароли хранят секретные ключи и биометрические данные или проверку PIN-кода на вашем устройстве: BuzzUp не запрашивает и не получает биометрические данные. Дополнительный телефон пока не поддерживает восстановление по SMS.",
+            "zh": "注册后，您可以自愿添加性别、代词、国家、城市、兴趣、网站和辅助电话。他们开始隐藏；您选择哪些字段公开。 Email, birth date and secondary phone remain private. New profile and cover pictures create public posts, which you can withdraw. GIF processing retains animation and an accessible still. 2FA and passkeys process authenticator keys, recovery codes and public credentials as applicable. Passkeys keep private keys and biometric or PIN verification on your device: BuzzUp does not request or receive biometric data. The secondary phone does not yet provide SMS recovery.",
+            "ja": "登録後、性別、代名詞、国、都市、興味、ウェブサイト、および補助電話を自発的に追加できます。彼らは隠れ始めます。どのフィールドを公開するかを選択します。メールアドレス、生年月日、補助電話番号は非公開のままです。新しいプロフィールとカバー写真は公開投稿を作成しますが、これは取り消すことができます。 GIF 処理では、アニメーションとアクセス可能な静止画が保持されます。 2FA とパスキーは、必要に応じて、認証キー、回復コード、および公開資格情報を処理します。パスキーは秘密キーと生体認証または PIN 検証をデバイスに保持します。BuzzUp は生体認証データを要求または受信しません。セカンダリ電話はまだ SMS 回復を提供していません。"
           }
         }
       ]
@@ -163,38 +341,102 @@
       "slug": "autorizacion-datos",
       "title": {
         "es": "Autorización de tratamiento de datos personales",
-        "en": "Personal data processing authorization"
+        "en": "Personal data processing authorization",
+        "pt": "Autorização de tratamento de dados pessoais",
+        "fr": "Autorisation de traitement des données personnelles",
+        "de": "Genehmigung zur Verarbeitung personenbezogener Daten",
+        "ru": "Разрешение на обработку персональных данных",
+        "zh": "个人数据处理授权",
+        "ja": "個人データ処理の承認"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Declaración y finalidades",
-            "en": "Declaration and purposes"
+            "en": "Declaration and purposes",
+            "pt": "Declaração e propósitos",
+            "fr": "Déclaration et finalités",
+            "de": "Erklärung und Zwecke",
+            "ru": "Декларация и цели",
+            "zh": "声明及目的",
+            "ja": "宣言と目的"
           },
           "text": {
             "es": "Autorizo a David Steven Rivera Alfonso, responsable de BuzzUp, a tratar mis datos para administrar mi cuenta, prestar las funciones sociales solicitadas, enviar mensajes transaccionales, proteger el servicio y atender mis derechos según la política identificada en el registro.",
-            "en": "I authorize David Steven Rivera Alfonso, BuzzUp controller, to process my data for account administration, requested social features, transactional messages, service protection and rights handling under the policy identified at registration."
+            "en": "I authorize David Steven Rivera Alfonso, BuzzUp controller, to process my data for account administration, requested social features, transactional messages, service protection and rights handling under the policy identified at registration.",
+            "pt": "Autorizo ​​David Steven Rivera Alfonso, controlador BuzzUp, a processar meus dados para administração de conta, recursos sociais solicitados, mensagens transacionais, proteção de serviço e tratamento de direitos sob a política identificada no registro.",
+            "fr": "J'autorise David Steven Rivera Alfonso, responsable du traitement BuzzUp, à traiter mes données pour l'administration du compte, les fonctionnalités sociales demandées, les messages transactionnels, la protection du service et la gestion des droits dans le cadre de la politique identifiée lors de l'inscription.",
+            "de": "Ich ermächtige David Steven Rivera Alfonso, Verantwortlicher für BuzzUp, meine Daten für die Kontoverwaltung, angeforderte soziale Funktionen, Transaktionsnachrichten, Serviceschutz und Rechteverwaltung gemäß der bei der Registrierung angegebenen Richtlinie zu verarbeiten.",
+            "ru": "Я разрешаю David Steven Rivera Alfonso, контроллеру BuzzUp обрабатывать мои данные для администрирования учетной записи, запрошенных социальных функций, транзакционных сообщений, защиты услуг и обработки прав в соответствии с политикой, указанной при регистрации.",
+            "zh": "我授权 David Steven Rivera Alfonso、BuzzUp 控制者根据注册时确定的政策处理我的数据，用于帐户管理、请求的社交功能、交易消息、服务保护和权利处理。",
+            "ja": "私は、David Steven Rivera Alfonso、BuzzUp コントローラーに、アカウント管理、要求されたソーシャル機能、トランザクション メッセージ、サービス保護、および登録時に特定されたポリシーに基づく権利処理のために私のデータを処理する権限を与えます。"
           }
         },
         {
           "heading": {
             "es": "Límites y prueba",
-            "en": "Limits and evidence"
+            "en": "Limits and evidence",
+            "pt": "Limites e evidências",
+            "fr": "Limites et preuves",
+            "de": "Grenzen und Beweise",
+            "ru": "Ограничения и доказательства",
+            "zh": "授权限制与记录",
+            "ja": "限界と証拠"
           },
           "text": {
             "es": "Correo y fecha de nacimiento siguen privados; el nombre real solo se muestra si su titular lo elige. No se incluye autorización genérica de datos sensibles ni publicidad. Se registra versión, huella, idioma, fecha y declaraciones asociadas a la cuenta: esa evidencia no prueba lectura literal de cada palabra.",
-            "en": "Email and birth date remain private; real names appear only if their owner chooses. No blanket authorization for sensitive data or advertising is included. Version, digest, language, time and account declarations are recorded; this evidence does not prove literal reading of every word."
+            "en": "Email and birth date remain private; real names appear only if their owner chooses. No blanket authorization for sensitive data or advertising is included. Version, digest, language, time and account declarations are recorded; this evidence does not prove literal reading of every word.",
+            "pt": "Email e data de nascimento permanecem privados; nomes reais aparecem apenas se o proprietário assim o desejar. Nenhuma autorização geral para dados confidenciais ou publicidade está incluída. As declarações de versão, resumo, idioma, horário e conta são registradas; esta evidência não prova a leitura literal de cada palavra.",
+            "fr": "L'email et la date de naissance restent privés ; les vrais noms n'apparaissent que si leur propriétaire le souhaite. Aucune autorisation générale pour les données sensibles ou la publicité n'est incluse. Les déclarations de version, de résumé, de langue, d'heure et de compte sont enregistrées ; cette preuve ne prouve pas une lecture littérale de chaque mot.",
+            "de": "E-Mail und Geburtsdatum bleiben privat; Echte Namen erscheinen nur, wenn ihr Besitzer dies wünscht. Eine pauschale Genehmigung für sensible Daten oder Werbung ist nicht enthalten. Versions-, Digest-, Sprach-, Zeit- und Kontodeklarationen werden aufgezeichnet; Dieser Beweis beweist nicht, dass jedes Wort wörtlich gelesen wurde.",
+            "ru": "Электронная почта и дата рождения остаются конфиденциальными; настоящие имена появляются только по желанию их владельца. Полное разрешение на использование конфиденциальных данных или рекламы не предусмотрено. Записываются версия, дайджест, язык, время и объявления аккаунта; эти доказательства не доказывают буквального прочтения каждого слова.",
+            "zh": "电子邮件和出生日期保密；仅当其所有者选择时才会显示真实姓名。 No blanket authorization for sensitive data or advertising is included. Version, digest, language, time and account declarations are recorded; this evidence does not prove literal reading of every word.",
+            "ja": "メールアドレスと生年月日は非公開のままです。本当の名前は、所有者が選択した場合にのみ表示されます。機密データや広告に対する包括的な承認は含まれません。バージョン、ダイジェスト、言語、時間、およびアカウントの宣言が記録されます。この証拠は、すべての単語を文字通りに読むことを証明するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Solicitud de retiro",
-            "en": "Withdrawal requests"
+            "en": "Withdrawal requests",
+            "pt": "Solicitações de retirada",
+            "fr": "Demandes de retrait",
+            "de": "Auszahlungsanfragen",
+            "ru": "Запросы на вывод средств",
+            "zh": "提款请求",
+            "ja": "出金リクエスト"
           },
           "text": {
             "es": "Puedes pedir prueba, revocación o supresión por davidrivera0712@gmail.com. Se verificará el alcance y se explicarán obligaciones que justifiquen conservar información. El retiro no elimina automáticamente la cuenta sin evaluar la solicitud correspondiente.",
-            "en": "You may request evidence, withdrawal or deletion at davidrivera0712@gmail.com. Scope is verified and duties justifying retention are explained. Withdrawal does not automatically erase the account without assessing the relevant request."
+            "en": "You may request evidence, withdrawal or deletion at davidrivera0712@gmail.com. Scope is verified and duties justifying retention are explained. Withdrawal does not automatically erase the account without assessing the relevant request.",
+            "pt": "Você pode solicitar comprovação, retirada ou exclusão em davidrivera0712@gmail.com. O escopo é verificado e os deveres que justificam a retenção são explicados. A retirada não apaga automaticamente a conta sem avaliar a solicitação relevante.",
+            "fr": "Vous pouvez demander une preuve, un retrait ou une suppression à davidrivera0712@gmail.com. La portée est vérifiée et les devoirs justifiant la conservation sont expliqués. Le retrait n'efface pas automatiquement le compte sans évaluer la demande correspondante.",
+            "de": "Sie können unter davidrivera0712@gmail.com einen Nachweis, einen Widerruf oder eine Löschung beantragen. Der Umfang wird überprüft und Pflichten, die eine Aufbewahrung rechtfertigen, werden erläutert. Bei einer Auszahlung wird das Konto nicht automatisch gelöscht, ohne dass der entsprechende Antrag geprüft wird.",
+            "ru": "Вы можете запросить подтверждение, отзыв или удаление по адресу davidrivera0712@gmail.com. Проверяется объем и разъясняются обязанности, оправдывающие сохранение. Вывод средств не приводит к автоматическому удалению учетной записи без рассмотрения соответствующего запроса.",
+            "zh": "您可以通过davidrivera0712@gmail.com请求取证、撤回或删除。范围得到验证，并解释了证明保留合理性的职责。在未评估相关请求的情况下，提款不会自动删除帐户。",
+            "ja": "証拠の提出、撤回、削除は davidrivera0712@gmail.com でリクエストできます。範囲が確認され、保持を正当化する義務が説明されます。関連するリクエストを評価することなく、引き出しによってアカウントが自動的に消去されることはありません。"
+          }
+        },
+        {
+          "heading": {
+            "es": "Elección comercial independiente",
+            "en": "Separate commercial choice",
+            "pt": "Escolha comercial separada",
+            "fr": "Choix commercial séparé",
+            "de": "Separate kommerzielle Auswahl",
+            "ru": "Отдельный коммерческий выбор",
+            "zh": "独立商业选择",
+            "ja": "個別の商用オプション"
+          },
+          "text": {
+            "es": "La preferencia para recibir novedades comerciales por correo se elige por separado en los datos personales del perfil y puede retirarse allí. Es opcional y no condiciona crear ni usar la cuenta. BuzzUp conserva la elección, la fecha y la versión informativa. Esta versión no tiene campañas comerciales automatizadas.",
+            "en": "Email commercial updates are chosen separately in personal profile settings and may be withdrawn there. This is optional and is not a condition of creating or using an account. BuzzUp stores the choice, timestamp and information version. This release has no automated commercial campaigns.",
+            "pt": "As atualizações comerciais por email são escolhidas separadamente nas configurações do perfil pessoal e podem ser retiradas lá. Isto é opcional e não é uma condição para criar ou usar uma conta. BuzzUp armazena a escolha, carimbo de data/hora e versão da informação. Esta versão não possui campanhas comerciais automatizadas.",
+            "fr": "Les mises à jour commerciales par courrier électronique sont choisies séparément dans les paramètres du profil personnel et peuvent y être retirées. Ceci est facultatif et ne constitue pas une condition pour créer ou utiliser un compte. BuzzUp stocke le choix, l'horodatage et la version des informations. Cette version ne comporte aucune campagne commerciale automatisée.",
+            "de": "E-Mail-Werbeaktualisierungen werden in den persönlichen Profileinstellungen separat ausgewählt und können dort zurückgezogen werden. Dies ist optional und keine Voraussetzung für die Erstellung oder Nutzung eines Kontos. BuzzUp speichert die Auswahl, den Zeitstempel und die Informationsversion. Diese Version enthält keine automatisierten kommerziellen Kampagnen.",
+            "ru": "Коммерческие обновления по электронной почте выбираются отдельно в настройках личного профиля и могут быть оттуда отозваны. Это необязательно и не является условием создания или использования учетной записи. BuzzUp сохраняет выбор, метку времени и версию информации. В этом выпуске нет автоматизированных коммерческих кампаний.",
+            "zh": "电子邮件商业更新在个人资料设置中单独选择，并且可以在那里撤回。这是可选的，不是创建或使用帐户的条件。 BuzzUp 存储选择、时间戳和信息版本。此版本没有自动商业活动。",
+            "ja": "電子メールによる商用アップデートは個人プロフィール設定で個別に選択され、そこで取り消される場合があります。これはオプションであり、アカウントの作成または使用の条件ではありません。 BuzzUp は、選択、タイムスタンプ、および情報のバージョンを保存します。このリリースには自動化された商用キャンペーンはありません。"
           }
         }
       ]
@@ -203,28 +445,58 @@
       "slug": "aviso-privacidad",
       "title": {
         "es": "Aviso de privacidad",
-        "en": "Privacy notice"
+        "en": "Privacy notice",
+        "pt": "Aviso de privacidade",
+        "fr": "Avis de confidentialité",
+        "de": "Datenschutzhinweis",
+        "ru": "Уведомление о конфиденциальности",
+        "zh": "隐私声明",
+        "ja": "プライバシー通知"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Información esencial",
-            "en": "Essential information"
+            "en": "Essential information",
+            "pt": "Informações essenciais",
+            "fr": "Informations essentielles",
+            "de": "Wichtige Informationen",
+            "ru": "Основная информация",
+            "zh": "基本信息",
+            "ja": "重要な情報"
           },
           "text": {
             "es": "Responsable: David Steven Rivera Alfonso, Colombia. Canal: davidrivera0712@gmail.com. Los datos permiten proporcionar tu cuenta, interacciones y seguridad. El nombre real comienza privado; publicar contenido es una elección separada.",
-            "en": "Controller: David Steven Rivera Alfonso, Colombia. Contact: davidrivera0712@gmail.com. Data supports your account, interactions and security. Real names start private; posting is a separate choice."
+            "en": "Controller: David Steven Rivera Alfonso, Colombia. Contact: davidrivera0712@gmail.com. Data supports your account, interactions and security. Real names start private; posting is a separate choice.",
+            "pt": "Controlador: David Steven Rivera Alfonso, Colômbia. Contato: davidrivera0712@gmail.com. Os dados apoiam sua conta, interações e segurança. Os nomes reais começam privados; postar é uma escolha separada.",
+            "fr": "Contrôleur : David Steven Rivera Alfonso, Colombie. Contact : davidrivera0712@gmail.com. Les données prennent en charge votre compte, vos interactions et votre sécurité. Les vrais noms commencent par être privés ; la publication est un choix distinct.",
+            "de": "Controller: David Steven Rivera Alfonso, Kolumbien. Kontakt: davidrivera0712@gmail.com. Daten unterstützen Ihr Konto, Ihre Interaktionen und Ihre Sicherheit. Echte Namen beginnen privat; Das Posten ist eine separate Wahl.",
+            "ru": "Контроллер: David Steven Rivera Alfonso, Колумбия. Контактное лицо: davidrivera0712@gmail.com. Данные поддерживают вашу учетную запись, взаимодействие и безопасность. Настоящие имена начинаются как частные; размещение - это отдельный выбор.",
+            "zh": "控制器：David Steven Rivera Alfonso，哥伦比亚。联系人：davidrivera0712@gmail.com。数据支持您的帐户、交互和安全。实名从私密开始； posting is a separate choice.",
+            "ja": "コントローラー: David Steven Rivera Alfonso、コロンビア。連絡先: davidrivera0712@gmail.com。データはアカウント、インタラクション、セキュリティをサポートします。本名は非公開で始まります。投稿は別の選択です。"
           }
         },
         {
           "heading": {
             "es": "Derechos e información completa",
-            "en": "Rights and full information"
+            "en": "Rights and full information",
+            "pt": "Direitos e informações completas",
+            "fr": "Droits et informations complètes",
+            "de": "Rechte und vollständige Informationen",
+            "ru": "Права и полная информация",
+            "zh": "权利和完整信息",
+            "ja": "権利と完全な情報"
           },
           "text": {
             "es": "Consulta la Política de privacidad y la Autorización de datos antes de registrarte. Puedes solicitar conocer, corregir, actualizar y suprimir según corresponda. Las opciones comerciales no son condición de acceso esencial. Nunca envíes tu contraseña al canal de atención.",
-            "en": "Read the privacy policy and data authorization before registering. You may request information, correction, updates and deletion where applicable. Commercial options are not conditions of essential access. Never send your password to support."
+            "en": "Read the privacy policy and data authorization before registering. You may request information, correction, updates and deletion where applicable. Commercial options are not conditions of essential access. Never send your password to support.",
+            "pt": "Leia a política de privacidade e autorização de dados antes de se cadastrar. Você pode solicitar informações, correções, atualizações e exclusão quando aplicável. As opções comerciais não são condições de acesso essencial. Nunca envie sua senha para o suporte.",
+            "fr": "Lisez la politique de confidentialité et l'autorisation des données avant de vous inscrire. Vous pouvez demander des informations, des corrections, des mises à jour et la suppression, le cas échéant. Les options commerciales ne constituent pas des conditions d’accès essentielles. N'envoyez jamais votre mot de passe au support.",
+            "de": "Lesen Sie vor der Registrierung die Datenschutzrichtlinie und die Datenautorisierung. Sie können gegebenenfalls Auskunft, Berichtigung, Aktualisierung und Löschung verlangen. Kommerzielle Optionen sind keine Voraussetzung für den unbedingten Zugang. Senden Sie Ihr Passwort niemals an den Support.",
+            "ru": "Перед регистрацией прочтите политику конфиденциальности и авторизацию данных. Вы можете запросить информацию, исправление, обновление и удаление, если это применимо. Коммерческие варианты не являются условиями необходимого доступа. Никогда не отправляйте свой пароль в службу поддержки.",
+            "zh": "注册前请阅读隐私政策和数据授权。您可以在适用的情况下请求信息、更正、更新和删除。商业选择不是必要访问的条件。切勿将您的密码发送给支持人员。",
+            "ja": "登録する前に、プライバシー ポリシーとデータの承認をお読みください。必要に応じて、情報、修正、更新、削除を要求することができます。商用オプションは必須のアクセス条件ではありません。決してサポートにパスワードを送信しないでください。"
           }
         }
       ]
@@ -233,48 +505,102 @@
       "slug": "cookies",
       "title": {
         "es": "Política de cookies",
-        "en": "Cookie policy"
+        "en": "Cookie policy",
+        "pt": "Política de cookies",
+        "fr": "Politique en matière de cookies",
+        "de": "Cookie-Richtlinie",
+        "ru": "Политика использования файлов cookie",
+        "zh": "Cookie 政策",
+        "ja": "クッキーポリシー"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Cookies necesarias",
-            "en": "Necessary cookies"
+            "en": "Necessary cookies",
+            "pt": "Cookies necessários",
+            "fr": "Cookies nécessaires",
+            "de": "Notwendige Cookies",
+            "ru": "Необходимые файлы cookie",
+            "zh": "必要 Cookie",
+            "ja": "必要なクッキー"
           },
           "text": {
             "es": "buzzup.session mantiene autenticación y buzzup.csrf protege solicitudes. buzzup-consent recuerda tu elección de privacidad hasta 180 días. Son técnicas del servicio y no se desactivan mediante categorías opcionales.",
-            "en": "buzzup.session maintains authentication and buzzup.csrf protects requests. buzzup-consent remembers privacy choices for up to 180 days. These technical cookies are not disabled through optional categories."
+            "en": "buzzup.session maintains authentication and buzzup.csrf protects requests. buzzup-consent remembers privacy choices for up to 180 days. These technical cookies are not disabled through optional categories.",
+            "pt": "buzzup.session mantém a autenticação e buzzup.csrf protege as solicitações. buzzup-consent lembra as escolhas de privacidade por até 180 dias. Estes cookies técnicos não são desativados através de categorias opcionais.",
+            "fr": "buzzup.session maintient l'authentification et buzzup.csrf protège les requêtes. buzzup-consent mémorise les choix de confidentialité pendant 180 jours maximum. Ces cookies techniques ne sont pas désactivés via des catégories facultatives.",
+            "de": "Buzzup.session verwaltet die Authentifizierung und Buzzup.csrf schützt Anfragen. Buzzup-Consent speichert Datenschutzeinstellungen bis zu 180 Tage lang. Diese technischen Cookies werden nicht durch optionale Kategorien deaktiviert.",
+            "ru": "buzzup.session поддерживает аутентификацию, а buzzup.csrf защищает запросы. buzzup-consent запоминает настройки конфиденциальности на срок до 180 дней. Эти технические файлы cookie не отключаются с помощью дополнительных категорий.",
+            "zh": "uzzup.session 维护身份验证，buzzup.csrf 保护请求。 uzzup-consent 最多可记住 180 天的隐私选择。这些技术 cookie 不会通过可选类别禁用。",
+            "ja": "uzzup.session は認証を維持し、buzzup.csrf はリクエストを保護します。 uzzup-consent はプライバシーの選択を最大 180 日間記憶します。これらのテクニカル Cookie は、オプションのカテゴリによって無効化されません。"
           }
         },
         {
           "heading": {
             "es": "Funciones opcionales",
-            "en": "Optional functions"
+            "en": "Optional functions",
+            "pt": "Funções opcionais",
+            "fr": "Fonctions optionnelles",
+            "de": "Optionale Funktionen",
+            "ru": "Дополнительные функции",
+            "zh": "可选功能",
+            "ja": "オプション機能"
           },
           "text": {
             "es": "Con permiso, buzzup-theme, buzzup-locale, buzzup-density y buzzup-sound recuerdan apariencia, idioma, densidad y sonido hasta 180 días; los borradores de publicaciones pueden guardarse en ese navegador. Sin permiso no se promete conservar preferencias ni borradores al recargar. No se almacenan contraseñas en esos elementos.",
-            "en": "With permission, buzzup-theme, buzzup-locale, buzzup-density and buzzup-sound remember appearance, language, density and sound for up to 180 days; post drafts may be saved in that browser. Without permission, preferences and drafts are not promised to survive reloading. These items do not store passwords."
+            "en": "With permission, buzzup-theme, buzzup-locale, buzzup-density and buzzup-sound remember appearance, language, density and sound for up to 180 days; post drafts may be saved in that browser. Without permission, preferences and drafts are not promised to survive reloading. These items do not store passwords.",
+            "pt": "Com permissão, buzzup-theme, buzzup-locale, buzzup-density e buzzup-sound lembram aparência, idioma, densidade e som por até 180 dias; rascunhos de postagens podem ser salvos nesse navegador. Sem permissão, as preferências e os rascunhos não têm a promessa de sobreviver ao recarregamento. Esses itens não armazenam senhas.",
+            "fr": "Avec autorisation, buzzup-theme, buzzup-locale, buzzup-density et buzzup-sound mémorisent l'apparence, la langue, la densité et le son pendant 180 jours maximum ; les brouillons de publication peuvent être enregistrés dans ce navigateur. Sans autorisation, les préférences et les brouillons ne sont pas promis à survivre au rechargement. Ces éléments ne stockent pas les mots de passe.",
+            "de": "Mit Erlaubnis können sich Buzzup-Theme, Buzzup-Locale, Buzzup-Density und Buzzup-Sound Aussehen, Sprache, Dichte und Klang bis zu 180 Tage lang merken; Beitragsentwürfe können in diesem Browser gespeichert werden. Ohne Erlaubnis können Einstellungen und Entwürfe das erneute Laden nicht überleben. Diese Elemente speichern keine Passwörter.",
+            "ru": "С разрешения buzzup-theme, buzzup-locale, buzzup-density и buzzup-sound запоминают внешний вид, язык, плотность и звук на срок до 180 дней; Черновики сообщений можно сохранять в этом браузере. Без разрешения предпочтениям и черновикам перезагрузку не обещают. Эти элементы не хранят пароли.",
+            "zh": "经许可，buzzup-主题、buzzup-区域设置、buzzup-密度和buzzup-声音可记住外观、语言、密度和声音长达 180 天；帖子草稿可以保存在该浏览器中。未经许可，首选项和草稿不承诺在重新加载后继续存在。这些项目不存储密码。",
+            "ja": "許可があれば、buzzup-theme、buzzup-locale、buzzup-density、buzzup-sound は外観、言語、密度、サウンドを最大 180 日間記憶します。投稿の下書きはそのブラウザに保存される場合があります。許可がなければ、環境設定と下書きはリロード後も存続することは保証されません。これらの項目にはパスワードは保存されません。"
           }
         },
         {
           "heading": {
             "es": "Analítica y publicidad",
-            "en": "Analytics and advertising"
+            "en": "Analytics and advertising",
+            "pt": "Análise e publicidade",
+            "fr": "Analyses et publicité",
+            "de": "Analyse und Werbung",
+            "ru": "Аналитика и реклама",
+            "zh": "分析和广告",
+            "ja": "分析と広告"
           },
           "text": {
             "es": "No hay analítica, etiquetas de publicidad ni medición opcional activadas. Esas categorías se muestran como no disponibles y permanecen apagadas. Añadir proveedores exige informar finalidad, datos y duración y revisar el consentimiento antes de cargarlos.",
-            "en": "Analytics, advertising tags and optional measurement are not active. Those categories are unavailable and remain off. Adding providers requires informing users about purposes, data and duration and reviewing consent before loading them."
+            "en": "Analytics, advertising tags and optional measurement are not active. Those categories are unavailable and remain off. Adding providers requires informing users about purposes, data and duration and reviewing consent before loading them.",
+            "pt": "Analytics, tags publicitárias e medição opcional não estão ativas. Essas categorias não estão disponíveis e permanecem desativadas. Adicionar provedores requer informar os usuários sobre finalidades, dados e duração e revisar o consentimento antes de carregá-los.",
+            "fr": "Les analyses, les balises publicitaires et les mesures facultatives ne sont pas actives. Ces catégories ne sont pas disponibles et restent désactivées. L'ajout de fournisseurs nécessite d'informer les utilisateurs des objectifs, des données et de la durée, ainsi que de vérifier le consentement avant de les charger.",
+            "de": "Analytics, Werbe-Tags und optionale Messung sind nicht aktiv. Diese Kategorien sind nicht verfügbar und bleiben deaktiviert. Das Hinzufügen von Anbietern setzt voraus, dass die Nutzer vor dem Laden über Zwecke, Daten und Dauer informiert werden und die Einwilligung überprüft wird.",
+            "ru": "Аналитика, рекламные теги и дополнительные измерения не активны. Эти категории недоступны и остаются отключенными. Добавление поставщиков требует информирования пользователей о целях, данных и продолжительности действия, а также проверки согласия перед их загрузкой.",
+            "zh": "Analytics, advertising tags and optional measurement are not active.这些类别不可用并且保持关闭状态。添加提供商需要告知用户目的、数据和持续时间，并在加载之前审查同意。",
+            "ja": "分析、広告タグ、およびオプションの測定はアクティブではありません。これらのカテゴリは利用できず、オフのままです。プロバイダーを追加するには、目的、データ、期間についてユーザーに通知し、プロバイダーをロードする前に同意を確認する必要があります。"
           }
         },
         {
           "heading": {
             "es": "Gestionar tu elección",
-            "en": "Managing choices"
+            "en": "Managing choices",
+            "pt": "Gerenciando escolhas",
+            "fr": "Gérer les choix",
+            "de": "Auswahlmöglichkeiten verwalten",
+            "ru": "Управление выбором",
+            "zh": "管理选择",
+            "ja": "選択肢の管理"
           },
           "text": {
             "es": "Puedes elegir solo necesarias, permitir opcionales disponibles o configurar. No se preseleccionan opcionales. Vuelve desde Preferencias de cookies para retirar permiso y borrar almacenamiento funcional. El navegador permite borrar cookies, lo que puede cerrar sesión y solicitar una nueva elección.",
-            "en": "Choose necessary-only, available optional features or configuration. Optional choices are not preselected. Reopen Cookie preferences to withdraw permission and remove functional storage. Browser controls can delete cookies, potentially signing you out and requiring a new choice."
+            "en": "Choose necessary-only, available optional features or configuration. Optional choices are not preselected. Reopen Cookie preferences to withdraw permission and remove functional storage. Browser controls can delete cookies, potentially signing you out and requiring a new choice.",
+            "pt": "Escolha recursos ou configurações opcionais disponíveis apenas necessários. As opções opcionais não são pré-selecionadas. Reabra as preferências de cookies para retirar a permissão e remover o armazenamento funcional. Os controles do navegador podem excluir cookies, potencialmente desconectando você e exigindo uma nova escolha.",
+            "fr": "Choisissez les fonctionnalités ou la configuration facultatives disponibles uniquement nécessaires. Optional choices are not preselected. Rouvrez les préférences des cookies pour retirer l'autorisation et supprimer le stockage fonctionnel. Les contrôles du navigateur peuvent supprimer les cookies, ce qui peut vous déconnecter et nécessiter un nouveau choix.",
+            "de": "Wählen Sie nur notwendige, verfügbare optionale Funktionen oder Konfigurationen. Optionale Auswahlmöglichkeiten sind nicht vorausgewählt. Öffnen Sie die Cookie-Einstellungen erneut, um die Erlaubnis zu widerrufen und den Funktionsspeicher zu entfernen. Browser-Steuerelemente können Cookies löschen, was möglicherweise dazu führt, dass Sie abgemeldet werden und eine neue Auswahl erforderlich ist.",
+            "ru": "Выберите только необходимые, доступные дополнительные функции или конфигурации. Дополнительные варианты не выбираются заранее. Снова откройте настройки файлов cookie, чтобы отозвать разрешение и удалить функциональное хранилище. Элементы управления браузером могут удалять файлы cookie, что может привести к выходу из системы и необходимости нового выбора.",
+            "zh": "选择仅必要的、可用的可选功能或配置。可选选项不是预先选择的。 Reopen Cookie preferences to withdraw permission and remove functional storage. Browser controls can delete cookies, potentially signing you out and requiring a new choice.",
+            "ja": "必要な場合のみ、利用可能なオプション機能または構成を選択します。オプションの選択肢は事前に選択されていません。 Cookie 設定を再度開いて、許可を取り消し、機能するストレージを削除します。ブラウザー コントロールによって Cookie が削除される可能性があり、場合によってはサインアウトし、新しい選択が必要になる可能性があります。"
           }
         }
       ]
@@ -283,38 +609,80 @@
       "slug": "comunidad",
       "title": {
         "es": "Normas de la comunidad",
-        "en": "Community guidelines"
+        "en": "Community guidelines",
+        "pt": "Diretrizes da comunidade",
+        "fr": "Règles de la communauté",
+        "de": "Community-Richtlinien",
+        "ru": "Правила сообщества",
+        "zh": "社区准则",
+        "ja": "コミュニティガイドライン"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Respeto y autenticidad",
-            "en": "Respect and authenticity"
+            "en": "Respect and authenticity",
+            "pt": "Respeito e autenticidade",
+            "fr": "Respect et authenticité",
+            "de": "Respekt und Authentizität",
+            "ru": "Уважение и подлинность",
+            "zh": "尊重和真实",
+            "ja": "敬意と信頼性"
           },
           "text": {
             "es": "No se permiten amenazas, acoso, ataques dirigidos, suplantación, fraude, spam ni difusión de información privada. El desacuerdo es válido; coordinar daño o manipular interacciones no lo es.",
-            "en": "Threats, harassment, targeted abuse, impersonation, fraud, spam and disclosure of private information are prohibited. Disagreement is valid; coordinated harm and manipulation are not."
+            "en": "Threats, harassment, targeted abuse, impersonation, fraud, spam and disclosure of private information are prohibited. Disagreement is valid; coordinated harm and manipulation are not.",
+            "pt": "Ameaças, assédio, abuso direcionado, falsificação de identidade, fraude, spam e divulgação de informações privadas são proibidos. A discordância é válida; dano e manipulação coordenados, não.",
+            "fr": "Les menaces, le harcèlement, les abus ciblés, l'usurpation d'identité, la fraude, le spam et la divulgation d'informations privées sont interdits. Le désaccord est valable ; les dommages et la manipulation coordonnés ne le sont pas.",
+            "de": "Drohungen, Belästigungen, gezielter Missbrauch, Identitätsdiebstahl, Betrug, Spam und die Offenlegung privater Informationen sind verboten. Meinungsverschiedenheiten sind gültig; koordinierter Schaden und Manipulation sind nicht der Fall.",
+            "ru": "Запрещены угрозы, преследование, целенаправленное оскорбление, выдача себя за другое лицо, мошенничество, спам и раскрытие частной информации. Несогласие действительно; скоординированный вред и манипуляция – нет.",
+            "zh": "禁止威胁、骚扰、有针对性的滥用、冒充、欺诈、垃圾邮件和泄露私人信息。分歧有效；协调伤害和操纵则不然。",
+            "ja": "脅迫、嫌がらせ、標的を絞った虐待、なりすまし、詐欺、スパム、個人情報の開示は禁止されています。意見の相違は正当です。組織的な危害や操作はそうではありません。"
           }
         },
         {
           "heading": {
             "es": "Edad y consentimiento",
-            "en": "Age and consent"
+            "en": "Age and consent",
+            "pt": "Idade e consentimento",
+            "fr": "Âge et consentement",
+            "de": "Alter und Einwilligung",
+            "ru": "Возраст и согласие",
+            "zh": "年龄和同意",
+            "ja": "年齢と同意"
           },
           "text": {
             "es": "El servicio es para mayores de 18 años. Se prohíbe explotación de menores, material íntimo no consentido, coerción y evasión de límites mediante material sintético. Las categorías adultas previstas requieren controles separados y siguen deshabilitadas en esta versión.",
-            "en": "The service is for adults aged 18 and above. Child exploitation, non-consensual intimate material, coercion and synthetic material used to bypass restrictions are prohibited. Planned adult categories require separate controls and remain disabled in this version."
+            "en": "The service is for adults aged 18 and above. Child exploitation, non-consensual intimate material, coercion and synthetic material used to bypass restrictions are prohibited. Planned adult categories require separate controls and remain disabled in this version.",
+            "pt": "O serviço é para adultos com 18 anos ou mais. A exploração infantil, o material íntimo não consensual, a coerção e o material sintético utilizado para contornar as restrições são proibidos. As categorias planejadas para adultos exigem controles separados e permanecem desativadas nesta versão.",
+            "fr": "Le service est destiné aux adultes âgés de 18 ans et plus. L'exploitation des enfants, le matériel intime non consensuel, la coercition et le matériel synthétique utilisé pour contourner les restrictions sont interdits. Les catégories adultes prévues nécessitent des contrôles séparés et restent désactivées dans cette version.",
+            "de": "Der Service richtet sich an Erwachsene ab 18 Jahren. Die Ausbeutung von Kindern, nicht einvernehmliche intime Inhalte, Nötigung und der Einsatz synthetischer Materialien zur Umgehung von Beschränkungen sind verboten. Geplante Kategorien für Erwachsene erfordern separate Kontrollen und bleiben in dieser Version deaktiviert.",
+            "ru": "Услуга предназначена для взрослых от 18 лет и старше. Запрещены эксплуатация детей, интимные материалы без согласия, принуждение и синтетические материалы, используемые для обхода ограничений. Запланированные категории для взрослых требуют отдельных элементов управления и остаются отключенными в этой версии.",
+            "zh": "该服务适用于18岁及以上的成年人。禁止剥削儿童、未经同意的亲密材料、胁迫以及用于绕过限制的合成材料。计划的成人类别需要单独的控制，并且在此版本中保持禁用状态。",
+            "ja": "本サービスは18歳以上の成人を対象としています。児童搾取、同意のない親密なコンテンツ、強制および制限を回避するために使用される合成コンテンツは禁止されています。計画されている成人向けカテゴリには別のコントロールが必要であり、このバージョンでは無効のままです。"
           }
         },
         {
           "heading": {
             "es": "Derechos y avisos",
-            "en": "Rights and notices"
+            "en": "Rights and notices",
+            "pt": "Direitos e avisos",
+            "fr": "Droits et mentions",
+            "de": "Rechte und Hinweise",
+            "ru": "Права и уведомления",
+            "zh": "权利和通知",
+            "ja": "権利と通知"
           },
           "text": {
             "es": "Publica archivos propios o autorizados, respeta atribución y no reveles datos ajenos indebidamente. Reporta enlaces y contexto mínimo al responsable. No hay una cobertura de revisión permanente definida; no se promete una respuesta instantánea.",
-            "en": "Post files you own or are authorized to share, respect attribution and do not improperly disclose others’ data. Report links and minimal context to the operator. Continuous review coverage is not established; instant response is not promised."
+            "en": "Post files you own or are authorized to share, respect attribution and do not improperly disclose others’ data. Report links and minimal context to the operator. Continuous review coverage is not established; instant response is not promised.",
+            "pt": "Publique arquivos que você possui ou está autorizado a compartilhar, respeite a atribuição e não divulgue indevidamente dados de terceiros. Relate links e contexto mínimo para o operador. A cobertura da revisão contínua não está estabelecida; resposta instantânea não é prometida.",
+            "fr": "Publiez les fichiers que vous possédez ou que vous êtes autorisé à partager, respectez l'attribution et ne divulguez pas de manière inappropriée les données d'autrui. Rapporter les liens et le contexte minimal à l'opérateur. La couverture d’examen continu n’est pas établie ; une réponse instantanée n’est pas promise.",
+            "de": "Veröffentlichen Sie Dateien, deren Eigentümer Sie sind oder zu deren Weitergabe Sie berechtigt sind, respektieren Sie die Namensnennung und geben Sie die Daten anderer nicht unrechtmäßig weiter. Melden Sie dem Betreiber Links und minimalen Kontext. Eine kontinuierliche Überprüfungsabdeckung ist nicht gewährleistet; Eine sofortige Reaktion wird nicht versprochen.",
+            "ru": "Публикуйте файлы, которыми вы владеете или имеете право делиться, уважайте авторство и не разглашайте ненадлежащим образом чужие данные. Ссылки на отчеты и минимальный контекст для оператора. Непрерывный охват обзора не установлен; мгновенный ответ не обещан.",
+            "zh": "发布您拥有或有权共享的文件，尊重归属，并且不不当披露他人的数据。向操作员报告链接和最少的上下文。 Continuous review coverage is not established; instant response is not promised.",
+            "ja": "自分が所有するファイル、または共有を許可されているファイルを投稿し、帰属を尊重し、他人のデータを不適切に開示しないでください。リンクと最小限のコンテキストをオペレーターに報告します。継続的なレビュー範囲は確立されていません。即時の対応はお約束できません。"
           }
         }
       ]
@@ -323,38 +691,80 @@
       "slug": "moderacion",
       "title": {
         "es": "Política de moderación de contenido",
-        "en": "Content moderation policy"
+        "en": "Content moderation policy",
+        "pt": "Política de moderação de conteúdo",
+        "fr": "Politique de modération du contenu",
+        "de": "Richtlinie zur Inhaltsmoderation",
+        "ru": "Политика модерации контента",
+        "zh": "内容审核政策",
+        "ja": "コンテンツモデレーションポリシー"
       },
       "classification": "operational",
       "sections": [
         {
           "heading": {
             "es": "Alcance y contexto",
-            "en": "Scope and context"
+            "en": "Scope and context",
+            "pt": "Escopo e contexto",
+            "fr": "Portée et contexte",
+            "de": "Umfang und Kontext",
+            "ru": "Область применения и контекст",
+            "zh": "范围和背景",
+            "ja": "範囲とコンテキスト"
           },
           "text": {
             "es": "Las normas se aplican a perfiles, archivos, publicaciones y comentarios. Se debe valorar gravedad, recurrencia, contexto y derechos afectados. No se promete revisión humana permanente ni decisiones finales totalmente automatizadas.",
-            "en": "Rules cover profiles, files, posts and comments. Severity, recurrence, context and affected rights should be considered. Continuous human review and fully automated final decisions are not promised."
+            "en": "Rules cover profiles, files, posts and comments. Severity, recurrence, context and affected rights should be considered. Continuous human review and fully automated final decisions are not promised.",
+            "pt": "As regras abrangem perfis, arquivos, postagens e comentários. A gravidade, a recorrência, o contexto e os direitos afetados devem ser considerados. Não são prometidas revisões humanas contínuas e decisões finais totalmente automatizadas.",
+            "fr": "Les règles couvrent les profils, les fichiers, les publications et les commentaires. La gravité, la récurrence, le contexte et les droits concernés doivent être pris en compte. Un examen humain continu et des décisions finales entièrement automatisées ne sont pas promis.",
+            "de": "Regeln gelten für Profile, Dateien, Beiträge und Kommentare. Schweregrad, Wiederholung, Kontext und betroffene Rechte sollten berücksichtigt werden. Kontinuierliche menschliche Überprüfung und vollautomatisierte endgültige Entscheidungen werden nicht versprochen.",
+            "ru": "Правила охватывают профили, файлы, публикации и комментарии. Следует учитывать тяжесть, повторяемость, контекст и затронутые права. Непрерывный человеческий контроль и полностью автоматизированные окончательные решения не обещают.",
+            "zh": "规则涵盖个人资料、文件、帖子和评论。 Severity, recurrence, context and affected rights should be considered.不承诺持续的人工审查和完全自动化的最终决策。",
+            "ja": "ルールには、プロフィール、ファイル、投稿、コメントが含まれます。重大度、再発、状況、影響を受ける権利を考慮する必要があります。人間による継続的なレビューと完全に自動化された最終決定は約束されていません。"
           }
         },
         {
           "heading": {
             "es": "Canal de aviso",
-            "en": "Notice channel"
+            "en": "Notice channel",
+            "pt": "Canal de aviso",
+            "fr": "Canal de notification",
+            "de": "Hinweiskanal",
+            "ru": "Канал уведомлений",
+            "zh": "通知通道",
+            "ja": "お知らせチャンネル"
           },
           "text": {
             "es": "Contacta a davidrivera0712@gmail.com con URL, motivo y forma de respuesta. No reenvíes material íntimo o ilegal por correo; describe el caso y usa un canal adecuado para evidencia. Los riesgos urgentes o delitos deben atenderse también ante autoridades competentes.",
-            "en": "Contact davidrivera0712@gmail.com with URL, reason and response channel. Avoid emailing intimate or illegal material; describe the case and use an appropriate evidence channel. Urgent risks or crimes should also be addressed to competent authorities."
+            "en": "Contact davidrivera0712@gmail.com with URL, reason and response channel. Avoid emailing intimate or illegal material; describe the case and use an appropriate evidence channel. Urgent risks or crimes should also be addressed to competent authorities.",
+            "pt": "Entre em contato com davidrivera0712@gmail.com com URL, motivo e canal de resposta. Evite enviar por e-mail material íntimo ou ilegal; descrever o caso e usar um canal de evidências apropriado. Riscos ou crimes urgentes também devem ser dirigidos às autoridades competentes.",
+            "fr": "Contactez davidrivera0712@gmail.com avec l'URL, la raison et le canal de réponse. Évitez d'envoyer par courrier électronique du matériel intime ou illégal ; décrire le cas et utiliser un canal de preuve approprié. Les risques ou crimes urgents doivent également être signalés aux autorités compétentes.",
+            "de": "Kontaktieren Sie davidrivera0712@gmail.com mit URL, Grund und Antwortkanal. Vermeiden Sie es, intimes oder illegales Material per E-Mail zu versenden. Beschreiben Sie den Fall und nutzen Sie einen geeigneten Beweiskanal. Dringende Risiken oder Straftaten sollten ebenfalls an die zuständigen Behörden gemeldet werden.",
+            "ru": "Свяжитесь с davidrivera0712@gmail.com, указав URL-адрес, причину и канал ответа. Избегайте отправки по электронной почте интимных или незаконных материалов; опишите дело и используйте соответствующий канал получения доказательств. О неотложных рисках или преступлениях следует также обращаться в компетентные органы.",
+            "zh": "联系 davidrivera0712@gmail.com 并提供 URL、原因和响应渠道。 Avoid emailing intimate or illegal material;描述案件并使用适当的证据渠道。紧急风险或犯罪行为也应向主管当局报告。",
+            "ja": "URL、理由、応答チャネルを添えて davidrivera0712@gmail.com に連絡してください。親密な内容や違法な内容を電子メールで送信することは避けてください。事件を説明し、適切な証拠チャンネルを使用します。緊急のリスクや犯罪についても、管轄当局に連絡する必要があります。"
           }
         },
         {
           "heading": {
             "es": "Medidas y garantías",
-            "en": "Measures and safeguards"
+            "en": "Measures and safeguards",
+            "pt": "Medidas e salvaguardas",
+            "fr": "Mesures et garanties",
+            "de": "Maßnahmen und Schutzmaßnahmen",
+            "ru": "Меры и гарантии",
+            "zh": "措施与保障",
+            "ja": "対策と安全措置"
           },
           "text": {
             "es": "El esquema previsto incluye advertencias, restricciones, retirada y medidas de cuenta proporcionadas. Las herramientas completas de suspensión y apelación siguen pendientes; su descripción no acredita un panel operativo. Deben comunicarse razones y vías de revisión sin revelar datos privados de denunciantes.",
-            "en": "The planned framework includes warnings, restrictions, removal and proportionate account measures. Full suspension and appeal tooling remains pending; describing it does not establish an operational console. Reasons and review routes should be communicated without exposing private reporter data."
+            "en": "The planned framework includes warnings, restrictions, removal and proportionate account measures. Full suspension and appeal tooling remains pending; describing it does not establish an operational console. Reasons and review routes should be communicated without exposing private reporter data.",
+            "pt": "A estrutura planejada inclui advertências, restrições, remoção e medidas de conta proporcionais. As ferramentas de suspensão total e recurso permanecem pendentes; descrevê-lo não estabelece um console operacional. As razões e as rotas de revisão devem ser comunicadas sem expor os dados privados do repórter.",
+            "fr": "Le cadre prévu comprend des avertissements, des restrictions, des suppressions et des mesures de comptes proportionnées. Les outils de suspension totale et d'appel restent en attente ; le décrire n’établit pas une console opérationnelle. Les raisons et les voies de révision doivent être communiquées sans exposer les données des journalistes privés.",
+            "de": "Der geplante Rahmen umfasst Warnungen, Einschränkungen, Entfernung und verhältnismäßige Kontomaßnahmen. Die vollständige Aussetzung und Berufungsverfahren stehen noch aus; Die Beschreibung stellt keine betriebsbereite Konsole dar. Gründe und Überprüfungswege sollten kommuniziert werden, ohne dass private Reporterdaten preisgegeben werden.",
+            "ru": "Запланированная система включает предупреждения, ограничения, отмену и пропорциональные меры по учету. Инструменты для полной приостановки и апелляции все еще находятся на рассмотрении; его описание не устанавливает операционную консоль. Причины и способы рассмотрения должны быть сообщены без раскрытия данных частных репортеров.",
+            "zh": "计划框架包括警告、限制、移除和比例账户措施。 Full suspension and appeal tooling remains pending;描述它并没有建立一个操作控制台。应传达原因和审核途径，但不得暴露记者私人数据。",
+            "ja": "計画された枠組みには、警告、制限、削除、および比例的なアカウント措置が含まれます。完全な停止と異議申し立てのツールはまだ保留中です。それを説明しても、操作コンソールは確立されません。理由とレビュールートは、記者の個人データを公開することなく伝えられるべきです。"
           }
         }
       ]
@@ -363,38 +773,80 @@
       "slug": "propiedad-intelectual",
       "title": {
         "es": "Política de propiedad intelectual y derechos de autor",
-        "en": "Intellectual property and copyright policy"
+        "en": "Intellectual property and copyright policy",
+        "pt": "Propriedade intelectual e política de direitos autorais",
+        "fr": "Politique de propriété intellectuelle et de droit d'auteur",
+        "de": "Richtlinie zu geistigem Eigentum und Urheberrecht",
+        "ru": "Политика интеллектуальной собственности и авторских прав.",
+        "zh": "知识产权和版权政策",
+        "ja": "知的財産および著作権ポリシー"
       },
       "classification": "operational",
       "sections": [
         {
           "heading": {
             "es": "Titularidad y uso",
-            "en": "Ownership and use"
+            "en": "Ownership and use",
+            "pt": "Propriedade e uso",
+            "fr": "Propriété et utilisation",
+            "de": "Eigentum und Nutzung",
+            "ru": "Право собственности и использование.",
+            "zh": "所有权与使用",
+            "ja": "所有権と使用権"
           },
           "text": {
             "es": "Conservas tus derechos. BuzzUp recibe permiso limitado para prestar las funciones elegidas, no la propiedad de cada publicación. Guardar, descargar o enlazar no autoriza infringir derechos ni retirar atribución.",
-            "en": "You retain your rights. BuzzUp receives limited permission for chosen features, not ownership of every post. Saving, downloading or linking does not authorize infringement or removal of attribution."
+            "en": "You retain your rights. BuzzUp receives limited permission for chosen features, not ownership of every post. Saving, downloading or linking does not authorize infringement or removal of attribution.",
+            "pt": "Você mantém seus direitos. BuzzUp recebe permissão limitada para recursos escolhidos, e não propriedade de todas as postagens. Salvar, baixar ou vincular não autoriza violação ou remoção de atribuição.",
+            "fr": "Vous conservez vos droits. BuzzUp reçoit une autorisation limitée pour les fonctionnalités choisies, et non la propriété de chaque publication. L’enregistrement, le téléchargement ou la création de liens n’autorisent pas la violation ou la suppression de l’attribution.",
+            "de": "Sie behalten Ihre Rechte. BuzzUp erhält eine eingeschränkte Erlaubnis für ausgewählte Funktionen, nicht das Eigentum an jedem Beitrag. Das Speichern, Herunterladen oder Verlinken berechtigt nicht zu einer Verletzung oder Entfernung der Quellenangabe.",
+            "ru": "Вы сохраняете свои права. BuzzUp получает ограниченное разрешение на использование выбранных функций, а не право собственности на каждое сообщение. Сохранение, загрузка или связывание не разрешают нарушение авторских прав или удаление авторства.",
+            "zh": "您保留您的权利。 BuzzUp 收到所选功能的有限许可，而不是每个帖子的所有权。保存、下载或链接并不授权侵权或删除归属。",
+            "ja": "あなたはあなたの権利を保持します。 BuzzUp は、すべての投稿の所有権ではなく、選択された機能に対する限定的な権限を受け取ります。保存、ダウンロード、またはリンクは、権利侵害または帰属の削除を許可するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Reclamación",
-            "en": "Claims"
+            "en": "Claims",
+            "pt": "Reivindicações",
+            "fr": "Réclamations",
+            "de": "Beschwerden",
+            "ru": "Претензии",
+            "zh": "索赔",
+            "ja": "クレーム"
           },
           "text": {
             "es": "Indica obra o derecho, URL precisa, explicación de legitimación y canal de respuesta al responsable. No publiques documentos personales ni envíes información innecesaria. La revisión puede requerir contexto y escuchar al autor según el procedimiento aplicable.",
-            "en": "Provide the work or right, precise URL, explanation of entitlement and response channel to the operator. Do not publish personal documents or send unnecessary information. Review may require context and hearing the author under the applicable process."
+            "en": "Provide the work or right, precise URL, explanation of entitlement and response channel to the operator. Do not publish personal documents or send unnecessary information. Review may require context and hearing the author under the applicable process.",
+            "pt": "Fornecer o trabalho ou direito, URL preciso, explicação de titularidade e canal de resposta ao operador. Não publique documentos pessoais nem envie informações desnecessárias. A revisão pode exigir contexto e ouvir o autor de acordo com o processo aplicável.",
+            "fr": "Fournir l'œuvre ou le droit, l'URL précise, l'explication du droit et le canal de réponse à l'opérateur. Ne publiez pas de documents personnels et n’envoyez pas d’informations inutiles. L'examen peut nécessiter un contexte et une audition de l'auteur dans le cadre du processus applicable.",
+            "de": "Geben Sie dem Betreiber die Arbeit oder das Recht, eine genaue URL, eine Erläuterung der Berechtigung und einen Antwortkanal an. Veröffentlichen Sie keine persönlichen Dokumente und versenden Sie keine unnötigen Informationen. Für die Überprüfung sind möglicherweise der Kontext und die Anhörung des Autors gemäß dem geltenden Verfahren erforderlich.",
+            "ru": "Предоставьте оператору рабочий или правильный точный URL-адрес, объяснение прав и канал ответа. Не публикуйте личные документы и не отправляйте ненужную информацию. Рецензирование может потребовать контекста и заслушивания автора в соответствии с применимой процедурой.",
+            "zh": "向操作人员提供作品或正确、准确的URL、权利说明及响应渠道。不要发布个人文件或发送不必要的信息。审查可能需要根据适用的流程提供背景信息并听取作者的意见。",
+            "ja": "作品または権利の正確な URL、権利の説明、および応答チャネルをオペレーターに提供します。個人的な文書を公開したり、不必要な情報を送信したりしないでください。レビューには、該当するプロセスに基づいてコンテキストと著者へのヒアリングが必要になる場合があります。"
           }
         },
         {
           "heading": {
             "es": "Límites",
-            "en": "Limits"
+            "en": "Limits",
+            "pt": "Limites",
+            "fr": "Limites",
+            "de": "Grenzen",
+            "ru": "Пределы",
+            "zh": "限制",
+            "ja": "制限"
           },
           "text": {
             "es": "Una reclamación no transfiere derechos ni sustituye decisiones de autoridades. Las medidas y eventuales controversias deben evaluarse bajo las normas aplicables; no se promete un sistema automático universal de retirada o resolución judicial.",
-            "en": "A claim does not transfer rights or replace authority decisions. Measures and disputes must be assessed under applicable rules; no universal automatic removal or judicial-resolution system is promised."
+            "en": "A claim does not transfer rights or replace authority decisions. Measures and disputes must be assessed under applicable rules; no universal automatic removal or judicial-resolution system is promised.",
+            "pt": "Uma reivindicação não transfere direitos nem substitui decisões de autoridade. As medidas e disputas devem ser avaliadas de acordo com as regras aplicáveis; nenhuma remoção automática universal ou sistema de resolução judicial é prometido.",
+            "fr": "Une réclamation ne transfère pas de droits et ne remplace pas les décisions des autorités. Les mesures et les litiges doivent être évalués selon les règles applicables ; aucun système universel de suppression automatique ou de résolution judiciaire n’est promis.",
+            "de": "Ein Anspruch überträgt keine Rechte und ersetzt keine behördlichen Entscheidungen. Maßnahmen und Streitigkeiten müssen nach den geltenden Regeln beurteilt werden; Es wird kein universelles automatisches Entfernungs- oder gerichtliches Lösungssystem versprochen.",
+            "ru": "Претензия не передает права и не заменяет решения органов власти. Меры и споры должны оцениваться в соответствии с применимыми правилами; не обещано никакого универсального автоматического удаления или системы судебного разрешения.",
+            "zh": "索赔不会转让权利或取代权威决定。措施和争议必须根据适用规则进行评估；没有承诺普遍的自动删除或司法解决系统。",
+            "ja": "請求は権利を譲渡したり、当局の決定を置き換えたりするものではありません。措置と紛争は、適用される規則に基づいて評価されなければなりません。普遍的な自動削除や司法解決システムは約束されていません。"
           }
         }
       ]
@@ -403,38 +855,80 @@
       "slug": "menores",
       "title": {
         "es": "Política de protección de menores de edad",
-        "en": "Protection of minors policy"
+        "en": "Protection of minors policy",
+        "pt": "Política de proteção de menores",
+        "fr": "Politique de protection des mineurs",
+        "de": "Jugendschutzrichtlinie",
+        "ru": "Политика защиты несовершеннолетних",
+        "zh": "未成年人保护政策",
+        "ja": "未成年者の保護方針"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Acceso adulto",
-            "en": "Adult access"
+            "en": "Adult access",
+            "pt": "Acesso adulto",
+            "fr": "Accès adulte",
+            "de": "Zugang für Erwachsene",
+            "ru": "Доступ для взрослых",
+            "zh": "成人入场",
+            "ja": "成人向けアクセス"
           },
           "text": {
             "es": "No se ofrecen cuentas a menores de 18 años. La fecha declarada permite rechazar registros por debajo del umbral, pero no prueba identidad o edad. Habilitar categorías adultas exige garantías adicionales antes de distribución pública.",
-            "en": "Accounts are not offered to anyone under 18. Declared birth date supports rejecting registrations below that threshold but does not prove identity or age. Adult categories require additional safeguards before public distribution."
+            "en": "Accounts are not offered to anyone under 18. Declared birth date supports rejecting registrations below that threshold but does not prove identity or age. Adult categories require additional safeguards before public distribution.",
+            "pt": "As contas não são oferecidas a menores de 18 anos. A data de nascimento declarada apoia a rejeição de registros abaixo desse limite, mas não prova identidade ou idade. As categorias adultas requerem salvaguardas adicionais antes da distribuição pública.",
+            "fr": "Les comptes ne sont pas proposés aux personnes de moins de 18 ans. La date de naissance déclarée permet de rejeter les inscriptions en dessous de ce seuil mais ne prouve pas l'identité ou l'âge. Les catégories adultes nécessitent des garanties supplémentaires avant la distribution publique.",
+            "de": "Konten werden Personen unter 18 Jahren nicht angeboten. Das angegebene Geburtsdatum unterstützt die Ablehnung von Registrierungen unterhalb dieses Schwellenwerts, beweist jedoch weder Identität noch Alter. Für die Kategorie „Erwachsene“ sind vor der öffentlichen Verbreitung zusätzliche Sicherheitsvorkehrungen erforderlich.",
+            "ru": "Учетные записи не предоставляются лицам младше 18 лет. Заявленная дата рождения позволяет отклонить регистрацию ниже этого порога, но не подтверждает личность или возраст. Категории для взрослых требуют дополнительных мер безопасности перед публичным распространением.",
+            "zh": "帐户不提供给 18 岁以下的任何人。声明的出生日期支持拒绝低于该阈值的注册，但不能证明身份或年龄。 Adult categories require additional safeguards before public distribution.",
+            "ja": "アカウントは 18 歳未満には提供されません。宣言された生年月日は、そのしきい値を下回る登録の拒否をサポートしますが、身元や年齢を証明するものではありません。アダルト カテゴリでは、一般に配布する前に追加の保護措置が必要です。"
           }
         },
         {
           "heading": {
             "es": "Prohibiciones",
-            "en": "Prohibitions"
+            "en": "Prohibitions",
+            "pt": "Proibições",
+            "fr": "Interdictions",
+            "de": "Verbote",
+            "ru": "Запреты",
+            "zh": "禁止事项",
+            "ja": "禁止事項"
           },
           "text": {
             "es": "Se prohíbe explotación o sexualización de menores, grooming e intercambio de material relacionado, incluida recreación sintética orientada a evadir la restricción. No descargues o redistribuyas ese material para denunciarlo públicamente.",
-            "en": "Child exploitation or sexualization, grooming and exchange of related material are prohibited, including synthetic recreation intended to bypass restrictions. Do not download or redistribute such material to report it publicly."
+            "en": "Child exploitation or sexualization, grooming and exchange of related material are prohibited, including synthetic recreation intended to bypass restrictions. Do not download or redistribute such material to report it publicly.",
+            "pt": "A exploração ou sexualização infantil, o aliciamento e a troca de material relacionado são proibidos, incluindo a recreação sintética destinada a contornar as restrições. Não baixe ou redistribua esse material para denunciá-lo publicamente.",
+            "fr": "L'exploitation ou la sexualisation des enfants, le toilettage et l'échange de matériel connexe sont interdits, y compris les loisirs synthétiques destinés à contourner les restrictions. Ne téléchargez pas et ne redistribuez pas ce type de matériel pour le signaler publiquement.",
+            "de": "Die Ausbeutung oder Sexualisierung von Kindern, das Grooming und der Austausch von entsprechendem Material sind verboten, einschließlich synthetischer Erholung zur Umgehung von Beschränkungen. Laden Sie solches Material nicht herunter oder verteilen Sie es nicht weiter, um es öffentlich zu melden.",
+            "ru": "Эксплуатация или сексуализация детей, груминг и обмен соответствующими материалами запрещены, включая синтетические развлечения, предназначенные для обхода ограничений. Не загружайте и не распространяйте такие материалы, чтобы сообщить о них публично.",
+            "zh": "禁止对儿童进行剥削或性化、诱骗和交换相关材料，包括旨在绕过限制的合成娱乐。请勿下载或重新分发此类材料以公开举报。",
+            "ja": "制限を回避することを目的とした人工的なレクリエーションを含め、児童の搾取や性的対象、身だしなみ、関連素材の交換は禁止されています。公に報告するためにそのような資料をダウンロードしたり再配布したりしないでください。"
           }
         },
         {
           "heading": {
             "es": "Atención y minimización",
-            "en": "Response and minimization"
+            "en": "Response and minimization",
+            "pt": "Resposta e minimização",
+            "fr": "Réponse et minimisation",
+            "de": "Reaktion und Minimierung",
+            "ru": "Реакция и минимизация",
+            "zh": "响应和最小化",
+            "ja": "対応と最小化"
           },
           "text": {
             "es": "Avisa al responsable con enlace y contexto mínimo, sin exponer datos del menor. Deben priorizarse sus derechos y las obligaciones ante autoridades. No se representa una verificación documental automatizada o atención permanente ya operativa.",
-            "en": "Notify the operator with a link and minimal context without exposing a minor’s data. Their rights and duties toward authorities take priority. Automated documentary verification or continuous response is not represented as operational."
+            "en": "Notify the operator with a link and minimal context without exposing a minor’s data. Their rights and duties toward authorities take priority. Automated documentary verification or continuous response is not represented as operational.",
+            "pt": "Notificar a operadora com link e contexto mínimo sem expor os dados do menor. Os seus direitos e deveres para com as autoridades têm prioridade. A verificação documental automatizada ou a resposta contínua não são consideradas operacionais.",
+            "fr": "Avertissez l'opérateur avec un lien et un contexte minimal sans exposer les données d'un mineur. Leurs droits et devoirs envers les autorités sont prioritaires. La vérification documentaire automatisée ou la réponse continue ne sont pas présentées comme opérationnelles.",
+            "de": "Benachrichtigen Sie den Betreiber mit einem Link und minimalem Kontext, ohne die Daten eines Minderjährigen preiszugeben. Ihre Rechte und Pflichten gegenüber Behörden haben Vorrang. Eine automatisierte Dokumentenprüfung oder kontinuierliche Reaktion wird nicht als betriebsbereit dargestellt.",
+            "ru": "Уведомите оператора ссылкой и минимальным контекстом, не раскрывая данные несовершеннолетнего. Их права и обязанности по отношению к властям имеют приоритет. Автоматизированная документальная проверка или непрерывное реагирование не представляются как оперативные.",
+            "zh": "通过链接和最少的上下文通知操作员，而不会暴露未成年人的数据。他们对当局的权利和义务优先。自动文件验证或持续响应并不表示可操作。",
+            "ja": "未成年者のデータを公開することなく、リンクと最小限のコンテキストをオペレーターに通知します。当局に対する彼らの権利と義務が優先されます。自動化された文書検証または継続的対応は、機能しているとはみなされません。"
           }
         }
       ]
@@ -443,38 +937,80 @@
       "slug": "seguridad",
       "title": {
         "es": "Política de seguridad de la información",
-        "en": "Information security policy"
+        "en": "Information security policy",
+        "pt": "Política de segurança da informação",
+        "fr": "Politique de sécurité des informations",
+        "de": "Informationssicherheitsrichtlinie",
+        "ru": "Политика информационной безопасности",
+        "zh": "信息安全政策",
+        "ja": "情報セキュリティポリシー"
       },
       "classification": "operational",
       "sections": [
         {
           "heading": {
             "es": "Controles y responsabilidades",
-            "en": "Controls and responsibilities"
+            "en": "Controls and responsibilities",
+            "pt": "Controles e responsabilidades",
+            "fr": "Contrôles et responsabilités",
+            "de": "Kontrollen und Verantwortlichkeiten",
+            "ru": "Средства контроля и ответственность",
+            "zh": "控制和责任",
+            "ja": "管理と責任"
           },
           "text": {
             "es": "Las contraseñas se verifican mediante hash; la sesión usa cookies HttpOnly y las mutaciones requieren CSRF. Los endpoints comprueban propiedad y audiencia. Los secretos de proveedores no están en el frontend. Los archivos se validan y procesan; eso no certifica un análisis antimalware completo.",
-            "en": "Passwords are checked using hashes; sessions use HttpOnly cookies and mutations require CSRF. Endpoints check ownership and audience. Provider secrets are excluded from the frontend. Files are validated and processed; this does not certify complete malware scanning."
+            "en": "Passwords are checked using hashes; sessions use HttpOnly cookies and mutations require CSRF. Endpoints check ownership and audience. Provider secrets are excluded from the frontend. Files are validated and processed; this does not certify complete malware scanning.",
+            "pt": "As senhas são verificadas usando hashes; as sessões usam cookies HttpOnly e as mutações exigem CSRF. Os endpoints verificam a propriedade e o público. Os segredos do provedor são excluídos do frontend. Os arquivos são validados e processados; isso não certifica a verificação completa de malware.",
+            "fr": "Les mots de passe sont vérifiés à l'aide de hachages ; les sessions utilisent des cookies HttpOnly et les mutations nécessitent CSRF. Les points de terminaison vérifient la propriété et l’audience. Les secrets du fournisseur sont exclus du frontend. Les dossiers sont validés et traités ; cela ne certifie pas une analyse complète des logiciels malveillants.",
+            "de": "Passwörter werden mithilfe von Hashes überprüft. Sitzungen verwenden HttpOnly-Cookies und Mutationen erfordern CSRF. Endpunkte prüfen Besitz und Zielgruppe. Provider-Geheimnisse sind vom Frontend ausgeschlossen. Dateien werden validiert und verarbeitet; Dies bescheinigt keine vollständige Malware-Überprüfung.",
+            "ru": "Пароли проверяются с помощью хешей; сеансы используют файлы cookie HttpOnly, а мутации требуют CSRF. Конечные точки проверяют право собственности и аудиторию. Секреты провайдера исключены из внешнего интерфейса. Файлы проверяются и обрабатываются; это не подтверждает полное сканирование на наличие вредоносных программ.",
+            "zh": "Passwords are checked using hashes;会话使用 HttpOnly cookie，突变需要 CSRF。 Endpoints check ownership and audience.提供者机密被排除在前端之外。文件经过验证和处理； this does not certify complete malware scanning.",
+            "ja": "パスワードはハッシュを使用してチェックされます。セッションは HttpOnly Cookie を使用し、ミューテーションには CSRF が必要です。エンドポイントは所有権と対象者をチェックします。プロバイダーのシークレットはフロントエンドから除外されます。ファイルは検証され、処理されます。これは完全なマルウェア スキャンを保証するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Límites del entorno",
-            "en": "Environment limits"
+            "en": "Environment limits",
+            "pt": "Limites ambientais",
+            "fr": "Limites environnementales",
+            "de": "Umgebungsgrenzen",
+            "ru": "Ограничения окружающей среды",
+            "zh": "环境限制",
+            "ja": "環境制限"
           },
           "text": {
             "es": "La edición local usa configuración de desarrollo. Un lanzamiento requiere HTTPS, gestión de secretos, respaldos probados, monitoreo y respuesta a incidentes. No se declara riesgo cero, certificación de seguridad ni cifrado de todos los datos en reposo.",
-            "en": "The local edition uses development configuration. Launch requires HTTPS, secret management, tested backups, monitoring and incident response. Zero risk, security certification and encryption of every stored datum are not claimed."
+            "en": "The local edition uses development configuration. Launch requires HTTPS, secret management, tested backups, monitoring and incident response. Zero risk, security certification and encryption of every stored datum are not claimed.",
+            "pt": "A edição local usa configuração de desenvolvimento. O lançamento requer HTTPS, gerenciamento de segredos, backups testados, monitoramento e resposta a incidentes. Risco zero, certificação de segurança e criptografia de todos os dados armazenados não são reivindicados.",
+            "fr": "L'édition locale utilise la configuration de développement. Le lancement nécessite HTTPS, la gestion des secrets, des sauvegardes testées, une surveillance et une réponse aux incidents. Le zéro risque, la certification de sécurité et le cryptage de chaque donnée stockée ne sont pas revendiqués.",
+            "de": "Die lokale Edition verwendet die Entwicklungskonfiguration. Der Start erfordert HTTPS, Geheimverwaltung, getestete Backups, Überwachung und Reaktion auf Vorfälle. Nullrisiko, Sicherheitszertifizierung und Verschlüsselung aller gespeicherten Daten werden nicht beansprucht.",
+            "ru": "Локальная версия использует конфигурацию разработки. Для запуска требуется HTTPS, управление секретами, проверенные резервные копии, мониторинг и реагирование на инциденты. Нулевой риск, сертификация безопасности и шифрование всех хранимых данных не заявлены.",
+            "zh": "本地版使用开发配置。启动需要 HTTPS、秘密管理、经过测试的备份、监控和事件响应。不主张零风险、安全认证以及对每个存储数据进行加密。",
+            "ja": "ローカル版は開発構成を使用します。起動には、HTTPS、シークレット管理、テスト済みのバックアップ、モニタリング、インシデント対応が必要です。ゼロリスク、セキュリティ認証、および保存されているすべてのデータの暗号化は主張されていません。"
           }
         },
         {
           "heading": {
             "es": "Reporte responsable",
-            "en": "Responsible reporting"
+            "en": "Responsible reporting",
+            "pt": "Relatórios responsáveis",
+            "fr": "Reporting responsable",
+            "de": "Verantwortungsvolle Berichterstattung",
+            "ru": "Ответственная отчетность",
+            "zh": "负责任的报告",
+            "ja": "責任ある報道"
           },
           "text": {
             "es": "Reporta fallos al responsable con reproducción mínima. No accedas a cuentas ajenas, extraigas bases o causes daño para demostrar una vulnerabilidad. El aviso no autoriza una investigación fuera de lo acordado.",
-            "en": "Report flaws with minimal reproduction details. Do not access others’ accounts, extract databases or cause damage to prove a vulnerability. Reporting does not authorize research beyond agreed scope."
+            "en": "Report flaws with minimal reproduction details. Do not access others’ accounts, extract databases or cause damage to prove a vulnerability. Reporting does not authorize research beyond agreed scope.",
+            "pt": "Reportar falhas com detalhes mínimos de reprodução. Não acesse contas de terceiros, extraia bancos de dados ou cause danos para provar uma vulnerabilidade. Os relatórios não autorizam pesquisas além do escopo acordado.",
+            "fr": "Signaler les défauts avec un minimum de détails de reproduction. N’accédez pas aux comptes d’autrui, n’extrayez pas de bases de données et ne causez pas de dommages pour prouver une vulnérabilité. Les rapports n’autorisent pas la recherche au-delà de la portée convenue.",
+            "de": "Melden Sie Mängel mit minimalen Reproduktionsdetails. Greifen Sie nicht auf die Konten anderer zu, extrahieren Sie keine Datenbanken und verursachen Sie keinen Schaden, um eine Schwachstelle nachzuweisen. Die Berichterstattung berechtigt nicht zu einer über den vereinbarten Umfang hinausgehenden Forschung.",
+            "ru": "Сообщайте о недостатках с минимальными подробностями воспроизведения. Не получайте доступ к чужим учетным записям, не извлекайте базы данных и не наносите ущерб, чтобы доказать наличие уязвимости. Отчетность не дает права проводить исследования, выходящие за рамки согласованного объема.",
+            "zh": "以最少的复制细节报告缺陷。请勿访问他人的帐户、提取数据库或造成损害以证明漏洞。报告并不授权超出商定范围的研究。",
+            "ja": "最小限の再現詳細で欠陥を報告します。脆弱性を証明するために、他人のアカウントにアクセスしたり、データベースを抽出したり、損傷を与えたりしないでください。報告は、合意された範囲を超えた研究を許可するものではありません。"
           }
         }
       ]
@@ -483,38 +1019,80 @@
       "slug": "conservacion",
       "title": {
         "es": "Política de conservación y eliminación de datos",
-        "en": "Retention and deletion policy"
+        "en": "Retention and deletion policy",
+        "pt": "Política de retenção e exclusão",
+        "fr": "Politique de conservation et de suppression",
+        "de": "Aufbewahrungs- und Löschrichtlinie",
+        "ru": "Политика хранения и удаления",
+        "zh": "保留和删除政策",
+        "ja": "保存と削除のポリシー"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Criterios",
-            "en": "Criteria"
+            "en": "Criteria",
+            "pt": "Critérios",
+            "fr": "Critères",
+            "de": "Kriterien",
+            "ru": "Критерии",
+            "zh": "标准",
+            "ja": "基準"
           },
           "text": {
             "es": "La conservación responde a finalidades informadas, derechos y obligaciones aplicables. Retirar de una vista no es borrar todas las copias. Los periodos generales de cuentas, archivos y respaldos requieren inventario, aprobación y automatización antes del lanzamiento público.",
-            "en": "Retention follows informed purposes, rights and applicable duties. Removing something from a view does not erase every copy. General account, file and backup periods need inventory, approval and automation before public launch."
+            "en": "Retention follows informed purposes, rights and applicable duties. Removing something from a view does not erase every copy. General account, file and backup periods need inventory, approval and automation before public launch.",
+            "pt": "A retenção segue finalidades, direitos e deveres aplicáveis ​​informados. Remover algo de uma visualização não apaga todas as cópias. Os períodos gerais de contas, arquivos e backup precisam de inventário, aprovação e automação antes do lançamento público.",
+            "fr": "La conservation suit des objectifs éclairés, des droits et des devoirs applicables. Supprimer quelque chose d'une vue n'efface pas toutes les copies. Les périodes générales de compte, de fichier et de sauvegarde nécessitent un inventaire, une approbation et une automatisation avant le lancement public.",
+            "de": "Die Aufbewahrung folgt informierten Zwecken, Rechten und geltenden Pflichten. Durch das Entfernen von etwas aus einer Ansicht wird nicht jede Kopie gelöscht. Allgemeine Konto-, Datei- und Sicherungszeiträume erfordern vor der öffentlichen Einführung eine Bestandsaufnahme, Genehmigung und Automatisierung.",
+            "ru": "Хранение соответствует осознанным целям, правам и применимым обязанностям. Удаление чего-либо из представления не стирает каждую копию. Перед публичным запуском общие периоды учетной записи, файлов и резервного копирования требуют инвентаризации, утверждения и автоматизации.",
+            "zh": "数据保存应符合已告知的目的、个人权利及适用义务。从界面移除内容并不意味着删除所有副本。在公开上线前，账户、文件和备份的一般保存期限仍需完成清单、审批与自动化处理。",
+            "ja": "保持は、十分な説明を受けた目的、権利、適用される義務に従います。ビューから何かを削除しても、すべてのコピーが消去されるわけではありません。一般的なアカウント、ファイル、バックアップ期間では、一般公開前にインベントリ、承認、自動化が必要です。"
           }
         },
         {
           "heading": {
             "es": "Comportamiento actual",
-            "en": "Current behavior"
+            "en": "Current behavior",
+            "pt": "Comportamento atual",
+            "fr": "Comportement actuel",
+            "de": "Aktuelles Verhalten",
+            "ru": "Текущее поведение",
+            "zh": "当前行为",
+            "ja": "現在の動作"
           },
           "text": {
             "es": "La confirmación caduca en 24 horas y la recuperación en una hora. El payload del envío se limpia al completar o caducar mientras el worker se ejecuta. Una publicación retirada queda fuera de lectura ordinaria; un comentario eliminado deja un marcador de hilo. No se promete borrado automático de cuentas o archivos huérfanos en esta entrega.",
-            "en": "Confirmation expires after 24 hours and recovery after one hour. Delivery payloads are cleared on completion or expiry while the worker runs. Withdrawn posts leave normal access; deleted comments leave thread markers. Automatic account or orphan-file erasure is not promised in this release."
+            "en": "Confirmation expires after 24 hours and recovery after one hour. Delivery payloads are cleared on completion or expiry while the worker runs. Withdrawn posts leave normal access; deleted comments leave thread markers. Automatic account or orphan-file erasure is not promised in this release.",
+            "pt": "A confirmação expira após 24 horas e a recuperação após uma hora. As cargas de entrega são limpas na conclusão ou expiração enquanto o trabalhador é executado. Postagens retiradas deixam acesso normal; comentários excluídos deixam marcadores de tópico. O apagamento automático de contas ou arquivos órfãos não é prometido nesta versão.",
+            "fr": "La confirmation expire après 24 heures et la récupération après une heure. Les charges utiles de livraison sont effacées à la fin ou à l'expiration pendant l'exécution du travailleur. Les messages retirés laissent un accès normal ; les commentaires supprimés laissent des marqueurs de fil. L'effacement automatique des comptes ou des fichiers orphelins n'est pas promis dans cette version.",
+            "de": "Die Bestätigung läuft nach 24 Stunden und die Wiederherstellung nach einer Stunde ab. Liefernutzlasten werden bei Abschluss oder Ablauf gelöscht, während der Worker ausgeführt wird. Zurückgezogene Beiträge verlassen den normalen Zugriff; Gelöschte Kommentare hinterlassen Threadmarkierungen. Eine automatische Löschung von Konten oder verwaisten Dateien wird in dieser Version nicht versprochen.",
+            "ru": "Срок действия подтверждения истекает через 24 часа, а восстановление — через один час. Полезные данные доставки очищаются по завершении или истечении срока действия во время работы работника. Отозванные посты оставляют нормальный доступ; удаленные комментарии оставляют маркеры тем. В этом выпуске не обещано автоматическое удаление учетной записи или потерянных файлов.",
+            "zh": "确认24小时后失效，1小时后恢复。当工作人员运行时，交付有效负载将在完成或到期时清除。撤回的帖子保留正常访问权限；删除的评论会留下线索标记。 Automatic account or orphan-file erasure is not promised in this release.",
+            "ja": "確認は 24 時間後に期限切れになり、回復は 1 時間後に期限切れになります。配信ペイロードは、ワーカーの実行中に完了または期限切れになるとクリアされます。取り消された投稿は通常のアクセスを残します。削除されたコメントはスレッドマーカーを残します。このリリースでは、アカウントまたは孤立したファイルの自動消去は約束されていません。"
           }
         },
         {
           "heading": {
             "es": "Solicitudes y copias",
-            "en": "Requests and copies"
+            "en": "Requests and copies",
+            "pt": "Solicitações e cópias",
+            "fr": "Demandes et copies",
+            "de": "Anfragen und Kopien",
+            "ru": "Запросы и копии",
+            "zh": "请求和副本",
+            "ja": "リクエストとコピー"
           },
           "text": {
             "es": "Solicita supresión al canal del responsable. Se verificará legitimación y se explicarán excepciones o deberes de conservación. Copias ya descargadas por terceros pueden quedar fuera del control técnico de BuzzUp; eso no elimina los derechos u obligaciones de esas personas.",
-            "en": "Request deletion through the operator’s channel. Entitlement is checked and retention duties or exceptions explained. Copies already downloaded by others may be beyond BuzzUp technical control; this does not remove those persons’ rights or duties."
+            "en": "Request deletion through the operator’s channel. Entitlement is checked and retention duties or exceptions explained. Copies already downloaded by others may be beyond BuzzUp technical control; this does not remove those persons’ rights or duties.",
+            "pt": "Solicitar exclusão através do canal da operadora. O direito é verificado e os deveres de retenção ou exceções são explicados. Cópias já baixadas por terceiros podem estar além do controle técnico do BuzzUp; isso não elimina os direitos ou deveres dessas pessoas.",
+            "fr": "Demander la suppression via le canal de l'opérateur. Les droits sont vérifiés et les droits de rétention ou exceptions expliqués. Les copies déjà téléchargées par d'autres peuvent échapper au contrôle technique de BuzzUp ; cela ne supprime pas les droits ou devoirs de ces personnes.",
+            "de": "Fordern Sie die Löschung über den Kanal des Betreibers an. Die Berechtigung wird geprüft und Aufbewahrungspflichten bzw. Ausnahmen erläutert. Kopien, die bereits von anderen heruntergeladen wurden, liegen möglicherweise außerhalb der technischen Kontrolle von BuzzUp; dadurch werden den Rechten und Pflichten dieser Personen nicht entzogen.",
+            "ru": "Запросить удаление через канал оператора. Право проверяется и разъясняются обязанности по удержанию или исключения. Копии, уже загруженные другими, могут находиться за пределами технического контроля BuzzUp; это не лишает этих лиц прав и обязанностей.",
+            "zh": "通过运营商渠道请求删除。检查权利并解释保留义务或例外情况。其他人已经下载的副本可能超出 BuzzUp 技术控制范围；这并不消除这些人的权利或义务。",
+            "ja": "オペレーターのチャンネルを通じて削除をリクエストしてください。権利がチェックされ、保持義務または例外が説明されます。他の人が既にダウンロードしたコピーは、BuzzUp の技術的制御を超えている可能性があります。これはそれらの人の権利や義務を剥奪するものではありません。"
           }
         }
       ]
@@ -523,38 +1101,80 @@
       "slug": "cuentas",
       "title": {
         "es": "Política de suspensión, eliminación y apelación de cuentas",
-        "en": "Account suspension, deletion and appeals policy"
+        "en": "Account suspension, deletion and appeals policy",
+        "pt": "Política de suspensão, exclusão e apelação da conta",
+        "fr": "Politique de suspension, de suppression et d'appel du compte",
+        "de": "Richtlinien zur Kontosperrung, Löschung und Einsprüchen",
+        "ru": "Политика приостановки, удаления и апелляций учетной записи",
+        "zh": "账户暂停、删除和申诉政策",
+        "ja": "アカウントの停止、削除、および異議申し立てのポリシー"
       },
       "classification": "operational",
       "sections": [
         {
           "heading": {
             "es": "Protección del acceso",
-            "en": "Access protection"
+            "en": "Access protection",
+            "pt": "Proteção de acesso",
+            "fr": "Protection d'accès",
+            "de": "Zugriffsschutz",
+            "ru": "Защита доступа",
+            "zh": "访问保护",
+            "ja": "アクセス保護"
           },
           "text": {
             "es": "El bloqueo por intentos fallidos protege autenticación, no es una sanción de moderación ni elimina datos. La recuperación permite volver mediante prueba de control del correo; no debe alterarse una contraseña por solicitud no verificada.",
-            "en": "Failed-login lockout protects authentication; it is not moderation punishment or data deletion. Recovery proves email control; passwords must not change on unverified requests."
+            "en": "Failed-login lockout protects authentication; it is not moderation punishment or data deletion. Recovery proves email control; passwords must not change on unverified requests.",
+            "pt": "O bloqueio de login com falha protege a autenticação; não é punição de moderação ou exclusão de dados. Recuperação comprova controle de e-mail; as senhas não devem ser alteradas em solicitações não verificadas.",
+            "fr": "Le verrouillage en cas d'échec de connexion protège l'authentification ; il ne s’agit pas d’une punition de modération ou d’une suppression de données. La récupération prouve le contrôle du courrier électronique ; les mots de passe ne doivent pas changer lors de demandes non vérifiées.",
+            "de": "Die Sperrung bei fehlgeschlagener Anmeldung schützt die Authentifizierung. Es handelt sich nicht um eine Moderationsstrafe oder eine Datenlöschung. Wiederherstellung beweist E-Mail-Kontrolle; Passwörter dürfen sich auf unbestätigte Anfragen nicht ändern.",
+            "ru": "Блокировка при неудачном входе в систему защищает аутентификацию; это не наказание за модерацию или удаление данных. Восстановление доказывает контроль над электронной почтой; пароли не должны меняться по непроверенным запросам.",
+            "zh": "登录失败锁定保护身份验证；这不是适度惩罚或数据删除。 Recovery proves email control;不得根据未经验证的请求更改密码。",
+            "ja": "ログイン失敗時のロックアウトにより認証が保護されます。それは節度罰やデータ削除ではありません。回復は電子メールの制御を証明します。未検証のリクエストではパスワードを変更してはなりません。"
           }
         },
         {
           "heading": {
             "es": "Cierre y eliminación",
-            "en": "Closure and deletion"
+            "en": "Closure and deletion",
+            "pt": "Fechamento e exclusão",
+            "fr": "Fermeture et suppression",
+            "de": "Schließung und Löschung",
+            "ru": "Закрытие и удаление",
+            "zh": "关闭与删除",
+            "ja": "閉鎖と削除"
           },
           "text": {
             "es": "Solicita cierre o supresión al responsable. Antes de medidas irreversibles deben verificarse legitimación y consecuencias. La eliminación automática completa de cuenta todavía no está disponible en la interfaz; debe tramitarse mediante el canal informado.",
-            "en": "Request closure or deletion from the operator. Entitlement and consequences must be checked before irreversible action. Complete automatic account deletion is not available in the interface and must use the stated channel."
+            "en": "Request closure or deletion from the operator. Entitlement and consequences must be checked before irreversible action. Complete automatic account deletion is not available in the interface and must use the stated channel.",
+            "pt": "Solicitar fechamento ou exclusão da operadora. O direito e as consequências devem ser verificados antes de uma ação irreversível. A exclusão automática completa da conta não está disponível na interface e deve usar o canal indicado.",
+            "fr": "Demander la fermeture ou la suppression auprès de l'opérateur. Le droit et les conséquences doivent être vérifiés avant une action irréversible. La suppression automatique complète du compte n'est pas disponible dans l'interface et doit utiliser le canal indiqué.",
+            "de": "Fordern Sie beim Betreiber die Schließung oder Löschung an. Vor einer irreversiblen Maßnahme sind Anspruch und Konsequenzen zu prüfen. Die vollständige automatische Kontolöschung ist in der Benutzeroberfläche nicht verfügbar und muss über den angegebenen Kanal erfolgen.",
+            "ru": "Запросить закрытие или удаление у оператора. Прежде чем предпринимать необратимые действия, необходимо проверить право и последствия. Полное автоматическое удаление аккаунта недоступно в интерфейсе и должно использовать указанный канал.",
+            "zh": "向运营商请求关闭或删除。在采取不可逆转的行动之前，必须检查权利和后果。界面中不提供完全自动帐户删除，必须使用规定的渠道。",
+            "ja": "運営者に閉鎖または削除を依頼してください。取り消し不能な措置を講じる前に、権利と結果を確認する必要があります。アカウントの完全な自動削除はインターフェイスでは利用できないため、指定されたチャネルを使用する必要があります。"
           }
         },
         {
           "heading": {
             "es": "Revisión de medidas",
-            "en": "Reviewing measures"
+            "en": "Reviewing measures",
+            "pt": "Revisão de medidas",
+            "fr": "Revoir les mesures",
+            "de": "Überprüfung der Maßnahmen",
+            "ru": "Рассмотрение мер",
+            "zh": "检讨措施",
+            "ja": "対策の見直し"
           },
           "text": {
             "es": "Puedes cuestionar una decisión aportando cuenta, medida y motivo, sin compartir contraseñas. El procedimiento previsto exige proporcionalidad y revisión; cobertura, plazos operativos y herramientas completas están pendientes antes del lanzamiento.",
-            "en": "You may challenge a decision with account, measure and reason without sharing passwords. The planned process requires proportionality and review; coverage, operational timelines and complete tools remain pending before launch."
+            "en": "You may challenge a decision with account, measure and reason without sharing passwords. The planned process requires proportionality and review; coverage, operational timelines and complete tools remain pending before launch.",
+            "pt": "Você pode contestar uma decisão com conta, medida e razão sem compartilhar senhas. O processo planeado exige proporcionalidade e revisão; cobertura, cronogramas operacionais e ferramentas completas permanecem pendentes antes do lançamento.",
+            "fr": "Vous pouvez contester une décision avec compte, mesure et raison sans partager de mots de passe. Le processus prévu requiert proportionnalité et examen ; la couverture, les délais opérationnels et les outils complets restent en attente avant le lancement.",
+            "de": "Sie können eine Entscheidung mit Begründung, Maß und Begründung anfechten, ohne Passwörter weiterzugeben. Der geplante Prozess erfordert Verhältnismäßigkeit und Überprüfung; Abdeckung, Betriebszeitpläne und vollständige Tools müssen vor der Markteinführung noch ausstehen.",
+            "ru": "Вы можете оспорить решение, указав причину, меру и причину, не разглашая пароли. Запланированный процесс требует пропорциональности и пересмотра; покрытие, сроки эксплуатации и полные инструменты еще ожидаются до запуска.",
+            "zh": "您可以通过帐户、措施和理由对决定提出质疑，而无需共享密码。计划的流程需要相称性和审查；覆盖范围、操作时间表和完整工具在启动前仍有待确定。",
+            "ja": "パスワードを共有せずに、アカウント、尺度、理由を使用して決定に異議を唱えることができます。計画されたプロセスには比例性とレビューが必要です。対象範囲、運用スケジュール、完全なツールは発売前に保留中です。"
           }
         }
       ]
@@ -563,38 +1183,80 @@
       "slug": "aviso-legal",
       "title": {
         "es": "Aviso legal e identificación del responsable",
-        "en": "Legal notice and operator identification"
+        "en": "Legal notice and operator identification",
+        "pt": "Aviso legal e identificação do operador",
+        "fr": "Mentions légales et identification de l'opérateur",
+        "de": "Rechtlicher Hinweis und Betreiberidentifizierung",
+        "ru": "Официальное уведомление и идентификация оператора.",
+        "zh": "法律声明和运营商标识",
+        "ja": "法的通知とオペレーターの識別"
       },
       "classification": "core",
       "sections": [
         {
           "heading": {
             "es": "Identificación",
-            "en": "Identification"
+            "en": "Identification",
+            "pt": "Identificação",
+            "fr": "Identification",
+            "de": "Identifikation",
+            "ru": "Идентификация",
+            "zh": "身份识别",
+            "ja": "識別"
           },
           "text": {
             "es": "Proyecto: BuzzUp. Responsable: David Steven Rivera Alfonso, persona natural en Colombia. Correo público: davidrivera0712@gmail.com. No se presenta una empresa inexistente ni un identificador tributario no informado.",
-            "en": "Project: BuzzUp. Operator: David Steven Rivera Alfonso, a natural person in Colombia. Public email: davidrivera0712@gmail.com. No nonexistent company or unprovided tax identifier is represented."
+            "en": "Project: BuzzUp. Operator: David Steven Rivera Alfonso, a natural person in Colombia. Public email: davidrivera0712@gmail.com. No nonexistent company or unprovided tax identifier is represented.",
+            "pt": "Projeto: BuzzUp. Operador: David Steven Rivera Alfonso, pessoa física na Colômbia. E-mail público: davidrivera0712@gmail.com. Nenhuma empresa inexistente ou identificador fiscal não fornecido é representada.",
+            "fr": "Projet : BuzzUp. Opérateur : David Steven Rivera Alfonso, personne physique en Colombie. Courriel public : davidrivera0712@gmail.com. Aucune société inexistante ou identifiant fiscal non fourni n’est représenté.",
+            "de": "Projekt: BuzzUp. Betreiber: David Steven Rivera Alfonso, eine natürliche Person in Kolumbien. Öffentliche E-Mail: davidrivera0712@gmail.com. Es wird kein nicht existierendes Unternehmen oder keine nicht angegebene Steueridentifikationsnummer dargestellt.",
+            "ru": "Проект: BuzzUp. Оператор: David Steven Rivera Alfonso, физическое лицо из Колумбии. Публичная электронная почта: davidrivera0712@gmail.com. Никакая несуществующая компания или непредоставленный налоговый идентификатор не представлены.",
+            "zh": "项目：BuzzUp。操作员：David Steven Rivera Alfonso，哥伦比亚自然人。公共电子邮件：davidrivera0712@gmail.com。不代表不存在的公司或未提供的税务标识符。",
+            "ja": "プロジェクト: BuzzUp。オペレーター: David Steven Rivera Alfonso、コロンビアの自然人。パブリック電子メール: davidrivera0712@gmail.com。存在しない会社や提供されていない納税者識別子は表示されません。"
           }
         },
         {
           "heading": {
             "es": "Información pendiente",
-            "en": "Pending information"
+            "en": "Pending information",
+            "pt": "Informações pendentes",
+            "fr": "Informations en attente",
+            "de": "Ausstehende Informationen",
+            "ru": "Ожидаемая информация",
+            "zh": "待定信息",
+            "ja": "保留中の情報"
           },
           "text": {
             "es": "Domicilio municipal, dirección para notificaciones y teléfono públicos: pendientes. También deben definirse despliegue, mercados y proveedores finales. Este borrador no acredita haber cumplido todos los requisitos para una oferta pública.",
-            "en": "Public municipal domicile, notification address and telephone remain pending. Deployment, markets and final providers must also be defined. This draft does not establish that every requirement for public offering has been fulfilled."
+            "en": "Public municipal domicile, notification address and telephone remain pending. Deployment, markets and final providers must also be defined. This draft does not establish that every requirement for public offering has been fulfilled.",
+            "pt": "Domicílio público municipal, endereço de notificação e telefone permanecem pendentes. A implantação, os mercados e os fornecedores finais também devem ser definidos. Esta minuta não estabelece que todos os requisitos para oferta pública foram cumpridos.",
+            "fr": "Le domicile communal public, l'adresse de notification et le téléphone restent en attente. Le déploiement, les marchés et les fournisseurs finaux doivent également être définis. Ce projet n'établit pas que toutes les conditions d'offre publique sont remplies.",
+            "de": "Öffentlicher Gemeindewohnsitz, Benachrichtigungsadresse und Telefonnummer bleiben ausstehend. Auch Einsatz, Märkte und Endanbieter müssen definiert werden. Dieser Entwurf stellt nicht sicher, dass alle Voraussetzungen für ein öffentliches Angebot erfüllt sind.",
+            "ru": "Государственный муниципальный адрес, адрес для уведомления и телефон остаются невыясненными. Также необходимо определить развертывание, рынки и конечных поставщиков. Этот проект не устанавливает, что все требования к публичному предложению были выполнены.",
+            "zh": "公共市政住所、通知地址和电话尚未确定。还必须定义部署、市场和最终提供商。该草案并未规定公开发行的所有要求均已得到满足。",
+            "ja": "市区町村の住所、届出先住所、電話番号は保留のままです。導入、市場、最終プロバイダーも定義する必要があります。この草案は、公募の要件がすべて満たされたことを証明するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Canales y versiones",
-            "en": "Channels and versions"
+            "en": "Channels and versions",
+            "pt": "Canais e versões",
+            "fr": "Canaux et versions",
+            "de": "Kanäle und Versionen",
+            "ru": "Каналы и версии",
+            "zh": "渠道和版本",
+            "ja": "チャンネルとバージョン"
           },
           "text": {
             "es": "El centro legal identifica versión y estado de los textos. El canal del responsable atiende privacidad, derechos y reclamaciones. Un enlace externo no implica que BuzzUp controle las políticas o decisiones del otro servicio.",
-            "en": "The legal center identifies text versions and status. The operator’s channel handles privacy, rights and claims. An external link does not mean BuzzUp controls another service’s policies or decisions."
+            "en": "The legal center identifies text versions and status. The operator’s channel handles privacy, rights and claims. An external link does not mean BuzzUp controls another service’s policies or decisions.",
+            "pt": "O centro jurídico identifica versões e status do texto. O canal da operadora trata de privacidade, direitos e reivindicações. Um link externo não significa que BuzzUp controla as políticas ou decisões de outro serviço.",
+            "fr": "Le centre juridique identifie les versions et les statuts des textes. Le canal de l’opérateur gère la confidentialité, les droits et les réclamations. Un lien externe ne signifie pas que BuzzUp contrôle les politiques ou les décisions d’un autre service.",
+            "de": "Das Rechtszentrum identifiziert Textversionen und -status. Der Kanal des Betreibers kümmert sich um Datenschutz, Rechte und Ansprüche. Ein externer Link bedeutet nicht, dass BuzzUp die Richtlinien oder Entscheidungen eines anderen Dienstes kontrolliert.",
+            "ru": "Юридический центр определяет версии и статус текста. Канал оператора занимается вопросами конфиденциальности, прав и претензий. Внешняя ссылка не означает, что BuzzUp контролирует политику или решения другой службы.",
+            "zh": "法律中心识别文本版本和状态。 The operator’s channel handles privacy, rights and claims.外部链接并不意味着 BuzzUp 控制其他服务的策略或决策。",
+            "ja": "法務センターはテキストのバージョンとステータスを特定します。オペレーターのチャネルはプライバシー、権利、申し立てを処理します。外部リンクは、BuzzUp が別のサービスのポリシーや決定を制御することを意味するものではありません。"
           }
         }
       ]
@@ -603,38 +1265,80 @@
       "slug": "accesibilidad",
       "title": {
         "es": "Política de accesibilidad",
-        "en": "Accessibility policy"
+        "en": "Accessibility policy",
+        "pt": "Política de acessibilidade",
+        "fr": "Politique d'accessibilité",
+        "de": "Barrierefreiheitsrichtlinie",
+        "ru": "Политика доступности",
+        "zh": "无障碍政策",
+        "ja": "アクセシビリティポリシー"
       },
       "classification": "operational",
       "sections": [
         {
           "heading": {
             "es": "Compromiso y controles",
-            "en": "Commitment and controls"
+            "en": "Commitment and controls",
+            "pt": "Compromisso e controles",
+            "fr": "Engagement et contrôles",
+            "de": "Engagement und Kontrollen",
+            "ru": "Обязательства и контроль",
+            "zh": "承诺和控制",
+            "ja": "コミットメントとコントロール"
           },
           "text": {
             "es": "Se busca navegación por teclado, foco visible, legibilidad, controles con nombre y respeto a reducir movimiento. Las imágenes pueden tener descripción y los vídeos controles de reproducción. No se declara certificación completa WCAG ni compatibilidad universal verificada.",
-            "en": "Design aims for keyboard navigation, visible focus, readability, named controls and reduced-motion support. Images may have descriptions and videos expose playback controls. Full WCAG certification or universally verified compatibility is not claimed."
+            "en": "Design aims for keyboard navigation, visible focus, readability, named controls and reduced-motion support. Images may have descriptions and videos expose playback controls. Full WCAG certification or universally verified compatibility is not claimed.",
+            "pt": "O design visa navegação pelo teclado, foco visível, legibilidade, controles nomeados e suporte de movimento reduzido. As imagens podem ter descrições e os vídeos expõem controles de reprodução. A certificação WCAG completa ou a compatibilidade verificada universalmente não são reivindicadas.",
+            "fr": "La conception vise la navigation au clavier, la mise au point visible, la lisibilité, les commandes nommées et la prise en charge des mouvements réduits. Les images peuvent avoir des descriptions et les vidéos exposent des commandes de lecture. La certification WCAG complète ou la compatibilité universellement vérifiée ne sont pas revendiquées.",
+            "de": "Das Design zielt auf Tastaturnavigation, sichtbaren Fokus, Lesbarkeit, benannte Steuerelemente und Unterstützung für reduzierte Bewegungen ab. Bilder können Beschreibungen enthalten und Videos enthalten möglicherweise Wiedergabesteuerungen. Eine vollständige WCAG-Zertifizierung oder allgemein verifizierte Kompatibilität wird nicht beansprucht.",
+            "ru": "Целью дизайна является навигация с помощью клавиатуры, видимый фокус, читаемость, именованные элементы управления и поддержка ограниченного движения. Изображения могут иметь описания, а видео могут иметь элементы управления воспроизведением. Полная сертификация WCAG или универсально проверенная совместимость не заявлены.",
+            "zh": "设计力求支持键盘导航、清晰可见的焦点、易读文字、具备名称的控件以及减少动态效果的偏好。图片可以提供说明，视频提供播放控件。我们不宣称已通过全面的 WCAG 认证，也不宣称已验证所有环境的兼容性。",
+            "ja": "設計は、キーボード ナビゲーション、可視フォーカス、読みやすさ、名前付きコントロール、およびモーションの軽減のサポートを目指しています。画像には説明が含まれている場合があり、動画には再生コントロールが表示されます。完全な WCAG 認定または普遍的に検証された互換性は主張されていません。"
           }
         },
         {
           "heading": {
             "es": "Contenido y limitaciones",
-            "en": "Content and limitations"
+            "en": "Content and limitations",
+            "pt": "Conteúdo e limitações",
+            "fr": "Contenu et limitations",
+            "de": "Inhalt und Einschränkungen",
+            "ru": "Содержание и ограничения",
+            "zh": "内容与限制",
+            "ja": "内容と制限事項"
           },
           "text": {
             "es": "Los autores deben describir imágenes y aportar contexto audiovisual. No hay subtítulos ni transcripciones automáticas. Las barreras conocidas y comprobaciones deben documentarse; una prueba puntual no equivale a una auditoría completa.",
-            "en": "Authors should describe images and provide audiovisual context. Automatic captions and transcripts are unavailable. Known barriers and checks must be documented; isolated testing is not a full audit."
+            "en": "Authors should describe images and provide audiovisual context. Automatic captions and transcripts are unavailable. Known barriers and checks must be documented; isolated testing is not a full audit.",
+            "pt": "Os autores devem descrever as imagens e fornecer contexto audiovisual. Legendas e transcrições automáticas não estão disponíveis. As barreiras e verificações conhecidas devem ser documentadas; testes isolados não são uma auditoria completa.",
+            "fr": "Les auteurs doivent décrire les images et fournir un contexte audiovisuel. Les sous-titres et transcriptions automatiques ne sont pas disponibles. Known barriers and checks must be documented; isolated testing is not a full audit.",
+            "de": "Autoren sollten Bilder beschreiben und audiovisuellen Kontext bereitstellen. Automatische Untertitel und Transkripte sind nicht verfügbar. Bekannte Hindernisse und Kontrollen müssen dokumentiert werden; Ein isoliertes Testen ist kein vollständiges Audit.",
+            "ru": "Авторы должны описать изображения и предоставить аудиовизуальный контекст. Автоматические субтитры и расшифровки недоступны. Известные барьеры и проверки должны быть задокументированы; изолированное тестирование не является полным аудитом.",
+            "zh": "作者应该描述图像并提供视听背景。 Automatic captions and transcripts are unavailable.必须记录已知的障碍和检查；孤立测试不是全面审核。",
+            "ja": "著者は画像を説明し、視聴覚のコンテキストを提供する必要があります。自動キャプションとトランスクリプトは利用できません。既知の障壁とチェックは文書化する必要があります。分離されたテストは完全な監査ではありません。"
           }
         },
         {
           "heading": {
             "es": "Comunicar una barrera",
-            "en": "Reporting a barrier"
+            "en": "Reporting a barrier",
+            "pt": "Relatando uma barreira",
+            "fr": "Signaler un obstacle",
+            "de": "Melden einer Barriere",
+            "ru": "Сообщить о барьере",
+            "zh": "报告障碍",
+            "ja": "障壁を報告する"
           },
           "text": {
             "es": "Escribe al responsable con página, tarea, dispositivo y dificultad. No necesitas revelar un diagnóstico médico para informar el problema. Se evaluarán correcciones y alternativas razonables.",
-            "en": "Contact the operator with page, task, device and difficulty. A medical diagnosis is not required to report a problem. Corrections and reasonable alternatives will be assessed."
+            "en": "Contact the operator with page, task, device and difficulty. A medical diagnosis is not required to report a problem. Corrections and reasonable alternatives will be assessed.",
+            "pt": "Contate o operador com página, tarefa, dispositivo e dificuldade. Não é necessário um diagnóstico médico para relatar um problema. Correções e alternativas razoáveis ​​serão avaliadas.",
+            "fr": "Contactez l'opérateur avec la page, la tâche, l'appareil et la difficulté. Un diagnostic médical n’est pas requis pour signaler un problème. Les corrections et les alternatives raisonnables seront évaluées.",
+            "de": "Kontaktieren Sie den Betreiber mit Seite, Aufgabe, Gerät und Schwierigkeit. Für die Meldung eines Problems ist keine medizinische Diagnose erforderlich. Korrekturen und sinnvolle Alternativen werden geprüft.",
+            "ru": "Свяжитесь с оператором, указав страницу, задачу, устройство и сложность. Чтобы сообщить о проблеме, медицинский диагноз не требуется. Будут рассмотрены исправления и разумные альтернативы.",
+            "zh": "联系操作人员告知页面、任务、设备和难度。报告问题不需要医疗诊断。将评估纠正措施和合理的替代方案。",
+            "ja": "ページ、タスク、デバイス、難易度をオペレーターに連絡してください。問題を報告するために医学的診断は必要ありません。修正と合理的な代替案が評価されます。"
           }
         }
       ]
@@ -643,38 +1347,80 @@
       "slug": "publicidad",
       "title": {
         "es": "Política de publicidad y contenido patrocinado",
-        "en": "Advertising and sponsored content policy"
+        "en": "Advertising and sponsored content policy",
+        "pt": "Política de publicidade e conteúdo patrocinado",
+        "fr": "Politique en matière de publicité et de contenu sponsorisé",
+        "de": "Richtlinie zu Werbung und gesponserten Inhalten",
+        "ru": "Политика в отношении рекламы и спонсируемого контента.",
+        "zh": "广告和赞助内容政策",
+        "ja": "広告およびスポンサー付きコンテンツのポリシー"
       },
       "classification": "conditional",
       "sections": [
         {
           "heading": {
             "es": "Estado actual",
-            "en": "Current status"
+            "en": "Current status",
+            "pt": "Status atual",
+            "fr": "État actuel",
+            "de": "Aktueller Status",
+            "ru": "Текущий статус",
+            "zh": "现状",
+            "ja": "現在の状況"
           },
           "text": {
             "es": "No hay inserción de anuncios, segmentación personalizada ni plataforma publicitaria de BuzzUp activas. La aceptación de registro no autoriza de antemano proveedores o fines publicitarios no identificados.",
-            "en": "BuzzUp ad placement, personalized targeting and advertising platform are not active. Registration acceptance does not authorize unidentified advertising providers or purposes in advance."
+            "en": "BuzzUp ad placement, personalized targeting and advertising platform are not active. Registration acceptance does not authorize unidentified advertising providers or purposes in advance.",
+            "pt": "O posicionamento do anúncio BuzzUp, a segmentação personalizada e a plataforma de publicidade não estão ativos. A aceitação do registro não autoriza antecipadamente provedores ou finalidades de publicidade não identificadas.",
+            "fr": "Le placement publicitaire BuzzUp, le ciblage personnalisé et la plateforme publicitaire ne sont pas actifs. L’acceptation de l’inscription n’autorise pas à l’avance les fournisseurs ou les finalités publicitaires non identifiés.",
+            "de": "BuzzUp Anzeigenplatzierung, personalisiertes Targeting und Werbeplattform sind nicht aktiv. Durch die Annahme der Registrierung werden nicht identifizierte Werbeanbieter oder -zwecke nicht im Voraus autorisiert.",
+            "ru": "Размещение рекламы BuzzUp, персонализированный таргетинг и рекламная платформа не активны. Принятие регистрации не разрешает заранее неизвестных поставщиков рекламы или целей.",
+            "zh": "BuzzUp 的广告展示、个性化定向和广告平台尚未启用。注册时的接受操作不构成对尚未明确的广告提供商或用途的预先授权。",
+            "ja": "BuzzUp 広告配置、パーソナライズされたターゲティング、広告プラットフォームはアクティブではありません。登録の受付は、不特定の広告プロバイダーや目的を事前に許可するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Contenido comercial de usuarios",
-            "en": "User commercial content"
+            "en": "User commercial content",
+            "pt": "Conteúdo comercial do usuário",
+            "fr": "Contenu commercial utilisateur",
+            "de": "Kommerzielle Benutzerinhalte",
+            "ru": "Пользовательский коммерческий контент",
+            "zh": "用户商业内容",
+            "ja": "ユーザーの商用コンテンツ"
           },
           "text": {
             "es": "Informa claramente una relación comercial o recomendación pagada. No se permite fraude, afirmaciones engañosas ni ocultar patrocinio. Publicar una oferta no significa que BuzzUp garantice al anunciante o gestione la transacción.",
-            "en": "Disclose commercial relationships and paid recommendations clearly. Fraud, misleading claims and hidden sponsorship are prohibited. Posting an offer does not mean BuzzUp guarantees an advertiser or handles the transaction."
+            "en": "Disclose commercial relationships and paid recommendations clearly. Fraud, misleading claims and hidden sponsorship are prohibited. Posting an offer does not mean BuzzUp guarantees an advertiser or handles the transaction.",
+            "pt": "Divulgue claramente as relações comerciais e recomendações pagas. Fraude, alegações enganosas e patrocínio oculto são proibidos. Publicar uma oferta não significa que BuzzUp garanta um anunciante ou lide com a transação.",
+            "fr": "Divulguer clairement les relations commerciales et les recommandations payantes. La fraude, les allégations trompeuses et le parrainage caché sont interdits. Publier une offre ne signifie pas que BuzzUp garantit un annonceur ou gère la transaction.",
+            "de": "Offenlegung von Geschäftsbeziehungen und bezahlten Empfehlungen klar und deutlich. Betrug, irreführende Behauptungen und verstecktes Sponsoring sind verboten. Die Veröffentlichung eines Angebots bedeutet nicht, dass BuzzUp einem Werbetreibenden eine Garantie übernimmt oder die Transaktion abwickelt.",
+            "ru": "Четко раскрывайте коммерческие отношения и платные рекомендации. Мошенничество, вводящие в заблуждение утверждения и скрытое спонсорство запрещены. Публикация предложения не означает, что BuzzUp гарантирует рекламодателю или обрабатывает транзакцию.",
+            "zh": "明确披露商业关系和付费推荐。禁止欺诈、误导性声明和隐藏赞助。 Posting an offer does not mean BuzzUp guarantees an advertiser or handles the transaction.",
+            "ja": "商業関係と有料の推奨事項を明確に開示します。詐欺、誤解を招く主張、隠れたスポンサーシップは禁止されています。オファーを投稿しても、BuzzUp が広告主を保証したり、トランザクションを処理したりすることを意味するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Activación futura",
-            "en": "Future activation"
+            "en": "Future activation",
+            "pt": "Ativação futura",
+            "fr": "Activation future",
+            "de": "Zukünftige Aktivierung",
+            "ru": "Будущая активация",
+            "zh": "未来启用",
+            "ja": "将来のアクティベーション"
           },
           "text": {
             "es": "Antes de habilitar publicidad deben definirse proveedores, finalidad, datos, controles, consentimiento y retirada. No se usará una autorización general como permiso para perfiles basados en datos sensibles. La publicidad personalizada no debe ser condición de acceso esencial.",
-            "en": "Before activation, define providers, purposes, data, safeguards, consent and withdrawal. General authorization will not substitute permission for sensitive-data profiles. Personalized advertising should not be a condition of essential access."
+            "en": "Before activation, define providers, purposes, data, safeguards, consent and withdrawal. General authorization will not substitute permission for sensitive-data profiles. Personalized advertising should not be a condition of essential access.",
+            "pt": "Antes da ativação, defina provedores, finalidades, dados, salvaguardas, consentimento e retirada. A autorização geral não substituirá a permissão para perfis de dados confidenciais. A publicidade personalizada não deve ser uma condição de acesso essencial.",
+            "fr": "Avant l'activation, définissez les fournisseurs, les finalités, les données, les garanties, le consentement et le retrait. L'autorisation générale ne remplacera pas l'autorisation pour les profils de données sensibles. La publicité personnalisée ne devrait pas être une condition d’accès essentiel.",
+            "de": "Definieren Sie vor der Aktivierung Anbieter, Zwecke, Daten, Garantien, Einwilligung und Widerruf. Eine allgemeine Autorisierung ersetzt nicht die Erlaubnis für Profile mit sensiblen Daten. Personalisierte Werbung sollte keine Voraussetzung für den unbedingten Zugang sein.",
+            "ru": "Перед активацией определите поставщиков, цели, данные, гарантии, согласие и отзыв. Общая авторизация не заменяет разрешение для профилей конфиденциальных данных. Персонализированная реклама не должна быть условием обязательного доступа.",
+            "zh": "启用前，应明确提供商、目的、数据、安全保障、同意和撤回方式。一般授权不能替代针对敏感数据画像的许可。个性化广告不应成为使用基本服务的条件。",
+            "ja": "アクティブ化する前に、プロバイダー、目的、データ、保護手段、同意および撤回を定義します。一般的な承認は、機密データ プロファイルのアクセス許可に代わるものではありません。パーソナライズされた広告は、必須のアクセスの条件であってはなりません。"
           }
         }
       ]
@@ -683,38 +1429,80 @@
       "slug": "pagos",
       "title": {
         "es": "Política de pagos, suscripciones y reembolsos",
-        "en": "Payments, subscriptions and refunds policy"
+        "en": "Payments, subscriptions and refunds policy",
+        "pt": "Política de pagamentos, assinaturas e reembolsos",
+        "fr": "Politique de paiements, abonnements et remboursements",
+        "de": "Zahlungs-, Abonnement- und Rückerstattungsrichtlinien",
+        "ru": "Политика платежей, подписок и возврата средств.",
+        "zh": "付款、订阅和退款政策",
+        "ja": "支払い、定期購入、返金ポリシー"
       },
       "classification": "conditional",
       "sections": [
         {
           "heading": {
             "es": "Estado actual",
-            "en": "Current status"
+            "en": "Current status",
+            "pt": "Status atual",
+            "fr": "État actuel",
+            "de": "Aktueller Status",
+            "ru": "Текущий статус",
+            "zh": "现状",
+            "ja": "現在の状況"
           },
           "text": {
             "es": "No se procesan pagos ni se cobran suscripciones en esta versión. La creación de clubs por suscripción es una capacidad prevista, todavía no activa. No envíes datos financieros a comentarios o correos para habilitar funciones.",
-            "en": "This version processes no payments or subscription charges. Subscription-based club creation is planned but inactive. Do not send financial data in comments or email to enable features."
+            "en": "This version processes no payments or subscription charges. Subscription-based club creation is planned but inactive. Do not send financial data in comments or email to enable features.",
+            "pt": "Esta versão não processa pagamentos ou cobranças de assinatura. A criação de clubes baseados em assinatura está planejada, mas inativa. Não envie dados financeiros em comentários ou e-mail para ativar recursos.",
+            "fr": "Cette version ne traite aucun paiement ni frais d'abonnement. La création de clubs par abonnement est prévue mais inactive. N'envoyez pas de données financières dans les commentaires ou par e-mail pour activer les fonctionnalités.",
+            "de": "Diese Version verarbeitet keine Zahlungen oder Abonnementgebühren. Die Gründung eines abonnementbasierten Clubs ist geplant, aber inaktiv. Senden Sie keine Finanzdaten in Kommentaren oder E-Mails, um Funktionen zu aktivieren.",
+            "ru": "Эта версия не обрабатывает платежи или плату за подписку. Создание клуба по подписке запланировано, но не активно. Не отправляйте финансовые данные в комментариях или по электронной почте для включения функций.",
+            "zh": "此版本不处理任何付款或订阅费用。基于订阅的俱乐部创建已计划但尚未启动。请勿在评论或电子邮件中发送财务数据来启用功能。",
+            "ja": "このバージョンでは、支払いやサブスクリプション料金は処理されません。サブスクリプションベースのクラブの創設が計画されていますが、活動していません。機能を有効にするためにコメントまたは電子メールで財務データを送信しないでください。"
           }
         },
         {
           "heading": {
             "es": "Condiciones de contratación",
-            "en": "Purchase conditions"
+            "en": "Purchase conditions",
+            "pt": "Condições de compra",
+            "fr": "Conditions d'achat",
+            "de": "Einkaufsbedingungen",
+            "ru": "Условия покупки",
+            "zh": "购买条件",
+            "ja": "購入条件"
           },
           "text": {
             "es": "Antes de cobrar deberán informarse precio total, moneda, impuestos, periodo, renovación, capacidades, cancelación y proveedor. Pagar no verifica identidad, edad ni rol de moderación.",
-            "en": "Before charging, disclose total price, currency, taxes, period, renewal, capabilities, cancellation and provider. Payment does not verify identity, age or moderation status."
+            "en": "Before charging, disclose total price, currency, taxes, period, renewal, capabilities, cancellation and provider. Payment does not verify identity, age or moderation status.",
+            "pt": "Antes de cobrar, divulgue preço total, moeda, impostos, período, renovação, capacidades, cancelamento e fornecedor. O pagamento não verifica identidade, idade ou status de moderação.",
+            "fr": "Avant de facturer, indiquez le prix total, la devise, les taxes, la période, le renouvellement, les capacités, l'annulation et le fournisseur. Le paiement ne vérifie pas l’identité, l’âge ou le statut de modération.",
+            "de": "Geben Sie vor dem Aufladen den Gesamtpreis, die Währung, die Steuern, den Zeitraum, die Verlängerung, die Möglichkeiten, die Kündigung und den Anbieter an. Bei der Zahlung werden Identität, Alter oder Moderationsstatus nicht überprüft.",
+            "ru": "Прежде чем взимать плату, сообщите общую стоимость, валюту, налоги, период, продление, возможности, отмену и поставщика. Оплата не проверяет личность, возраст или статус модерации.",
+            "zh": "收费前，披露总价、货币、税费、期限、续订、功能、取消和提供商。付款不会验证身份、年龄或审核状态。",
+            "ja": "課金する前に、合計価格、通貨、税金、期間、更新、機能、キャンセル、プロバイダーを開示してください。支払いでは身元、年齢、モデレートステータスは確認されません。"
           }
         },
         {
           "heading": {
             "es": "Derechos y devolución",
-            "en": "Rights and refunds"
+            "en": "Rights and refunds",
+            "pt": "Direitos e reembolsos",
+            "fr": "Droits et remboursements",
+            "de": "Rechte und Rückerstattungen",
+            "ru": "Права и возврат средств",
+            "zh": "权利和退款",
+            "ja": "権利と払い戻し"
           },
           "text": {
             "es": "La reversión, retracto, reembolso y reclamación se definirán según el producto y normas aplicables. Este borrador no elimina derechos de consumidor ni establece plazos comerciales que todavía no han sido aprobados.",
-            "en": "Reversal, withdrawal, refunds and claims will be defined for the product and applicable rules. This draft does not waive consumer rights or set unapproved commercial timelines."
+            "en": "Reversal, withdrawal, refunds and claims will be defined for the product and applicable rules. This draft does not waive consumer rights or set unapproved commercial timelines.",
+            "pt": "Reversão, desistência, reembolsos e reclamações serão definidos para o produto e regras aplicáveis. Este projeto não renuncia aos direitos do consumidor nem estabelece prazos comerciais não aprovados.",
+            "fr": "Les annulations, rétractations, remboursements et réclamations seront définis pour le produit et les règles applicables. Ce projet ne renonce pas aux droits des consommateurs et ne fixe pas de délais commerciaux non approuvés.",
+            "de": "Stornierung, Widerruf, Rückerstattungen und Ansprüche werden für das Produkt und die geltenden Regeln definiert. Dieser Entwurf verzichtet nicht auf Verbraucherrechte und legt keine nicht genehmigten kommerziellen Fristen fest.",
+            "ru": "Отмена, отзыв, возврат средств и претензии будут определены для продукта и применимых правил. Этот проект не отказывается от прав потребителей и не устанавливает неутвержденных коммерческих сроков.",
+            "zh": "Reversal, withdrawal, refunds and claims will be defined for the product and applicable rules.该草案并未放弃消费者权利或设定未经批准的商业时间表。",
+            "ja": "取り消し、撤回、返金および請求は、製品および適用されるルールに対して定義されます。この草案は消費者の権利を放棄したり、未承認の商業スケジュールを設定したりするものではありません。"
           }
         }
       ]
@@ -723,38 +1511,80 @@
       "slug": "inteligencia-artificial",
       "title": {
         "es": "Política de uso de inteligencia artificial",
-        "en": "Artificial intelligence use policy"
+        "en": "Artificial intelligence use policy",
+        "pt": "Política de uso de inteligência artificial",
+        "fr": "Politique d'utilisation de l'intelligence artificielle",
+        "de": "Richtlinie zur Nutzung künstlicher Intelligenz",
+        "ru": "Политика использования искусственного интеллекта",
+        "zh": "人工智能使用政策",
+        "ja": "人工知能の使用ポリシー"
       },
       "classification": "conditional",
       "sections": [
         {
           "heading": {
             "es": "Estado actual",
-            "en": "Current status"
+            "en": "Current status",
+            "pt": "Status atual",
+            "fr": "État actuel",
+            "de": "Aktueller Status",
+            "ru": "Текущий статус",
+            "zh": "现状",
+            "ja": "現在の状況"
           },
           "text": {
             "es": "No hay generación por IA, recomendaciones de modelos ni moderación con decisión final automática en esta entrega. Usar herramientas de IA en el desarrollo no implica enviar publicaciones privadas de usuarios a esos modelos.",
-            "en": "AI generation, model recommendations and automatic final moderation decisions are absent from this release. Using AI development tools does not imply sending private user posts to those models."
+            "en": "AI generation, model recommendations and automatic final moderation decisions are absent from this release. Using AI development tools does not imply sending private user posts to those models.",
+            "pt": "A geração de IA, recomendações de modelos e decisões finais automáticas de moderação estão ausentes nesta versão. O uso de ferramentas de desenvolvimento de IA não implica o envio de postagens privadas de usuários para esses modelos.",
+            "fr": "La génération d'IA, les recommandations de modèles et les décisions de modération finale automatique sont absentes de cette version. L'utilisation d'outils de développement d'IA n'implique pas l'envoi de publications d'utilisateurs privés à ces modèles.",
+            "de": "KI-Generierung, Modellempfehlungen und automatische endgültige Moderationsentscheidungen fehlen in dieser Version. Die Verwendung von KI-Entwicklungstools bedeutet nicht, dass private Benutzerbeiträge an diese Modelle gesendet werden.",
+            "ru": "В этом выпуске отсутствуют генерация искусственного интеллекта, рекомендации моделей и автоматические окончательные решения модерации. Использование инструментов разработки ИИ не подразумевает отправку частных сообщений пользователей этим моделям.",
+            "zh": "此版本中缺少人工智能生成、模型推荐和自动最终审核决策。使用人工智能开发工具并不意味着向这些模型发送私人用户帖子。",
+            "ja": "AI 生成、モデルの推奨事項、および最終モデレーションの自動決定は、このリリースには含まれていません。 AI 開発ツールを使用することは、プライベート ユーザーの投稿をそれらのモデルに送信することを意味するものではありません。"
           }
         },
         {
           "heading": {
             "es": "Material sintético",
-            "en": "Synthetic material"
+            "en": "Synthetic material",
+            "pt": "Material sintético",
+            "fr": "Matière synthétique",
+            "de": "Synthetisches Material",
+            "ru": "Синтетический материал",
+            "zh": "合成材质",
+            "ja": "合成素材"
           },
           "text": {
             "es": "Quien publique material sintético debe respetar derechos, consentimiento y límites de contenido. Se prohíbe usar IA para suplantar, crear contenido íntimo no consentido, explotar menores o evadir normas.",
-            "en": "Synthetic-content publishers must respect rights, consent and content limits. AI may not support impersonation, non-consensual intimate material, child exploitation or bypassing rules."
+            "en": "Synthetic-content publishers must respect rights, consent and content limits. AI may not support impersonation, non-consensual intimate material, child exploitation or bypassing rules.",
+            "pt": "Os editores de conteúdo sintético devem respeitar os direitos, o consentimento e os limites de conteúdo. A IA não pode apoiar falsificação de identidade, material íntimo não consensual, exploração infantil ou desvio de regras.",
+            "fr": "Les éditeurs de contenus synthétiques doivent respecter les droits, le consentement et les limites de contenu. L'IA ne peut pas prendre en charge l'usurpation d'identité, le matériel intime non consensuel, l'exploitation des enfants ou le contournement des règles.",
+            "de": "Herausgeber synthetischer Inhalte müssen Rechte, Einwilligungen und Inhaltsbeschränkungen respektieren. KI unterstützt möglicherweise keinen Identitätswechsel, nicht einvernehmliches intimes Material, Ausbeutung von Kindern oder die Umgehung von Regeln.",
+            "ru": "Издатели синтетического контента должны уважать права, согласие и ограничения на контент. ИИ не может поддерживать выдачу себя за другое лицо, материалы интимного характера без согласия, эксплуатацию детей или обход правил.",
+            "zh": "Synthetic-content publishers must respect rights, consent and content limits.人工智能可能不支持冒充、未经同意的亲密材料、剥削儿童或绕过规则。",
+            "ja": "合成コンテンツの発行者は、権利、同意、およびコンテンツの制限を尊重する必要があります。 AI は、なりすまし、同意のない親密な内容、児童搾取、ルールの回避をサポートしない場合があります。"
           }
         },
         {
           "heading": {
             "es": "Funciones futuras",
-            "en": "Future functions"
+            "en": "Future functions",
+            "pt": "Funções futuras",
+            "fr": "Fonctions futures",
+            "de": "Zukünftige Funktionen",
+            "ru": "Будущие функции",
+            "zh": "未来功能",
+            "ja": "将来の機能"
           },
           "text": {
             "es": "Antes de activar una función se identificarán proveedor, datos transmitidos, finalidad, retención, entrenamiento y revisión humana. Publicar no se interpretará automáticamente como permiso para entrenar modelos con datos personales.",
-            "en": "Before activation, identify provider, transferred data, purposes, retention, training and human review. Publishing will not automatically imply permission to train models using personal data."
+            "en": "Before activation, identify provider, transferred data, purposes, retention, training and human review. Publishing will not automatically imply permission to train models using personal data.",
+            "pt": "Antes da ativação, identifique o fornecedor, os dados transferidos, as finalidades, a retenção, o treinamento e a revisão humana. A publicação não implicará automaticamente permissão para treinar modelos usando dados pessoais.",
+            "fr": "Avant l'activation, identifiez le fournisseur, les données transférées, les finalités, la conservation, la formation et l'examen humain. La publication n'impliquera pas automatiquement l'autorisation de former des modèles à l'aide de données personnelles.",
+            "de": "Identifizieren Sie vor der Aktivierung den Anbieter, die übertragenen Daten, die Zwecke, die Aufbewahrung, die Schulung und die menschliche Überprüfung. Die Veröffentlichung bedeutet nicht automatisch die Erlaubnis, Modelle mithilfe personenbezogener Daten zu trainieren.",
+            "ru": "Перед активацией укажите поставщика, передаваемые данные, цели, хранение, обучение и проверку человеком. Публикация не будет автоматически подразумевать разрешение на обучение моделей с использованием персональных данных.",
+            "zh": "启用前，应明确提供商、传输的数据、目的、保存期限、训练用途和人工审查。发布内容不会自动视为允许使用个人数据训练模型。",
+            "ja": "アクティベーションの前に、プロバイダー、転送されたデータ、目的、保持、トレーニング、および人間によるレビューを特定します。公開しても、個人データを使用してモデルをトレーニングする許可が自動的に暗示されるわけではありません。"
           }
         }
       ]
@@ -763,38 +1593,80 @@
       "slug": "transparencia",
       "title": {
         "es": "Política de transparencia",
-        "en": "Transparency policy"
+        "en": "Transparency policy",
+        "pt": "Política de transparência",
+        "fr": "Politique de transparence",
+        "de": "Transparenzrichtlinie",
+        "ru": "Политика прозрачности",
+        "zh": "透明度政策",
+        "ja": "透明性ポリシー"
       },
       "classification": "operational",
       "sections": [
         {
           "heading": {
             "es": "Información verificable",
-            "en": "Verifiable information"
+            "en": "Verifiable information",
+            "pt": "Informações verificáveis",
+            "fr": "Informations vérifiables",
+            "de": "Überprüfbare Informationen",
+            "ru": "Проверяемая информация",
+            "zh": "可验证信息",
+            "ja": "検証可能な情報"
           },
           "text": {
             "es": "Se distinguen funciones activas, borradores y hoja de ruta. Las muestras son ficticias e identificadas. No se publican estadísticas inventadas de usuarios, verificaciones, reseñas o actividad.",
-            "en": "Active features, drafts and roadmap are distinguished. Samples are fictional and identified. User, verification, review and activity statistics are not fabricated."
+            "en": "Active features, drafts and roadmap are distinguished. Samples are fictional and identified. User, verification, review and activity statistics are not fabricated.",
+            "pt": "Recursos ativos, rascunhos e roteiro são diferenciados. As amostras são fictícias e identificadas. Estatísticas de usuários, verificação, revisão e atividades não são fabricadas.",
+            "fr": "Les fonctionnalités actives, les brouillons et la feuille de route sont distingués. Les échantillons sont fictifs et identifiés. Les statistiques d’utilisation, de vérification, d’examen et d’activité ne sont pas fabriquées.",
+            "de": "Aktive Features, Entwürfe und Roadmap werden unterschieden. Proben sind fiktiv und identifiziert. Benutzer-, Überprüfungs-, Überprüfungs- und Aktivitätsstatistiken werden nicht erstellt.",
+            "ru": "Выделены активные функции, черновики и дорожная карта. Образцы являются вымышленными и идентифицированными. Статистика пользователей, проверок, просмотров и активности не сфабрикована.",
+            "zh": "Active features, drafts and roadmap are distinguished.样本是虚构的且已识别。用户、验证、评论和活动统计数据均不捏造。",
+            "ja": "アクティブな機能、ドラフト、ロードマップが区別されます。サンプルは架空のものであり、特定されています。ユーザー、検証、レビュー、アクティビティの統計は捏造されません。"
           }
         },
         {
           "heading": {
             "es": "Versiones y decisiones",
-            "en": "Versions and decisions"
+            "en": "Versions and decisions",
+            "pt": "Versões e decisões",
+            "fr": "Versions et décisions",
+            "de": "Versionen und Entscheidungen",
+            "ru": "Версии и решения",
+            "zh": "版本和决定",
+            "ja": "バージョンと決定事項"
           },
           "text": {
             "es": "Los acuerdos tienen versión y evidencia de aceptación. Los cambios importantes deben explicar efecto y fecha. Las decisiones de moderación y revisión requieren trazabilidad cuando se activen, sin exponer datos privados de denunciantes.",
-            "en": "Agreements have versions and acceptance evidence. Important changes should explain effect and date. Moderation and review require traceability when activated without exposing private reporter data."
+            "en": "Agreements have versions and acceptance evidence. Important changes should explain effect and date. Moderation and review require traceability when activated without exposing private reporter data.",
+            "pt": "Os acordos possuem versões e evidências de aceitação. Mudanças importantes devem explicar o efeito e a data. A moderação e a revisão exigem rastreabilidade quando ativadas sem expor dados privados do repórter.",
+            "fr": "Les accords ont des versions et des preuves d'acceptation. Les changements importants doivent expliquer l’effet et la date. La modération et l'examen nécessitent une traçabilité lorsqu'ils sont activés sans exposer les données des journalistes privés.",
+            "de": "Vereinbarungen haben Versionen und Akzeptanznachweise. Wichtige Änderungen sollten ihre Wirkung und ihr Datum erläutern. Moderation und Überprüfung erfordern bei Aktivierung eine Rückverfolgbarkeit, ohne dass private Reporterdaten offengelegt werden.",
+            "ru": "Соглашения имеют версии и доказательства принятия. Важные изменения должны объяснять эффект и дату. Модерация и проверка требуют отслеживания при активации без раскрытия данных частных репортеров.",
+            "zh": "协议设有版本及接受记录。重要变更应说明影响和生效日期。启用内容审核与复核时，必须确保过程可追溯，同时不得暴露私人举报或个人数据。",
+            "ja": "契約にはバージョンと受諾証拠があります。重要な変更については、その影響と日付を説明する必要があります。モデレーションとレビューは、レポーターの個人データを公開せずに有効化された場合、トレーサビリティを必要とします。"
           }
         },
         {
           "heading": {
             "es": "Informes y límites",
-            "en": "Reports and limits"
+            "en": "Reports and limits",
+            "pt": "Relatórios e limites",
+            "fr": "Rapports et limites",
+            "de": "Berichte und Grenzen",
+            "ru": "Отчеты и лимиты",
+            "zh": "报告和限制",
+            "ja": "レポートと制限"
           },
           "text": {
             "es": "Los futuros informes usarán cifras reales y criterios de agregación sobre avisos, medidas, apelaciones y solicitudes de autoridades. La edición local no se presenta como auditada, certificada o cubierta por moderación permanente.",
-            "en": "Future reports will use actual figures and aggregation criteria for notices, measures, appeals and authority requests. The local edition is not represented as audited, certified or continuously moderated."
+            "en": "Future reports will use actual figures and aggregation criteria for notices, measures, appeals and authority requests. The local edition is not represented as audited, certified or continuously moderated.",
+            "pt": "Os relatórios futuros utilizarão números reais e critérios de agregação para notificações, medidas, recursos e solicitações de autoridades. A edição local não é representada como auditada, certificada ou moderada continuamente.",
+            "fr": "Les futurs rapports utiliseront des chiffres réels et des critères d'agrégation pour les notifications, mesures, recours et demandes d'autorité. L'édition locale n'est pas présentée comme auditée, certifiée ou modérée en permanence.",
+            "de": "Zukünftige Berichte werden tatsächliche Zahlen und Aggregationskriterien für Bekanntmachungen, Maßnahmen, Beschwerden und behördliche Anfragen verwenden. Die lokale Ausgabe wird nicht als geprüft, zertifiziert oder fortlaufend moderiert dargestellt.",
+            "ru": "В будущих отчетах будут использоваться фактические цифры и критерии агрегирования уведомлений, мер, апелляций и запросов органов власти. Местное издание не считается проверенным, сертифицированным или постоянно модерируемым.",
+            "zh": "未来的报告将使用实际数字和汇总标准来通知、措施、上诉和当局请求。本地版本未经过审核、认证或持续审核。",
+            "ja": "今後の報告書では、通知、措置、控訴、当局への要請について、実際の数値と集計基準が使用される予定です。ローカル版は、監査、認定、または継続的なモデレートを受けていません。"
           }
         }
       ]
@@ -819,4 +1691,3 @@
     }
   ]
 }
-

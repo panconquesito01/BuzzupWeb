@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/navigation/localized-link";
+import { useRouter } from "@/components/navigation/use-localized-router";
 import useSWR from "swr";
 import { currentAccount } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";

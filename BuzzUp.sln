@@ -30,6 +30,9 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "public", "public", "{3A8C6823-1641-567F-8328-55EBCDE5C751}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3E85B77A-8737-51C7-846D-5515DDFEFDE8}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\proxy.ts = apps\web\src\proxy.ts
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "brand", "brand", "{34CFE504-46CD-5044-8064-6B6D9CE5B535}"
 	ProjectSection(SolutionItems) = preProject
@@ -54,6 +57,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E68
 		apps\web\src\app\social.css = apps\web\src\app\social.css
 		apps\web\src\app\theme.css = apps\web\src\app\theme.css
 		apps\web\src\app\video-player.css = apps\web\src\app\video-player.css
+		apps\web\src\app\profile-editor.css = apps\web\src\app\profile-editor.css
+		apps\web\src\app\discovery.css = apps\web\src\app\discovery.css
+		apps\web\src\app\controls.css = apps\web\src\app\controls.css
+		apps\web\src\app\not-found.tsx = apps\web\src\app\not-found.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
@@ -76,6 +83,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{42EE131A-897
 		apps\web\src\lib\giphy.ts = apps\web\src\lib\giphy.ts
 		apps\web\src\lib\legal-catalog.ts = apps\web\src\lib\legal-catalog.ts
 		apps\web\src\lib\server-preferences.ts = apps\web\src\lib\server-preferences.ts
+		apps\web\src\lib\image-crop.ts = apps\web\src\lib\image-crop.ts
+		apps\web\src\lib\passkeys.ts = apps\web\src\lib\passkeys.ts
+		apps\web\src\lib\profile.ts = apps\web\src\lib\profile.ts
+		apps\web\src\lib\discovery.ts = apps\web\src\lib\discovery.ts
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ayuda", "ayuda", "{FC1265E5-C942-5231-AF29-464A6CD652D6}"
@@ -110,6 +121,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "auth", "auth", "{05452B6A-F
 		apps\web\src\components\auth\recovery-form.tsx = apps\web\src\components\auth\recovery-form.tsx
 		apps\web\src\components\auth\reset-password-form.tsx = apps\web\src\components\auth\reset-password-form.tsx
 		apps\web\src\components\auth\sign-in-panel.tsx = apps\web\src\components\auth\sign-in-panel.tsx
+		apps\web\src\components\auth\passkey-sign-in.tsx = apps\web\src\components\auth\passkey-sign-in.tsx
+		apps\web\src\components\auth\two-factor-challenge.tsx = apps\web\src\components\auth\two-factor-challenge.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "recover-password", "recover-password", "{7ED9441A-99A5-5076-BE71-1DF04BB738D0}"
@@ -186,6 +199,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "legal", "legal", "{114BCCDF
 	ProjectSection(SolutionItems) = preProject
 		apps\web\src\components\legal\agreement-review.tsx = apps\web\src\components\legal\agreement-review.tsx
 		apps\web\src\components\legal\registration-agreements.tsx = apps\web\src\components\legal\registration-agreements.tsx
+		apps\web\src\components\legal\legal-document-view.tsx = apps\web\src\components\legal\legal-document-view.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{A0DEBFEA-EC56-516A-8EE9-65A30098CCE7}"
@@ -199,6 +213,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{A0DEBFEA
 		apps\web\src\components\media\video-player.tsx = apps\web\src\components\media\video-player.tsx
 		apps\web\src\components\media\video-controls.tsx = apps\web\src\components\media\video-controls.tsx
 		apps\web\src\components\media\use-video-controls.ts = apps\web\src\components\media\use-video-controls.ts
+		apps\web\src\components\media\motion-image.tsx = apps\web\src\components\media\motion-image.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", "{FDC5D428-2329-5A6E-BCE9-9FF798C010B1}"
@@ -206,6 +221,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", 
 		apps\web\src\components\navigation\primary-navigation.tsx = apps\web\src\components\navigation\primary-navigation.tsx
 		apps\web\src\components\navigation\route-shell.tsx = apps\web\src\components\navigation\route-shell.tsx
 		apps\web\src\components\navigation\site-preferences.tsx = apps\web\src\components\navigation\site-preferences.tsx
+		apps\web\src\components\navigation\language-selector.tsx = apps\web\src\components\navigation\language-selector.tsx
+		apps\web\src\components\navigation\localized-link.tsx = apps\web\src\components\navigation\localized-link.tsx
+		apps\web\src\components\navigation\localized-loading.tsx = apps\web\src\components\navigation\localized-loading.tsx
+		apps\web\src\components\navigation\skip-link.tsx = apps\web\src\components\navigation\skip-link.tsx
+		apps\web\src\components\navigation\use-localized-router.ts = apps\web\src\components\navigation\use-localized-router.ts
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "posts", "posts", "{47A0C9C2-E820-53D1-932D-847780C98366}"
@@ -226,6 +246,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "profiles", "profiles", "{0A
 	ProjectSection(SolutionItems) = preProject
 		apps\web\src\components\profiles\people-list.tsx = apps\web\src\components\profiles\people-list.tsx
 		apps\web\src\components\profiles\profile-page.tsx = apps\web\src\components\profiles\profile-page.tsx
+		apps\web\src\components\profiles\profile-details-fields.tsx = apps\web\src\components\profiles\profile-details-fields.tsx
+		apps\web\src\components\profiles\profile-editor.tsx = apps\web\src\components\profiles\profile-editor.tsx
+		apps\web\src\components\profiles\profile-image-cropper.tsx = apps\web\src\components\profiles\profile-image-cropper.tsx
+		apps\web\src\components\profiles\profile-media-editor.tsx = apps\web\src\components\profiles\profile-media-editor.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "settings", "settings", "{316B545A-5119-5891-BEB0-AB9F2814D45C}"
@@ -242,6 +266,55 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "gifs", "gifs", "{78986F7A-1
 	ProjectSection(SolutionItems) = preProject
 		apps\web\src\components\gifs\catalog-gif.tsx = apps\web\src\components\gifs\catalog-gif.tsx
 		apps\web\src\components\gifs\gif-picker.tsx = apps\web\src\components\gifs\gif-picker.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "security", "security", "{A819F69A-3B02-5191-8658-07A48C638A0C}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\security\security-panel.tsx = apps\web\src\components\security\security-panel.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "discovery", "discovery", "{591FFA2E-8931-5F36-A9DD-0FB205E8B98E}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\discovery\category-picker.tsx = apps\web\src\components\discovery\category-picker.tsx
+		apps\web\src\components\discovery\discovery-panel.tsx = apps\web\src\components\discovery\discovery-panel.tsx
+		apps\web\src\components\discovery\hashtag-editor.tsx = apps\web\src\components\discovery\hashtag-editor.tsx
+		apps\web\src\components\discovery\hashtag-text.tsx = apps\web\src\components\discovery\hashtag-text.tsx
+		apps\web\src\components\discovery\people-results.tsx = apps\web\src\components\discovery\people-results.tsx
+		apps\web\src\components\discovery\popular-gifs.tsx = apps\web\src\components\discovery\popular-gifs.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "i18n", "i18n", "{C2A88281-91C7-543F-906F-E8AE8C5F7199}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\lib\i18n\locales.ts = apps\web\src\lib\i18n\locales.ts
+		apps\web\src\lib\i18n\messages.ts = apps\web\src\lib\i18n\messages.ts
+		apps\web\src\lib\i18n\navigation.ts = apps\web\src\lib\i18n\navigation.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "messages", "messages", "{9106BC44-F459-50D9-9A60-68FA1E0DC959}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\lib\i18n\messages\de.json = apps\web\src\lib\i18n\messages\de.json
+		apps\web\src\lib\i18n\messages\fr.json = apps\web\src\lib\i18n\messages\fr.json
+		apps\web\src\lib\i18n\messages\ja.json = apps\web\src\lib\i18n\messages\ja.json
+		apps\web\src\lib\i18n\messages\pt.json = apps\web\src\lib\i18n\messages\pt.json
+		apps\web\src\lib\i18n\messages\ru.json = apps\web\src\lib\i18n\messages\ru.json
+		apps\web\src\lib\i18n\messages\zh.json = apps\web\src\lib\i18n\messages\zh.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "controls", "controls", "{67CE528B-3855-51F0-B75F-56A1588FFE4C}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\controls\select-field.tsx = apps\web\src\components\controls\select-field.tsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "content", "content", "{DB07EBE3-2AEC-55CC-8448-32CA8565B4B5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "email", "email", "{9CA578C0-342E-59C1-816B-0A03911D347E}"
+	ProjectSection(SolutionItems) = preProject
+		content\email\catalog.json = content\email\catalog.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "legal", "legal", "{BBA4743C-7D68-52F0-B04D-833D2933F578}"
+	ProjectSection(SolutionItems) = preProject
+		content\legal\catalog.json = content\legal\catalog.json
 	EndProjectSection
 EndProject
 Global
@@ -319,6 +392,10 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{9106BC44-F459-50D9-9A60-68FA1E0DC959} = {C2A88281-91C7-543F-906F-E8AE8C5F7199}
+		{C2A88281-91C7-543F-906F-E8AE8C5F7199} = {42EE131A-8977-5909-A2CB-AD6742EEFC54}
+		{591FFA2E-8931-5F36-A9DD-0FB205E8B98E} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{A819F69A-3B02-5191-8658-07A48C638A0C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
 		{3A8C6823-1641-567F-8328-55EBCDE5C751} = {C966140A-4EE6-5B7F-B9D0-A74298DD27DE}
 		{3E85B77A-8737-51C7-846D-5515DDFEFDE8} = {C966140A-4EE6-5B7F-B9D0-A74298DD27DE}
 		{34CFE504-46CD-5044-8064-6B6D9CE5B535} = {3A8C6823-1641-567F-8328-55EBCDE5C751}
@@ -361,5 +438,8 @@ Global
 		{316B545A-5119-5891-BEB0-AB9F2814D45C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
 		{EDF52271-0617-57AF-945E-6C7955777A35} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
 		{78986F7A-1F43-5306-9BCD-481B98134F4B} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{67CE528B-3855-51F0-B75F-56A1588FFE4C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
+		{9CA578C0-342E-59C1-816B-0A03911D347E} = {DB07EBE3-2AEC-55CC-8448-32CA8565B4B5}
+		{BBA4743C-7D68-52F0-B04D-833D2933F578} = {DB07EBE3-2AEC-55CC-8448-32CA8565B4B5}
 	EndGlobalSection
 EndGlobal

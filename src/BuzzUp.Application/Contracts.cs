@@ -5,16 +5,16 @@ using BuzzUp.Domain.Relationships;
 namespace BuzzUp.Application;
 
 public sealed record PublicProfile(Guid Id, string Username, string DisplayName, string Bio, string Accent,
-    int Followers, int Following, int Posts, bool IsFollowing, string? AvatarUrl = null, string? CoverUrl = null, DateTimeOffset? JoinedAt = null);
+    int Followers, int Following, int Posts, bool IsFollowing, string? AvatarUrl = null, string? CoverUrl = null, DateTimeOffset? JoinedAt = null, PublicProfileDetails? Details=null);
 public sealed record MyAccount(Guid Id, string Username, string FirstName, string LastName, DateOnly BirthDate,
-    string Email, string Bio, bool ShowRealName, string? AvatarUrl = null, string? CoverUrl = null,bool NeedsAgreements=true);
+    string Email, string Bio, bool ShowRealName, string? AvatarUrl = null, string? CoverUrl = null,bool NeedsAgreements=true, BuzzUp.Domain.Profiles.ProfileDetails? Details=null,int Revision=0,DateTimeOffset? UpdatedAt=null,DateTimeOffset? LastLoginAt=null,bool EmailVerified=false,string Status="active",string Role="member",bool EmailNotifications=true,bool InAppNotifications=true);
 public sealed record PostView(Guid Id, Guid AuthorId, string Username, string DisplayName, string Accent,
     string Body, string Topic, string Audience, DateTimeOffset CreatedAt, int Likes, int Replies,
-    bool IsLiked, bool IsSaved, bool IsFollowing, bool IsSample, string? Illustration, IReadOnlyList<MediaView>? Media = null, bool AllowDownloads = false, bool IsReel = false, int Reposts = 0, bool IsReposted = false, string? AvatarUrl = null);
+    bool IsLiked, bool IsSaved, bool IsFollowing, bool IsSample, string? Illustration, IReadOnlyList<MediaView>? Media = null, bool AllowDownloads = false, bool IsReel = false, int Reposts = 0, bool IsReposted = false, string? AvatarUrl = null,string ProfileChange="", string? GifId=null);
 public sealed record ReplyView(Guid Id, string Username, string DisplayName, string Accent, string Body, DateTimeOffset CreatedAt);
 public sealed record FeedPage(IReadOnlyList<PostView> Items, string? NextCursor);
 public sealed record CreatePostRequest(Guid RequestId, string Body, string Topic = "general",
-    PostAudience Audience = PostAudience.Public, ContentCategory Category = ContentCategory.General, IReadOnlyList<Guid>? MediaIds = null, bool AllowDownloads = false, bool IsReel = false);
+    PostAudience Audience = PostAudience.Public, ContentCategory Category = ContentCategory.General, IReadOnlyList<Guid>? MediaIds = null, bool AllowDownloads = false, bool IsReel = false, string? GifId=null);
 public sealed record RegisterRequest(string Email, string Password, string Username, string FirstName,
     string LastName, DateOnly BirthDate, bool AcceptTerms, string Locale = "es",RegistrationAgreements? Agreements=null);
 public sealed record LoginRequest(string Email, string Password, bool Remember = false);
@@ -36,7 +36,7 @@ public interface ISocialStore
     Task<MemberProfile?> FindProfileAsync(Guid id, CancellationToken ct);
     Task<PublicProfile?> GetProfileAsync(string username, Guid? viewer, CancellationToken ct);
     Task<IReadOnlyList<PublicProfile>> SuggestionsAsync(Guid? viewer, CancellationToken ct);
-    Task SaveProfileAsync(CancellationToken ct);
+    Task SaveProfileAsync(CancellationToken ct,IReadOnlyList<ProfilePictureChange>? pictures=null);
     Task<Post?> FindPostAsync(Guid id, CancellationToken ct);
     Task<Post?> FindRequestAsync(Guid authorId, Guid requestId, CancellationToken ct);
     Task<Post> AddPostAsync(Post post, CancellationToken ct,IReadOnlyList<Guid>? mediaIds=null);

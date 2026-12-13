@@ -1,7 +1,10 @@
 "use client";
-import { useState, type FormEvent } from "react";
-import Link from "next/link";
-import { Heart } from "lucide-react";
+import { message, formatMessage } from "@/lib/i18n/messages";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "@/components/navigation/localized-link";
+import { ShareMenu } from "@/components/sharing/share-menu";
+import { Heart, MessageCircle, MoreHorizontal } from "lucide-react";
 import type { Comment, Locale, Account } from "@/lib/api";
 import { CatalogGif } from "@/components/gifs/catalog-gif";
 import { MediaGallery } from "@/components/media/media-gallery";
@@ -11,6 +14,7 @@ export function CommentItem({
   children,
   me,
   postOwner,
+  postId,
   locale,
   onReply,
   onLike,
@@ -22,6 +26,7 @@ export function CommentItem({
   children?: React.ReactNode;
   me: Account | null;
   postOwner: string;
+  postId: string;
   locale: Locale;
   onReply: (c: Comment) => void;
   onLike: (c: Comment) => void;
@@ -29,7 +34,30 @@ export function CommentItem({
   onRemove: (c: Comment) => void;
   pending: boolean;
 }) {
-  const en = locale === "en";
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (
+        menu.current &&
+        event.target instanceof Node &&
+        !menu.current.contains(event.target)
+      )
+        menu.current.open = false;
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menu.current?.open) {
+        event.stopPropagation();
+        menu.current.open = false;
+        menu.current.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", escape, true);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", escape, true);
+    };
+  }, []);
   const [editing, setEditing] = useState(false),
     [body, setBody] = useState(c.body),
     [collapsed, setCollapsed] = useState(false);
@@ -38,17 +66,17 @@ export function CommentItem({
     if (await onEdit(c, body)) setEditing(false);
   }
   return (
-    <article className="comment-node">
+    <article className="comment-node" id={`comment-${c.id}`} tabIndex={-1}>
       <div className="comment-main">
         {!c.removed && (
-          <Link href={`/u/${c.username}`}>
+          <Link href={`/u/${c.username}`} aria-label={`@${c.username}`}>
             <Avatar name={c.username} src={c.avatarUrl} size="small" />
           </Link>
         )}
         <div className="comment-content">
           {c.removed ? (
             <p className="comment-removed">
-              {en ? "Comment deleted" : "Comentario eliminado"}
+              {message(locale, "Comment deleted", "Comentario eliminado")}
             </p>
           ) : (
             <>
@@ -64,12 +92,14 @@ export function CommentItem({
                     minute: "2-digit",
                   }).format(new Date(c.createdAt))}
                 </time>
-                {c.editedAt && <small>{en ? "edited" : "editado"}</small>}
+                {c.editedAt && (
+                  <small>{message(locale, "edited", "editado")}</small>
+                )}
               </div>
               {editing ? (
                 <form className="form-stack" onSubmit={submit}>
                   <label className="sr-only" htmlFor={`edit-${c.id}`}>
-                    {en ? "Edit comment" : "Editar comentario"}
+                    {message(locale, "Edit comment", "Editar comentario")}
                   </label>
                   <textarea
                     id={`edit-${c.id}`}
@@ -88,7 +118,7 @@ export function CommentItem({
                         (!body.trim() && !c.media?.length && !c.gifId)
                       }
                     >
-                      {en ? "Save" : "Guardar"}
+                      {message(locale, "Save", "Guardar")}
                     </button>
                     <button
                       type="button"
@@ -96,7 +126,7 @@ export function CommentItem({
                       disabled={pending}
                       onClick={() => setEditing(false)}
                     >
-                      {en ? "Cancel" : "Cancelar"}
+                      {message(locale, "Cancel", "Cancelar")}
                     </button>
                   </div>
                 </form>
@@ -111,41 +141,71 @@ export function CommentItem({
               />
               <div className="comment-actions">
                 <button
-                  aria-label={
-                    en
-                      ? `Like comment by @${c.username}`
-                      : `Me gusta el comentario de @${c.username}`
-                  }
+                  aria-label={formatMessage(
+                    locale,
+                    "Like comment by @{0}",
+                    "Me gusta el comentario de @{0}",
+                    [c.username],
+                  )}
                   aria-pressed={c.isLiked}
                   disabled={pending}
                   onClick={() => onLike(c)}
                   className={c.isLiked ? "liked" : ""}
                 >
                   <Heart size={15} fill={c.isLiked ? "currentColor" : "none"} />
-                  {c.likes}
+                  <span>{message(locale, "Like", "Me gusta")}</span>
+                  <span className="comment-like-count">{c.likes}</span>
                 </button>
                 {c.depth < 3 && (
                   <button onClick={() => onReply(c)}>
-                    {en
-                      ? `Reply to @${c.username}`
-                      : `Responder a @${c.username}`}
+                    <MessageCircle size={15} />
+                    {message(locale, "Reply", "Responder")}
                   </button>
                 )}
-                {me?.id === c.authorId && !editing && (
-                  <button
-                    disabled={pending}
-                    onClick={() => {
-                      setBody(c.body);
-                      setEditing(true);
-                    }}
-                  >
-                    {en ? "Edit" : "Editar"}
-                  </button>
-                )}
+                <ShareMenu
+                  id={postId}
+                  locale={locale}
+                  commentId={c.id}
+                  labeled
+                />
                 {me && (me.id === c.authorId || me.id === postOwner) && (
-                  <button disabled={pending} onClick={() => onRemove(c)}>
-                    {en ? "Delete" : "Eliminar"}
-                  </button>
+                  <details className="comment-more" ref={menu}>
+                    <summary
+                      aria-label={message(
+                        locale,
+                        "Comment options",
+                        "Opciones del comentario",
+                      )}
+                    >
+                      <MoreHorizontal size={17} />
+                    </summary>
+                    <div className="comment-more-options">
+                      {" "}
+                      {me?.id === c.authorId && !editing && (
+                        <button
+                          disabled={pending}
+                          onClick={() => {
+                            if (menu.current) menu.current.open = false;
+                            setBody(c.body);
+                            setEditing(true);
+                          }}
+                        >
+                          {message(locale, "Edit", "Editar")}
+                        </button>
+                      )}
+                      {me && (me.id === c.authorId || me.id === postOwner) && (
+                        <button
+                          disabled={pending}
+                          onClick={() => {
+                            if (menu.current) menu.current.open = false;
+                            onRemove(c);
+                          }}
+                        >
+                          {message(locale, "Delete", "Eliminar")}
+                        </button>
+                      )}
+                    </div>
+                  </details>
                 )}
               </div>
             </>
@@ -157,12 +217,8 @@ export function CommentItem({
               onClick={() => setCollapsed(!collapsed)}
             >
               {collapsed
-                ? en
-                  ? "Show replies"
-                  : "Mostrar respuestas"
-                : en
-                  ? "Hide replies"
-                  : "Ocultar respuestas"}
+                ? message(locale, "Show replies", "Mostrar respuestas")
+                : message(locale, "Hide replies", "Ocultar respuestas")}
             </button>
           )}
         </div>

@@ -18,7 +18,10 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
     public Task<Post?> FindRequestAsync(Guid authorId, Guid requestId, CancellationToken ct) =>
         db.Posts.SingleOrDefaultAsync(x => x.AuthorId == authorId && x.RequestId == requestId, ct);
     public Task SaveAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
-    public Task SaveProfileAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
+    public async Task SaveProfileAsync(CancellationToken ct,IReadOnlyList<ProfilePictureChange>? pictures=null){
+      foreach(var change in pictures??[]){var post=Post.Create(change.OwnerId,Guid.CreateVersion7(),"","general",PostAudience.Public,ContentCategory.General,change.At,true);post.MarkProfileChange(change.Kind);var mediaId=change.MediaId;if(await db.PostAttachments.AnyAsync(a=>a.MediaId==mediaId,ct)){var a=await db.MediaAssets.SingleAsync(a=>a.Id==mediaId,ct);var clone=MediaAsset.Create(Guid.CreateVersion7(),a.OwnerId,a.Kind,a.Purpose,a.StorageKey,a.PosterKey,a.MimeType,a.Width,a.Height,a.Duration,a.Alt,change.At);db.MediaAssets.Add(clone);mediaId=clone.Id;}db.Posts.Add(post);db.PostAttachments.Add(new(post.Id,mediaId,0));}
+      try{await db.SaveChangesAsync(ct);}catch(DbUpdateConcurrencyException){throw new RuleViolation("profile_changed");}
+    }
     public Task<bool> FollowsAsync(Guid follower, Guid author, CancellationToken ct) =>
         db.Follows.AnyAsync(x => x.FollowerId == follower && x.FolloweeId == author, ct);
 
@@ -27,7 +30,7 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
             p.Bio, p.Accent, db.Follows.Count(f => f.FolloweeId == p.Id), db.Follows.Count(f => f.FollowerId == p.Id),
             db.Posts.Count(x => x.AuthorId == p.Id && !x.Withdrawn && x.Category == ContentCategory.General &&
                 (x.Audience == PostAudience.Public || x.AuthorId == viewer || db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id))),
-            db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id),p.AvatarId!=null?"/api/v1/media/"+p.AvatarId:null,p.CoverId!=null?"/api/v1/media/"+p.CoverId:null,p.JoinedAt));
+            db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id),p.AvatarId!=null?"/api/v1/media/"+p.AvatarId+(db.MediaAssets.Any(m=>m.Id==p.AvatarId&&m.Kind==MediaKind.Gif)?"?animated=1":""):null,p.CoverId!=null?"/api/v1/media/"+p.CoverId+(db.MediaAssets.Any(m=>m.Id==p.CoverId&&m.Kind==MediaKind.Gif)?"?animated=1":""):null,p.JoinedAt,new PublicProfileDetails(p.ShowGender?p.Gender:null,p.ShowPronouns?p.Pronouns:null,p.ShowLocation?p.Country:null,p.ShowLocation?p.City:null,p.ShowWebsite?p.Website:null,p.ShowInterests?p.Interests:Array.Empty<string>())));
     public Task<PublicProfile?> GetProfileAsync(string username, Guid? viewer, CancellationToken ct) =>
         PublicProfiles(db.Profiles.Where(x => x.Username == username.ToLower()), viewer).SingleOrDefaultAsync(ct);
     public async Task<IReadOnlyList<PublicProfile>> SuggestionsAsync(Guid? viewer, CancellationToken ct) =>
@@ -36,6 +39,7 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
     public async Task<Post> AddPostAsync(Post post, CancellationToken ct,IReadOnlyList<Guid>? mediaIds=null)
     {
         db.Posts.Add(post);
+        db.PostTags.AddRange(BuzzUp.Domain.Discovery.ContentLabels.Hashtags(post.Body).Select(tag=>new BuzzUp.Domain.Discovery.PostTag(post.Id,tag)));
         if(mediaIds is not null)for(var i=0;i<mediaIds.Count;i++)db.PostAttachments.Add(new(post.Id,mediaIds[i],i));
         db.Outbox.Add(new() { Type = "PostPublished.v1", CreatedAt = post.CreatedAt,
             Payload = JsonSerializer.Serialize(new { post.Id, post.AuthorId }) });
@@ -44,7 +48,7 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
         {
             db.ChangeTracker.Clear();
             var prior = await FindRequestAsync(post.AuthorId, post.RequestId, ct);
-            if (prior is not null && prior.Body == post.Body && prior.Topic == post.Topic && prior.Audience == post.Audience && prior.Category == post.Category && prior.AllowDownloads==post.AllowDownloads && prior.IsReel==post.IsReel && (await db.PostAttachments.Where(a=>a.PostId==prior.Id).OrderBy(a=>a.Position).Select(a=>a.MediaId).ToListAsync(ct)).SequenceEqual(mediaIds??[]))
+            if (prior is not null && prior.Body == post.Body && prior.Topic == post.Topic && prior.Audience == post.Audience && prior.Category == post.Category && prior.AllowDownloads==post.AllowDownloads && prior.IsReel==post.IsReel && prior.GifId==post.GifId && (await db.PostAttachments.Where(a=>a.PostId==prior.Id).OrderBy(a=>a.Position).Select(a=>a.MediaId).ToListAsync(ct)).SequenceEqual(mediaIds??[]))
                 return prior;
             throw new RuleViolation("idempotency_conflict");
         }
@@ -64,7 +68,7 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
                    db.Likes.Any(l => l.PostId == post.Id && l.AccountId == viewer),
                    db.Saves.Any(s => s.PostId == post.Id && s.AccountId == viewer),
                    db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id), post.IsSample, post.Illustration,
-                   (from link in db.PostAttachments join asset in db.MediaAssets on link.MediaId equals asset.Id where link.PostId==post.Id orderby link.Position select new MediaView(asset.Id,asset.Kind==MediaKind.Image?"image":"video","/api/v1/media/"+asset.Id,asset.PosterKey!=null?"/api/v1/media/"+asset.Id+"/poster":null,asset.Width,asset.Height,asset.Duration,asset.Alt)).ToList(),post.AllowDownloads,post.IsReel,db.Reposts.Count(r=>r.PostId==post.Id),db.Reposts.Any(r=>r.PostId==post.Id&&r.AccountId==viewer),p.AvatarId!=null?"/api/v1/media/"+p.AvatarId:null)).ToListAsync(ct);
+                   (from link in db.PostAttachments join asset in db.MediaAssets on link.MediaId equals asset.Id where link.PostId==post.Id orderby link.Position select new MediaView(asset.Id,asset.Kind==MediaKind.Image?"image":asset.Kind==MediaKind.Gif?"gif":"video","/api/v1/media/"+asset.Id+(asset.Kind==MediaKind.Gif&&asset.MimeType=="image/webp"?"?animated=1":""),asset.PosterKey!=null?"/api/v1/media/"+asset.Id+"/poster":null,asset.Width,asset.Height,asset.Duration,asset.Alt)).ToList(),post.AllowDownloads,post.IsReel,db.Reposts.Count(r=>r.PostId==post.Id),db.Reposts.Any(r=>r.PostId==post.Id&&r.AccountId==viewer),p.AvatarId!=null?"/api/v1/media/"+p.AvatarId+(db.MediaAssets.Any(m=>m.Id==p.AvatarId&&m.Kind==MediaKind.Gif)?"?animated=1":""):null,post.ProfileChange,post.GifId)).ToListAsync(ct);
 
     public async Task<FeedPage> ReadFeedAsync(Guid? viewer, string kind, string? topic, string? query, string? cursor, CancellationToken ct)
     {
@@ -78,7 +82,7 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
         {
             if (query.Length > 100) throw new RuleViolation("query_too_long");
             var term = query.Trim().ToLowerInvariant();
-            posts = posts.Where(p => p.Body.ToLower().Contains(term) || db.Profiles.Any(a => a.Id == p.AuthorId && a.Username.Contains(term)));
+            posts = term.StartsWith("#") ? posts.Where(p=>db.PostTags.Any(t=>t.PostId==p.Id&&t.Tag==term.Substring(1))) : posts.Where(p => p.Body.ToLower().Contains(term) || db.Profiles.Any(a => a.Id == p.AuthorId && a.Username.Contains(term.TrimStart('@'))));
         }
         if (!string.IsNullOrWhiteSpace(cursor))
         {

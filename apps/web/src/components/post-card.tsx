@@ -1,8 +1,12 @@
 "use client";
+import { message, formatMessage } from "@/lib/i18n/messages";
+
 import type { Account, Locale, Post } from "@/lib/api";
 import { copy } from "@/lib/copy";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import { MediaGallery } from "./media/media-gallery";
+import { CatalogGif } from "./gifs/catalog-gif";
+import { HashtagText } from "./discovery/hashtag-text";
 import { ShareMenu } from "./sharing/share-menu";
 import { Avatar } from "./ui";
 import { useState, useRef, useEffect, type MouseEvent } from "react";
@@ -100,11 +104,12 @@ export function PostCard({
       <div className="post-header">
         <Link
           href={`/u/${p.username}`}
-          aria-label={
-            locale === "es"
-              ? `Ver perfil de @${p.username}`
-              : `View @${p.username} profile`
-          }
+          aria-label={formatMessage(
+            locale,
+            "View @{0} profile",
+            "Ver perfil de @{0}",
+            [p.username],
+          )}
         >
           <Avatar name={p.username} src={p.avatarUrl} />
         </Link>
@@ -158,12 +163,8 @@ export function PostCard({
             {me?.id === p.authorId && !!p.media?.length && onDownloads && (
               <button onClick={onDownloads}>
                 {p.allowDownloads
-                  ? locale === "es"
-                    ? "Desactivar descargas"
-                    : "Disable downloads"
-                  : locale === "es"
-                    ? "Permitir descargas"
-                    : "Allow downloads"}
+                  ? message(locale, "Disable downloads", "Desactivar descargas")
+                  : message(locale, "Allow downloads", "Permitir descargas")}
               </button>
             )}
             {me?.id === p.authorId && (
@@ -173,10 +174,29 @@ export function PostCard({
         </details>
       </div>
       <div className="post-copy">
+        {p.profileChange && (
+          <p className="profile-change-label">
+            {p.profileChange === "avatar"
+              ? message(
+                  locale,
+                  "Updated their profile photo",
+                  "Actualizó su foto de perfil",
+                )
+              : message(
+                  locale,
+                  "Updated their cover photo",
+                  "Actualizó su foto de portada",
+                )}
+          </p>
+        )}
         <p className="post-body">
-          {!expanded && p.body.length > 520
-            ? `${p.body.slice(0, 520)}…`
-            : p.body}
+          <HashtagText
+            body={
+              !expanded && p.body.length > 520
+                ? `${p.body.slice(0, 520)}…`
+                : p.body
+            }
+          />
         </p>
         {p.body.length > 520 && (
           <button
@@ -198,15 +218,27 @@ export function PostCard({
             <>
               <div className="art-paper">
                 <span>
-                  LESS, BUT
+                  {message(locale, "Less, but", "Menos, pero")}
                   <br />
-                  BETTER.
+                  {message(locale, "Better.", "Mejor.")}
                 </span>
                 <i />
-                <small>Notes on the everyday.</small>
+                <small>
+                  {message(
+                    locale,
+                    "Notes on the everyday.",
+                    "Notas de lo cotidiano.",
+                  )}
+                </small>
               </div>
               <div className="art-ball" />
-              <span className="art-caption">FORM / FEELING / FUNCTION</span>
+              <span className="art-caption">
+                {message(
+                  locale,
+                  "Form / feeling / function",
+                  "Forma / emoción / función",
+                )}
+              </span>
             </>
           ) : (
             <>
@@ -214,9 +246,9 @@ export function PostCard({
               <span className="landscape-hill hill-back" />
               <span className="landscape-hill hill-front" />
               <span className="landscape-label">
-                take the
+                {message(locale, "Take the", "Toma el")}
                 <br />
-                <em>long way.</em>
+                <em>{message(locale, "long way.", "camino largo.")}</em>
               </span>
             </>
           )}
@@ -230,6 +262,11 @@ export function PostCard({
           locale={locale}
           download={p.allowDownloads || me?.id === p.authorId}
         />
+      )}
+      {!hideMedia && p.gifId && (
+        <div className="post-catalog-gif">
+          <CatalogGif id={p.gifId} locale={locale} presentation="post" />
+        </div>
       )}
       <div className="post-meta">
         <span className="post-topic">
@@ -265,12 +302,12 @@ export function PostCard({
           <button
             aria-label={
               p.isReposted
-                ? locale === "es"
-                  ? "Deshacer republicación"
-                  : "Undo repost"
-                : locale === "es"
-                  ? "Republicar en mi perfil"
-                  : "Repost to my profile"
+                ? message(locale, "Undo repost", "Deshacer republicación")
+                : message(
+                    locale,
+                    "Repost to my profile",
+                    "Republicar en mi perfil",
+                  )
             }
             aria-pressed={p.isReposted}
             disabled={repostPending}
@@ -281,7 +318,13 @@ export function PostCard({
             <span>{p.reposts || 0}</span>
           </button>
         )}
-        <ShareMenu id={p.id} locale={locale} />
+        <ShareMenu
+          id={p.id}
+          locale={locale}
+          onRepost={p.audience === "Public" ? onRepost : undefined}
+          isReposted={p.isReposted}
+          repostPending={repostPending}
+        />
         <button
           className={`save-action ${p.isSaved ? "is-saved" : ""}`}
           aria-label={p.isSaved ? t.unsave : t.save}

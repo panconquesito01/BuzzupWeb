@@ -17,3 +17,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## UI localization
+
+Supported UI locales are es/en/pt/fr/de/ru/zh/ja. Use lib/i18n/locales.ts and message/formatMessage or the common dictionary; keep user content outside translation. Update all six static JSON catalogs and run npm run i18n:check from the root. Legal drafts in content/legal/catalog.json and transactional templates in content/email/catalog.json cover all eight locales. Keep legal receipts in the language displayed. Preserve locale in internal links and account-action URLs even without functional cookies. Translations remain drafts requiring legal and native linguistic review. Use shared SelectField instead of visible native select/datalist controls.

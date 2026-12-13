@@ -22,6 +22,7 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("ConnectionStrings:BuzzUp is required.")));
         services.AddIdentity<Account, IdentityRole<Guid>>(o =>
         {
+            o.Stores.SchemaVersion=IdentitySchemaVersions.Version3;
             o.Password.RequiredLength = 15; o.Password.RequireDigit = false; o.Password.RequireUppercase = false;
             o.Password.RequireLowercase = false; o.Password.RequireNonAlphanumeric = false;
             o.User.RequireUniqueEmail = true; o.SignIn.RequireConfirmedEmail = true;
@@ -29,11 +30,16 @@ public static class DependencyInjection
             o.Tokens.PasswordResetTokenProvider = "BuzzUpPasswordReset";
         }).AddEntityFrameworkStores<BuzzUpDbContext>().AddDefaultTokenProviders()
             .AddTokenProvider<PasswordResetTokenProvider>("BuzzUpPasswordReset");
+        var webOrigin=config["Security:WebOrigin"]??config["Web:Origin"]??"http://localhost:3000";
+        var origin=new Uri(webOrigin);if(origin.Scheme!="https"&&origin.Host!="localhost")throw new InvalidOperationException("Security:WebOrigin must use HTTPS, except localhost.");
+        services.Configure<IdentityPasskeyOptions>(o=>{o.ServerDomain=origin.Host;o.UserVerificationRequirement="required";o.ResidentKeyRequirement="required";o.AuthenticatorTimeout=TimeSpan.FromMinutes(2);o.ValidateOrigin=context=>ValueTask.FromResult(!context.CrossOrigin&&context.Origin==origin.GetLeftPart(UriPartial.Authority));});
+        services.AddScoped<IdentitySecurityService>();services.AddScoped<IAccountSecurity>(sp=>sp.GetRequiredService<IdentitySecurityService>());services.AddScoped<IPasskeyAccounts,PasskeySecurityService>();
         services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromHours(24));
         services.AddScoped<IAccounts, AccountService>(); services.AddScoped<SocialStore>(); services.AddScoped<ISocialStore>(sp=>sp.GetRequiredService<SocialStore>());
         services.AddScoped<IMediaAssetStore,MediaAssetStore>(); services.AddScoped<IMediaFiles,LocalMediaFiles>(); services.AddScoped<MediaService>();
         services.AddHttpClient<IGifCatalog,GiphyCatalog>(client=>client.Timeout=TimeSpan.FromSeconds(8)).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false}).RemoveAllLoggers();
         services.AddScoped<IProfileReader,ProfileReader>(); services.AddScoped<IConversationStore,ConversationStore>(); services.AddScoped<ConversationUseCases>();
+        services.AddScoped<IDiscoveryReader,BuzzUp.Infrastructure.Discovery.DiscoveryReader>();
         services.AddScoped<PostUseCases>(); services.AddScoped<ProfileUseCases>(); services.AddSingleton<IClock, SystemClock>();
         services.AddScoped<AccountUseCases>();
         services.AddScoped<IPasswordRecovery, PasswordRecoveryService>();

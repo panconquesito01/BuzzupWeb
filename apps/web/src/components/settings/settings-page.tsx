@@ -1,13 +1,21 @@
 "use client";
+import { SelectField } from "@/components/controls/select-field";
+import { locales } from "@/lib/i18n/locales";
+import { message } from "@/lib/i18n/messages";
+
 import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Check } from "lucide-react";
+import { requiredDocuments } from "@/lib/legal-catalog";
+import Link from "@/components/navigation/localized-link";
+import { useRouter } from "@/components/navigation/use-localized-router";
 import useSWR from "swr";
 import { api, currentAccount, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
 import { savePreference } from "@/lib/cookie-preferences";
 import { Avatar, Brand } from "@/components/ui";
+import { SecurityPanel } from "@/components/security/security-panel";
 import { SettingsForm } from "@/components/profile-settings";
 import { CookieSettingsLink } from "@/components/privacy/cookie-preferences";
 import { AgreementReview } from "@/components/legal/agreement-review";
@@ -16,6 +24,10 @@ type Receipt = {
   contentHash: string;
   locale: string;
   acceptedAt: string;
+  terms: boolean;
+  privacyRead: boolean;
+  dataAuthorization: boolean;
+  community: boolean;
 };
 export function SettingsPage({
   density,
@@ -30,9 +42,16 @@ export function SettingsPage({
     theme: globalTheme,
     setTheme: changeGlobalTheme,
   } = useSitePreferences();
-  const t = copy(locale),
-    en = locale === "en";
-  const [tab, setTab] = useState("profile"),
+  const t = copy(locale);
+  const section = useSearchParams().get("section");
+  const [tab, setTab] = useState(
+      section &&
+        ["profile", "privacy", "appearance", "account", "agreements"].includes(
+          section,
+        )
+        ? section
+        : "profile",
+    ),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
     [selectedTheme, setTheme] = useState(globalTheme),
@@ -76,11 +95,17 @@ export function SettingsPage({
       <header className="social-page-top">
         <Brand />
         <Link href={me ? `/u/${me.username}` : "/"}>
-          {en ? "Back" : "Volver"}
+          {message(locale, "Back", "Volver")}
         </Link>
       </header>
       <main id="main">
-        <h1>{en ? "Your account, your way." : "Tu cuenta, a tu manera."}</h1>
+        <h1>
+          {message(
+            locale,
+            "Your account, your way.",
+            "Tu cuenta, a tu manera.",
+          )}
+        </h1>
         {isLoading && <p role="status">{t.loading}…</p>}
         {error && (
           <div className="form-stack">
@@ -96,9 +121,11 @@ export function SettingsPage({
         {!isLoading && !error && !me && (
           <div className="empty-state">
             <p>
-              {en
-                ? "Sign in to manage your settings."
-                : "Entra para gestionar tu configuración."}
+              {message(
+                locale,
+                "Sign in to manage your settings.",
+                "Entra para gestionar tu configuración.",
+              )}
             </p>
             <Link className="button button-ink" href="/sign-in">
               {t.signin}
@@ -108,22 +135,31 @@ export function SettingsPage({
         {me && (
           <div className="settings-layout">
             <nav
-              aria-label={
-                en ? "Settings sections" : "Secciones de configuración"
-              }
+              aria-label={message(
+                locale,
+                "Settings sections",
+                "Secciones de configuración",
+              )}
             >
               {[
-                ["profile", en ? "Profile" : "Perfil"],
-                ["privacy", en ? "Privacy" : "Privacidad"],
-                ["appearance", en ? "Appearance" : "Apariencia"],
-                ["account", en ? "Account" : "Cuenta"],
-                ["agreements", en ? "Agreements" : "Acuerdos"],
+                ["profile", message(locale, "Profile", "Perfil")],
+                ["privacy", message(locale, "Privacy", "Privacidad")],
+                ["appearance", message(locale, "Appearance", "Apariencia")],
+                ["account", message(locale, "Account", "Cuenta")],
+                ["agreements", message(locale, "Agreements", "Acuerdos")],
               ].map(([id, label]) => (
                 <button
                   key={id}
                   aria-pressed={tab === id}
                   onClick={() => {
                     setTab(id);
+                    const url = new URL(location.href);
+                    url.searchParams.set("section", id);
+                    window.history.replaceState(
+                      window.history.state,
+                      "",
+                      url.pathname + url.search + url.hash,
+                    );
                     setNotice("");
                   }}
                 >
@@ -134,7 +170,9 @@ export function SettingsPage({
             <section className="settings-content">
               {tab === "profile" && (
                 <>
-                  <h2>{en ? "Edit your profile" : "Editar tu perfil"}</h2>
+                  <h2>
+                    {message(locale, "Edit your profile", "Editar tu perfil")}
+                  </h2>
                   <SettingsForm
                     me={me}
                     locale={locale}
@@ -149,7 +187,11 @@ export function SettingsPage({
               {tab === "privacy" && (
                 <>
                   <h2>
-                    {en ? "Choose what is public" : "Decide qué es público"}
+                    {message(
+                      locale,
+                      "Choose what is public",
+                      "Decide qué es público",
+                    )}
                   </h2>
                   <label className="setting-choice">
                     <input
@@ -162,70 +204,89 @@ export function SettingsPage({
                   </label>
                   <p>{t.privateNote}</p>
                   <p>
-                    {en
-                      ? "Email and birth date always stay private. Your chosen profile photo and cover are public."
-                      : "El correo y la fecha de nacimiento siempre son privados. La foto de perfil y la portada que elijas son públicas."}
+                    {message(
+                      locale,
+                      "Email and birth date always stay private. Your chosen profile photo and cover are public.",
+                      "El correo y la fecha de nacimiento siempre son privados. La foto de perfil y la portada que elijas son públicas.",
+                    )}
                   </p>
                   <CookieSettingsLink locale={locale} />
                   <Link href="/legal/privacidad">
-                    {en ? "Read privacy policy" : "Leer política de privacidad"}
+                    {message(
+                      locale,
+                      "Read privacy policy",
+                      "Leer política de privacidad",
+                    )}
                   </Link>
                 </>
               )}
               {tab === "appearance" && (
                 <>
-                  <h2>{en ? "Make it comfortable" : "Ponlo a tu gusto"}</h2>
+                  <h2>
+                    {message(locale, "Make it comfortable", "Ponlo a tu gusto")}
+                  </h2>
                   <p>
-                    {en
-                      ? "Preferences are saved only if you allow optional functional storage."
-                      : "Las preferencias solo se guardan si permites almacenamiento funcional opcional."}
+                    {message(
+                      locale,
+                      "Preferences are saved only if you allow optional functional storage.",
+                      "Las preferencias solo se guardan si permites almacenamiento funcional opcional.",
+                    )}
                   </p>
                   <div className="form-stack">
                     <label>
-                      {en ? "Theme" : "Tema"}
-                      <select
+                      {message(locale, "Theme", "Tema")}
+                      <SelectField
+                        aria-label={message(locale, "Theme", "Tema")}
                         value={selectedTheme}
-                        onChange={(e) => {
-                          const value = e.target.value as "light" | "dark";
+                        onValueChange={(selected) => {
+                          const value = selected as "light" | "dark";
                           setTheme(value);
                           changeGlobalTheme(value);
                           document.documentElement.dataset.theme = value;
                           savePreference("buzzup-theme", value);
                         }}
                       >
-                        <option value="light">{en ? "Light" : "Claro"}</option>
-                        <option value="dark">{en ? "Dark" : "Oscuro"}</option>
-                      </select>
+                        <option value="light">
+                          {message(locale, "Light", "Claro")}
+                        </option>
+                        <option value="dark">
+                          {message(locale, "Dark", "Oscuro")}
+                        </option>
+                      </SelectField>
                     </label>
                     <label>
-                      {en ? "Language" : "Idioma"}
-                      <select
+                      {message(locale, "Language", "Idioma")}
+                      <SelectField
+                        aria-label={message(locale, "Language", "Idioma")}
                         value={locale}
-                        onChange={(e) => {
-                          const value = e.target.value as Locale;
+                        onValueChange={(selected) => {
+                          const value = selected as Locale;
                           setLocale(value);
                           document.documentElement.lang = value;
                           savePreference("buzzup-locale", value);
                         }}
                       >
-                        <option value="es">Español</option>
-                        <option value="en">English</option>
-                      </select>
+                        {locales.map((l) => (
+                          <option key={l.code} value={l.code} lang={l.code}>
+                            {l.name}
+                          </option>
+                        ))}
+                      </SelectField>
                     </label>
                     <label>
                       {t.feedView}
-                      <select
+                      <SelectField
+                        aria-label={t.feedView}
                         value={selectedDensity}
-                        onChange={(e) => {
-                          const value = e.target.value as
-                            "compact" | "comfortable";
+                        onValueChange={(selected) => {
+                          const value = selected as "compact" | "comfortable";
                           setDensity(value);
                           savePreference("buzzup-density", value);
                         }}
                       >
                         <option value="comfortable">{t.comfortable}</option>
                         <option value="compact">{t.compact}</option>
-                      </select>
+                      </SelectField>
                     </label>
                   </div>
                   <CookieSettingsLink locale={locale} />
@@ -233,7 +294,14 @@ export function SettingsPage({
               )}
               {tab === "account" && (
                 <>
-                  <h2>{en ? "Security and access" : "Seguridad y acceso"}</h2>
+                  <h2>
+                    {message(
+                      locale,
+                      "Security and access",
+                      "Seguridad y acceso",
+                    )}
+                  </h2>
+                  <SecurityPanel locale={locale} accountId={me.id} />
                   <div className="settings-identity">
                     <Avatar name={me.username} src={me.avatarUrl} />
                     <div>
@@ -245,22 +313,32 @@ export function SettingsPage({
                     className="button button-outline"
                     href="/recover-password"
                   >
-                    {en ? "Change my password" : "Cambiar mi contraseña"}
+                    {message(
+                      locale,
+                      "Change my password",
+                      "Cambiar mi contraseña",
+                    )}
                   </Link>
                   <p>
-                    {en
-                      ? "Use a recovery link to choose a new password. Previous sessions are revoked after the change."
-                      : "Usa un enlace de recuperación para elegir una nueva contraseña. El cambio invalida las sesiones anteriores."}
+                    {message(
+                      locale,
+                      "Use a recovery link to choose a new password. Previous sessions are revoked after the change.",
+                      "Usa un enlace de recuperación para elegir una nueva contraseña. El cambio invalida las sesiones anteriores.",
+                    )}
                   </p>
                   <a href="mailto:davidrivera0712@gmail.com?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta%20BuzzUp">
-                    {en
-                      ? "Request account deletion"
-                      : "Solicitar eliminación de cuenta"}
+                    {message(
+                      locale,
+                      "Request account deletion",
+                      "Solicitar eliminación de cuenta",
+                    )}
                   </a>
                   <p>
-                    {en
-                      ? "Deletion requests are reviewed by the operator; this link does not erase your account automatically."
-                      : "El responsable revisa las solicitudes; este enlace no elimina automáticamente tu cuenta."}
+                    {message(
+                      locale,
+                      "Deletion requests are reviewed by the operator; this link does not erase your account automatically.",
+                      "El responsable revisa las solicitudes; este enlace no elimina automáticamente tu cuenta.",
+                    )}
                   </p>
                   <button
                     className="button button-outline"
@@ -276,10 +354,20 @@ export function SettingsPage({
               )}
               {tab === "agreements" && (
                 <>
-                  <h2>{en ? "Your agreements" : "Tus acuerdos"}</h2>
+                  <h2>{message(locale, "Your agreements", "Tus acuerdos")}</h2>
                   <Link href="/legal">
-                    {en ? "Open legal center" : "Abrir centro legal"}
+                    {message(locale, "Open legal center", "Abrir centro legal")}
                   </Link>
+                  {!me.needsAgreements && (
+                    <p className="agreement-saved-status" role="status">
+                      <Check size={18} />
+                      {message(
+                        locale,
+                        "Legal agreements saved",
+                        "Acuerdos legales guardados",
+                      )}
+                    </p>
+                  )}
                   {me.needsAgreements && (
                     <AgreementReview
                       locale={locale}
@@ -292,6 +380,22 @@ export function SettingsPage({
                   {receipts?.map((r, i) => (
                     <div className="agreement-receipt" key={r.contentHash + i}>
                       <strong>{r.version}</strong>
+                      <ul className="saved-agreement-list">
+                        {requiredDocuments.map(
+                          (d, j) =>
+                            [
+                              r.terms,
+                              r.privacyRead,
+                              r.dataAuthorization,
+                              r.community,
+                            ][j] && (
+                              <li key={d.field}>
+                                <Check size={15} aria-hidden="true" />
+                                <span>{message(locale, d.en, d.es)}</span>
+                              </li>
+                            ),
+                        )}
+                      </ul>
                       <time>
                         {new Intl.DateTimeFormat(locale, {
                           dateStyle: "medium",
@@ -299,8 +403,8 @@ export function SettingsPage({
                         }).format(new Date(r.acceptedAt))}
                       </time>
                       <small>
-                        {en ? "Language" : "Idioma"}: {r.locale} · SHA-256:{" "}
-                        {r.contentHash.slice(0, 16)}…
+                        {message(locale, "Language", "Idioma")}: {r.locale} ·
+                        SHA-256: {r.contentHash.slice(0, 16)}…
                       </small>
                     </div>
                   ))}

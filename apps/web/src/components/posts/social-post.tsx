@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useState } from "react";
 import { api, type Post, type Account, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
@@ -87,10 +89,10 @@ export function SocialPost({
     const url = `${location.origin}/post/${p.id}`;
     try {
       await navigator.clipboard.writeText(url);
-      setError(locale === "es" ? "Enlace copiado" : "Link copied");
+      setError(message(locale, "Link copied", "Enlace copiado"));
     } catch {
       setError(
-        (locale === "es" ? "Copia este enlace: " : "Copy this link: ") + url,
+        message(locale, "Copy this link: ", "Copia este enlace: ") + url,
       );
     }
   }

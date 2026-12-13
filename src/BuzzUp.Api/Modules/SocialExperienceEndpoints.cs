@@ -24,7 +24,8 @@ internal static class SocialExperienceEndpoints
   api.MapPost("/media/uploads",async(HttpRequest request,ClaimsPrincipal u,MediaService media,CancellationToken ct)=>{
    if(!request.HasFormContentType)throw new RuleViolation("media_invalid");var form=await request.ReadFormAsync(ct);if(form.Files.Count!=1)throw new RuleViolation("media_invalid");
    if(!Enum.TryParse<MediaPurpose>(form["purpose"],true,out var purpose)||!Enum.IsDefined(purpose))throw new RuleViolation("media_invalid");
-   await using var content=form.Files[0].OpenReadStream();return Results.Ok(await media.UploadAsync(Actor(u),purpose,form["alt"].ToString(),content,ct));
+   MediaCrop? crop=null;if(form.ContainsKey("crop")){if(form["crop"].ToString().Length>512)throw new RuleViolation("crop_invalid");try{crop=System.Text.Json.JsonSerializer.Deserialize<MediaCrop>(form["crop"].ToString(),new System.Text.Json.JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new RuleViolation("crop_invalid");}catch(System.Text.Json.JsonException){throw new RuleViolation("crop_invalid");}}
+   await using var content=form.Files[0].OpenReadStream();return Results.Ok(await media.UploadAsync(Actor(u),purpose,form["alt"].ToString(),content,ct,crop));
   }).RequireAuthorization().RequireRateLimiting("uploads").AddEndpointFilter<LegalAgreementFilter>();
   api.MapGet("/media/{id:guid}",async(Guid id,bool? download,ClaimsPrincipal u,MediaService media,CancellationToken ct)=>{var file=await media.OpenAsync(id,Viewer(u),download??false,false,ct);return Results.File(file.Content,file.MimeType,download==true?file.FileName:null,enableRangeProcessing:true);});
   api.MapGet("/media/{id:guid}/poster",async(Guid id,ClaimsPrincipal u,MediaService media,CancellationToken ct)=>{var file=await media.OpenAsync(id,Viewer(u),false,true,ct);return Results.File(file.Content,file.MimeType,enableRangeProcessing:true);});

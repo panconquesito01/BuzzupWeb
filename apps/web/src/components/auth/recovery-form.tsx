@@ -1,11 +1,13 @@
 "use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import { ArrowUpRight, Mail, Check } from "lucide-react";
-import { api, type Locale } from "@/lib/api";
+import { api } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
 import { accountCopy } from "./account-copy";
-export function RecoveryForm({ locale }: { locale: Locale }) {
+export function RecoveryForm() {
+  const { locale } = useSitePreferences();
   const t = accountCopy(locale),
     common = copy(locale);
   const [busy, setBusy] = useState(false);

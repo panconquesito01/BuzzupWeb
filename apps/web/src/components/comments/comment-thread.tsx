@@ -1,5 +1,9 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import {
   api,
@@ -30,6 +34,29 @@ export function CommentThread({
   onRefreshReady: (refresh: (() => Promise<unknown>) | null) => void;
 }) {
   const viewer = me?.id ?? "guest";
+  const search = useSearchParams(),
+    rawLinked = search.get("comment"),
+    linkedId =
+      rawLinked && /^[0-9a-f-]{36}$/i.test(rawLinked) ? rawLinked : null,
+    focused = useRef<string | null>(null);
+  const { data: linked, error: linkedError } = useSWR(
+    linkedId ? ["linked-comment", postId, linkedId, viewer] : null,
+    () => api<Comment>(`/comments/${linkedId}?postId=${postId}`),
+    { shouldRetryOnError: false },
+  );
+  useEffect(() => {
+    if (linked && focused.current !== linked.id) {
+      requestAnimationFrame(() => {
+        const element = document.getElementById(`comment-${linked.id}`);
+        if (element) {
+          element.dataset.linked = "true";
+          element.scrollIntoView({ block: "center" });
+          element.focus({ preventScroll: true });
+          focused.current = linked.id;
+        }
+      });
+    }
+  }, [linked]);
   const { data, error, isLoading, isValidating, size, setSize, mutate } =
     useSWRInfinite<CommentPage>(
       (page, previous) =>
@@ -59,7 +86,10 @@ export function CommentThread({
   const locks = useRef(new Set<string>());
   const items = [
     ...new Map(
-      (data?.flatMap((p) => p.items) ?? []).map((c) => [c.id, c]),
+      [
+        ...(data?.flatMap((p) => p.items) ?? []),
+        ...(linked ? [linked] : []),
+      ].map((c) => [c.id, c]),
     ).values(),
   ];
   const ids = new Set(items.map((c) => c.id));
@@ -92,6 +122,7 @@ export function CommentThread({
         comment={c}
         me={me}
         postOwner={postOwner}
+        postId={postId}
         locale={locale}
         pending={pending.includes(c.id)}
         onReply={(c) => {
@@ -117,9 +148,11 @@ export function CommentThread({
         onRemove={(c) => {
           if (
             confirm(
-              locale === "es"
-                ? "¿Eliminar este comentario? El hilo se conservará sin su texto."
-                : "Delete this comment? The thread will remain without its text.",
+              message(
+                locale,
+                "Delete this comment? The thread will remain without its text.",
+                "¿Eliminar este comentario? El hilo se conservará sin su texto.",
+              ),
             )
           )
             void action(c, () =>
@@ -133,7 +166,12 @@ export function CommentThread({
   }
   return (
     <section className="comment-thread" aria-busy={isLoading}>
-      <h3>{locale === "es" ? "Comentarios" : "Comments"}</h3>
+      <h3>{message(locale, "Comments", "Comentarios")}</h3>
+      {linkedError && (
+        <p className="form-error" role="alert">
+          {errorText(linkedError, locale)}
+        </p>
+      )}
       {isLoading && <p role="status">{copy(locale).loading}…</p>}
       {error ? (
         <div className="form-stack">
@@ -161,7 +199,7 @@ export function CommentThread({
           disabled={isValidating}
           onClick={() => void setSize(size + 1).catch(() => {})}
         >
-          {locale === "es" ? "Ver más comentarios" : "Load more comments"}
+          {message(locale, "Load more comments", "Ver más comentarios")}
         </button>
       )}
     </section>

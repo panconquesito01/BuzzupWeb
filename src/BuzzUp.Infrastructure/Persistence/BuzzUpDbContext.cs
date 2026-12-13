@@ -9,7 +9,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BuzzUp.Infrastructure.Persistence;
 
-public sealed class Account : IdentityUser<Guid> { public bool AcceptedTerms { get; set; } }
+public sealed class Account : IdentityUser<Guid> { public bool AcceptedTerms { get; set; }
+ public DateTimeOffset? CreatedAt{get;set;} public DateTimeOffset? UpdatedAt{get;set;} public DateTimeOffset? LastLoginAt{get;set;}
+ public string Status{get;set;}="active";public string Role{get;set;}="member";public bool EmailNotifications{get;set;}=true;public bool InAppNotifications{get;set;}=true; }
 public sealed class OutboxEntry
 {
     public Guid Id { get; set; } = Guid.CreateVersion7();
@@ -26,6 +28,7 @@ public sealed class BuzzUpDbContext(DbContextOptions<BuzzUpDbContext> options)
     : IdentityDbContext<Account, IdentityRole<Guid>, Guid>(options)
 {
     public DbSet<MemberProfile> Profiles => Set<MemberProfile>();
+    public DbSet<BuzzUp.Domain.Discovery.PostTag> PostTags => Set<BuzzUp.Domain.Discovery.PostTag>();
     public DbSet<Post> Posts => Set<Post>();
     public DbSet<Reply> Replies => Set<Reply>();
     public DbSet<PostLike> Likes => Set<PostLike>();
@@ -42,18 +45,32 @@ public sealed class BuzzUpDbContext(DbContextOptions<BuzzUpDbContext> options)
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+        b.Entity<BuzzUp.Domain.Discovery.PostTag>(e=>{e.HasKey(x=>new{x.PostId,x.Tag});e.Property(x=>x.Tag).HasMaxLength(50);e.HasIndex(x=>x.Tag);e.HasOne<Post>().WithMany().HasForeignKey(x=>x.PostId).OnDelete(DeleteBehavior.Cascade);});
+        b.Entity<Post>().Property(x=>x.GifId).HasMaxLength(100);
+        b.Entity<IdentityUserToken<Guid>>().Property(x=>x.Name).HasColumnType("text").Metadata.SetMaxLength(null);
+        b.Entity<IdentityUserToken<Guid>>().Property(x=>x.LoginProvider).HasColumnType("text").Metadata.SetMaxLength(null);
+        b.Entity<IdentityUserLogin<Guid>>().Property(x=>x.LoginProvider).HasColumnType("text").Metadata.SetMaxLength(null);
+        b.Entity<IdentityUserLogin<Guid>>().Property(x=>x.ProviderKey).HasColumnType("text").Metadata.SetMaxLength(null);
+        b.Entity<Account>().Property(x=>x.PhoneNumber).HasColumnType("text").Metadata.SetMaxLength(null);
+        b.Entity<Account>().Property(a=>a.Status).HasMaxLength(20).HasDefaultValue("active");
+        b.Entity<Account>().Property(a=>a.Role).HasMaxLength(20).HasDefaultValue("member");
+        b.Entity<Account>().Property(a=>a.EmailNotifications).HasDefaultValue(true);
+        b.Entity<Account>().Property(a=>a.InAppNotifications).HasDefaultValue(true);
         b.Entity<Account>().HasIndex(x => x.NormalizedEmail).IsUnique();
         b.Entity<MemberProfile>(e =>
         {
             e.ToTable("Profiles"); e.HasKey(x => x.Id); e.HasIndex(x => x.Username).IsUnique();
             e.Property(x => x.Username).HasMaxLength(24); e.Property(x => x.FirstName).HasMaxLength(240);
             e.Property(x => x.LastName).HasMaxLength(240); e.Property(x => x.Bio).HasMaxLength(1120);
+            e.Property(x=>x.Revision).IsConcurrencyToken();e.Property(x=>x.PreferredLocale).HasDefaultValue("es");
+            foreach(var property in new[]{"Gender","Pronouns","Country","City","Website","SecondaryPhone","PreferredLocale"})e.Property<string>(property).HasMaxLength(property=="Website"?300:80);
+            e.Property(x=>x.Interests).HasColumnType("text[]");
             e.Ignore(x => x.DisplayName); e.HasOne<Account>().WithOne().HasForeignKey<MemberProfile>(x => x.Id);
         });
         b.Entity<Post>(e =>
         {
             e.HasKey(x => x.Id); e.HasIndex(x => new { x.AuthorId, x.RequestId }).IsUnique();
-            e.HasIndex(x => new { x.CreatedAt, x.Id }); e.Property(x => x.Topic).HasMaxLength(40);
+            e.HasIndex(x => new { x.CreatedAt, x.Id }); e.Property(x => x.Topic).HasMaxLength(40);e.Property(x=>x.ProfileChange).HasMaxLength(20);
             e.HasOne<MemberProfile>().WithMany().HasForeignKey(x => x.AuthorId).OnDelete(DeleteBehavior.Restrict);
         });
         b.Entity<Reply>(e =>

@@ -9,6 +9,7 @@ export default async function Home({
   const p = await serverPreferences();
   return (
     <SocialApp
+      key={`${filters.view ?? "discover"}:${(filters.query ?? "").slice(0, 100)}`}
       initialKind={
         filters.view === "saved" || filters.view === "following"
           ? filters.view

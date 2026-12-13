@@ -28,10 +28,10 @@ public sealed class PasswordRecoveryService(UserManager<Account> users, BuzzUpDb
             var since = clock.UtcNow.AddMinutes(-1);
             if (await db.Outbox.AnyAsync(e => e.SubjectId == user.Id && e.Type == VerificationEmailDispatcher.PasswordResetEventType && e.CreatedAt > since, ct)) return;
             var token = await users.GeneratePasswordResetTokenAsync(user);
-            var url = AccountActionLinks.Create(config, "/reset-password", user.Id, token);
+            var url = AccountActionLinks.Create(config, "/reset-password", user.Id, token,request.Locale);
             var entry = new OutboxEntry { Type = VerificationEmailDispatcher.PasswordResetEventType, SubjectId = user.Id,
                 CreatedAt = clock.UtcNow, AvailableAt = clock.UtcNow,
-                Payload = JsonSerializer.Serialize(new VerificationEmail(user.Id, user.Email!, url, request.Locale == "en" ? "en" : "es", AccountEmailAction.ResetPassword)) };
+                Payload = JsonSerializer.Serialize(new VerificationEmail(user.Id, user.Email!, url, SupportedLocales.Normalize(request.Locale), AccountEmailAction.ResetPassword)) };
             eventId = entry.Id; db.Outbox.Add(entry); await db.SaveChangesAsync(ct); await transaction.CommitAsync(ct);
         }
         if (email.Value.Provider == "Local") await dispatcher.DispatchNextAsync(ct, eventId);

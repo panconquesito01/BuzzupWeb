@@ -1,11 +1,12 @@
 "use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/components/navigation/use-localized-router";
 import { useSWRConfig } from "swr";
-import type { Locale } from "@/lib/api";
 import { copy } from "@/lib/copy";
 import { AuthForm } from "@/components/auth-form";
-export function SignInPanel({ locale }: { locale: Locale }) {
+export function SignInPanel() {
+  const { locale } = useSitePreferences();
   const [mode, setMode] = useState<"login" | "register">("login");
   const router = useRouter();
   const { mutate } = useSWRConfig();

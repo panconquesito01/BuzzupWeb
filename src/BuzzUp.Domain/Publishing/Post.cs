@@ -11,6 +11,10 @@ public sealed class Post
     public Guid Id { get; private set; }
     public Guid AuthorId { get; private set; }
     public Guid RequestId { get; private set; }
+    public string ProfileChange { get; private set; } = "";
+    public void MarkProfileChange(string kind){if(kind is not("avatar" or "cover"))throw new RuleViolation("request_invalid");ProfileChange=kind;}
+    public string? GifId { get; private set; }
+    public void SetGif(string? id) { if (id is not null && (id.Length is < 1 or > 100 || !id.All(char.IsAsciiLetterOrDigit))) throw new RuleViolation("gif_invalid"); GifId = id; }
     public string Body { get; private set; } = "";
     public string Topic { get; private set; } = "general";
     public ContentCategory Category { get; private set; }
@@ -29,8 +33,8 @@ public sealed class Post
     {
         if (authorId == Guid.Empty || requestId == Guid.Empty) throw new RuleViolation("request_invalid");
         if (category != ContentCategory.General) throw new RuleViolation("restricted_content_not_enabled");
-        if (!new[] { "general", "technology", "design", "culture", "life" }.Contains(topic))
-            throw new RuleViolation("topic_invalid");
+        topic = BuzzUp.Domain.Discovery.ContentLabels.Topic(topic);
+        if (BuzzUp.Domain.Discovery.ContentLabels.Hashtags(body).Length > 20) throw new RuleViolation("hashtags_limit");
         if (!Enum.IsDefined(audience)) throw new RuleViolation("audience_invalid");
         return new() { Id = Guid.CreateVersion7(), AuthorId = authorId, RequestId = requestId,
             Body = hasMedia&&string.IsNullOrWhiteSpace(body)?"":TextRules.Required(body, 10_000, "post_body_invalid"), Topic = topic,

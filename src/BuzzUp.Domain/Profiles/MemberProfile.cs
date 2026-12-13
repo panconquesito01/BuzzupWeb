@@ -13,6 +13,27 @@ public sealed class MemberProfile
     public DateOnly BirthDate { get; private set; }
     public string Bio { get; private set; } = "";
     public bool ShowRealName { get; private set; }
+    public bool CommercialConsent {get;private set;}
+    public DateTimeOffset? CommercialConsentUpdatedAt {get;private set;}
+    public string CommercialConsentVersion {get;private set;}="";
+    public void SetCommercialConsent(bool value,string version,DateTimeOffset now){if(CommercialConsent!=value||CommercialConsentUpdatedAt is null){CommercialConsent=value;CommercialConsentVersion=version;CommercialConsentUpdatedAt=now;}}
+    public int Revision { get; private set; }
+    public DateTimeOffset? UpdatedAt { get; private set; }
+    public string Gender { get; private set; } = "";
+    public string Pronouns { get; private set; } = "";
+    public string Country { get; private set; } = "";
+    public string City { get; private set; } = "";
+    public string Website { get; private set; } = "";
+    public string SecondaryPhone { get; private set; } = "";
+    public string PreferredLocale { get; private set; } = "es";
+    public string[] Interests { get; private set; } = [];
+    public bool ShowGender { get; private set; }
+    public bool ShowPronouns { get; private set; }
+    public bool ShowLocation { get; private set; }
+    public bool ShowWebsite { get; private set; }
+    public bool ShowInterests { get; private set; }
+    public void Touch(DateTimeOffset now){UpdatedAt=now;Revision++;}
+    public void SetDetails(ProfileDetails input){var d=input.Validated();Gender=d.Gender;Pronouns=d.Pronouns;Country=d.Country;City=d.City;Website=d.Website;SecondaryPhone=d.SecondaryPhone;PreferredLocale=d.Locale;Interests=d.Interests??[];ShowGender=d.ShowGender;ShowPronouns=d.ShowPronouns;ShowLocation=d.ShowLocation;ShowWebsite=d.ShowWebsite;ShowInterests=d.ShowInterests;}
     public Guid? AvatarId { get; private set; }
     public Guid? CoverId { get; private set; }
     public void SetPictures(Guid? avatar, Guid? cover) { AvatarId=avatar; CoverId=cover; }
@@ -29,7 +50,7 @@ public sealed class MemberProfile
         if (birthDate > DateOnly.FromDateTime(now.UtcDateTime).AddYears(-18) || birthDate.Year < 1900)
             throw new RuleViolation("adult_account_required");
         return new() { Id = id, Username = username, FirstName = TextRules.Required(firstName, 60, "name_invalid"),
-            LastName = TextRules.Required(lastName, 60, "name_invalid"), BirthDate = birthDate, JoinedAt = now };
+            LastName = TextRules.Required(lastName, 60, "name_invalid"), BirthDate = birthDate, JoinedAt = now,UpdatedAt=now };
     }
 
     public string DisplayName => ShowRealName ? $"{FirstName} {LastName}" : Username;

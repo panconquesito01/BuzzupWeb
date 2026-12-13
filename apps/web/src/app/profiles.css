@@ -373,3 +373,89 @@
     margin: 26px 0 20px;
   }
 }
+
+.profile-heading-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.profile-heading-actions .share-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.profile-header {
+  overflow: visible;
+}
+.profile-cover {
+  border-radius: 24px 24px 0 0;
+}
+.profile-heading-actions .share-options {
+  top: calc(100% + 8px);
+  bottom: auto;
+  right: 0;
+  left: auto;
+  max-width: calc(100vw - 36px);
+}
+.profile-agreement-status,
+.agreement-saved-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--soft);
+}
+.profile-agreement-status svg,
+.agreement-saved-status svg,
+.saved-agreement-list svg {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.profile-agreement-status a {
+  margin-left: auto;
+  color: var(--blue);
+}
+.saved-agreement-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.saved-agreement-list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+@media (max-width: 650px) {
+  .profile-heading-row {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .profile-heading-actions {
+    margin-left: auto;
+  }
+}
+
+.profile-heading-actions .share-menu {
+  position: static;
+}
+.profile-heading-actions:has(.share-menu[open]) {
+  z-index: 14;
+}

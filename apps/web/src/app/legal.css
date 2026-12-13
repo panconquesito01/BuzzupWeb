@@ -281,3 +281,8 @@ body:has(.cookie-panel) {
     padding-bottom: 320px;
   }
 }
+
+/* Defer the banner while a focus-trapped dialog is open; no optional consent is implied. */
+body:has(.dialog-content) .cookie-panel {
+  visibility: hidden;
+}

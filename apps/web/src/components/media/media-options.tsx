@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useEffect, useRef, useState } from "react";
 import {
   MoreHorizontal,
@@ -19,8 +21,7 @@ export function MediaOptions({
   download: boolean;
   permalink?: string;
 }) {
-  const en = locale === "en",
-    ref = useRef<HTMLDetailsElement>(null);
+  const ref = useRef<HTMLDetailsElement>(null);
   const [open, setOpen] = useState(false),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
@@ -54,9 +55,11 @@ export function MediaOptions({
       setOpen(false);
     } catch {
       setNotice(
-        en
-          ? "Download unavailable. The author may have changed permission."
-          : "La descarga no está disponible. El autor puede haber cambiado el permiso.",
+        message(
+          locale,
+          "Download unavailable. The author may have changed permission.",
+          "La descarga no está disponible. El autor puede haber cambiado el permiso.",
+        ),
       );
     } finally {
       setBusy(false);
@@ -66,18 +69,20 @@ export function MediaOptions({
     const url = new URL(permalink ?? media.url, location.origin).href;
     try {
       await navigator.clipboard.writeText(url);
-      setNotice(en ? "Link copied." : "Enlace copiado.");
+      setNotice(message(locale, "Link copied.", "Enlace copiado."));
       setOpen(false);
     } catch {
-      setNotice((en ? "Copy this link: " : "Copia este enlace: ") + url);
+      setNotice(
+        message(locale, "Copy this link: ", "Copia este enlace: ") + url,
+      );
     }
   }
   return (
     <div className="media-options-wrap">
       <details className="media-options" ref={ref} open={open}>
         <summary
-          aria-label={en ? "Media options" : "Opciones del archivo"}
-          title={en ? "More options" : "Más opciones"}
+          aria-label={message(locale, "Media options", "Opciones del archivo")}
+          title={message(locale, "More options", "Más opciones")}
           onClick={(event) => {
             event.preventDefault();
             setOpen(!open);
@@ -89,12 +94,12 @@ export function MediaOptions({
           {download && (
             <button type="button" disabled={busy} onClick={() => void save()}>
               <Download size={17} />
-              {en ? "Download file" : "Descargar archivo"}
+              {message(locale, "Download file", "Descargar archivo")}
             </button>
           )}
           <button type="button" onClick={() => void copy()}>
             <LinkIcon size={17} />
-            {en ? "Copy link" : "Copiar enlace"}
+            {message(locale, "Copy link", "Copiar enlace")}
           </button>
           <a
             href={media.url}
@@ -103,7 +108,7 @@ export function MediaOptions({
             onClick={() => setOpen(false)}
           >
             <ExternalLink size={17} />
-            {en ? "Open file" : "Abrir archivo"}
+            {message(locale, "Open file", "Abrir archivo")}
           </a>
         </div>
       </details>

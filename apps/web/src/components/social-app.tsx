@@ -1,6 +1,10 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { navigationHref } from "@/lib/i18n/navigation";
+import { message } from "@/lib/i18n/messages";
+
+import { useRouter } from "@/components/navigation/use-localized-router";
 import { PrimaryNavigation } from "./navigation/primary-navigation";
+import { LanguageSelector } from "@/components/navigation/language-selector";
 import { useSitePreferences } from "./navigation/site-preferences";
 import { useEffect, useState, type CSSProperties } from "react";
 import useSWR, { useSWRConfig } from "swr";
@@ -11,7 +15,6 @@ import {
   Bookmark,
   Compass,
   Feather,
-  Globe2,
   Moon,
   Plus,
   Search,
@@ -26,7 +29,7 @@ import {
   ArrowUp,
   MessageCircle,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import Image from "next/image";
 import {
   api,
@@ -41,7 +44,8 @@ import { savePreference } from "@/lib/cookie-preferences";
 import { CookieSettingsLink } from "./privacy/cookie-preferences";
 import { AgreementReview } from "./legal/agreement-review";
 import { copy, errorText } from "@/lib/copy";
-import { topics } from "@/lib/catalog";
+import { PeopleResults } from "./discovery/people-results";
+import { DiscoveryPanel } from "./discovery/discovery-panel";
 import { Avatar, Brand, Sheet } from "./ui";
 import { PostCard } from "./post-card";
 import { AuthForm } from "./auth-form";
@@ -67,10 +71,18 @@ export function SocialApp({
   initialKind?: Kind;
   initialQuery?: string;
 }) {
-  const { locale, theme, setLocale, setTheme } = useSitePreferences();
+  const { locale, theme, setTheme } = useSitePreferences();
   const t = copy(locale);
   const router = useRouter();
   function openOwnProfile() {
+    if (accountLoading) {
+      setToast(t.loading);
+      return;
+    }
+    if (accountError) {
+      setToast(errorText(accountError, locale));
+      return;
+    }
     if (me) router.push(`/u/${me.username}`);
     else setAuth("login");
   }
@@ -171,11 +183,6 @@ export function SocialApp({
     return () => window.removeEventListener("popstate", handle);
   }, []);
 
-  function toggleLocale() {
-    const next = locale === "es" ? "en" : "es";
-    setLocale(next);
-    savePreference("buzzup-locale", next);
-  }
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
@@ -331,7 +338,11 @@ export function SocialApp({
   }
   function openPost(id: string) {
     if (postId === id && dialog.open && dialog.panel.type === "post") return;
-    window.history.pushState({ buzzupPost: true }, "", `/post/${id}`);
+    window.history.pushState(
+      { buzzupPost: true },
+      "",
+      navigationHref(`/post/${id}`, locale),
+    );
     setPostId(id);
     setDialog({ open: true, panel: { type: "post", id } });
   }
@@ -339,7 +350,7 @@ export function SocialApp({
     setPostId(null);
     setDialog((current) => ({ ...current, open: false }));
     if (window.history.state?.buzzupPost) window.history.back();
-    else window.history.replaceState(null, "", "/");
+    else window.history.replaceState(null, "", navigationHref("/", locale));
   }
   function show(panel: Panel) {
     setDialog({ open: true, panel });
@@ -454,14 +465,8 @@ export function SocialApp({
             >
               <Search size={18} />
             </button>
-            <button
-              className="language-button"
-              onClick={toggleLocale}
-              aria-label={t.language}
-            >
-              <Globe2 size={16} />
-              {locale.toUpperCase()}
-            </button>
+            <LanguageSelector />
+
             <button
               className="icon-button"
               onClick={toggleTheme}
@@ -581,17 +586,38 @@ export function SocialApp({
               <RotateCw size={17} />
             </button>
           </div>
+          <details className="mobile-discovery">
+            <summary>
+              {message(
+                locale,
+                "Explore categories and trends",
+                "Explorar categorías y tendencias",
+              )}
+            </summary>
+            <DiscoveryPanel
+              locale={locale}
+              onCategory={(value) => {
+                setKind("discover");
+                setTopic(value);
+                setQuery("");
+                setDebounced("");
+              }}
+            />
+          </details>
+          <PeopleResults query={debounced} locale={locale} viewer={identity} />
           <div className="topic-filters" aria-label={t.topics}>
-            {topics.slice(0, 5).map((k) => (
-              <button
-                key={k}
-                aria-pressed={topic === k}
-                className={topic === k ? "selected" : ""}
-                onClick={() => setTopic(k)}
-              >
-                {t[k]}
-              </button>
-            ))}
+            {["all", ...new Set([topic !== "all" ? topic : "general"])].map(
+              (k) => (
+                <button
+                  key={k}
+                  className={topic === k ? "selected" : ""}
+                  aria-pressed={topic === k}
+                  onClick={() => setTopic(k)}
+                >
+                  {k === "all" ? t.all : (t[k as keyof typeof t] ?? k)}
+                </button>
+              ),
+            )}
           </div>
           <button
             className="composer-prompt"
@@ -617,15 +643,17 @@ export function SocialApp({
           {me?.needsAgreements && (
             <div className="session-notice">
               <p>
-                {locale === "es"
-                  ? "Revisa los acuerdos antes de publicar o interactuar."
-                  : "Review the agreements before posting or interacting."}
+                {message(
+                  locale,
+                  "Review the agreements before posting or interacting.",
+                  "Revisa los acuerdos antes de publicar o interactuar.",
+                )}
               </p>
               <button
                 className="button button-outline"
                 onClick={() => show({ type: "legal" })}
               >
-                {locale === "es" ? "Revisar acuerdos" : "Review agreements"}
+                {message(locale, "Review agreements", "Revisar acuerdos")}
               </button>
             </div>
           )}
@@ -757,7 +785,7 @@ export function SocialApp({
             />
             <p>{t.localBody}</p>
             <Link href="/ayuda" className="help-link">
-              {locale === "es" ? "Cómo usar BuzzUp" : "How to use BuzzUp"}
+              {message(locale, "How to use BuzzUp", "Cómo usar BuzzUp")}
             </Link>
             <button
               className="button button-outline"
@@ -788,8 +816,10 @@ export function SocialApp({
                     height="62"
                     alt=""
                   />
-                  <span className="orbit-bubble">hola.</span>
-                  <span className="orbit-bubble">hello.</span>
+                  <span className="orbit-bubble">
+                    {message(locale, "hello.", "hola.")}
+                  </span>
+                  <span className="orbit-bubble">BuzzUp</span>
                 </div>
                 <h2>{t.join}</h2>
                 <p>{t.joinBody}</p>
@@ -802,48 +832,15 @@ export function SocialApp({
                 </button>
               </section>
             )}
-            <section className="rail-section">
-              <div className="section-heading">
-                <h2>{t.topics}</h2>
-                <Compass size={17} />
-              </div>
-              <div className="topic-list">
-                {topics.slice(1, 5).map((k, i) => (
-                  <button
-                    key={k}
-                    onClick={() => {
-                      setKind("discover");
-                      setTopic(k);
-                      setQuery("");
-                      setDebounced("");
-                    }}
-                  >
-                    <span className={`topic-icon topic-${i}`}>
-                      {["⌘", "✳", "◒", "↟"][i]}
-                    </span>
-                    <span>
-                      <strong>{t[k]}</strong>
-                      <small>
-                        {locale === "es"
-                          ? [
-                              "Ideas que cambian cosas",
-                              "Otra forma de mirar",
-                              "Historias para compartir",
-                              "Lo extraordinario en lo cotidiano",
-                            ][i]
-                          : [
-                              "Ideas that change things",
-                              "A different way of seeing",
-                              "Stories worth sharing",
-                              "Everyday discoveries",
-                            ][i]}
-                      </small>
-                    </span>
-                    <ArrowUpRight size={15} />
-                  </button>
-                ))}
-              </div>
-            </section>
+            <DiscoveryPanel
+              locale={locale}
+              onCategory={(value) => {
+                setKind("discover");
+                setTopic(value);
+                setQuery("");
+                setDebounced("");
+              }}
+            />
             {!!people?.length && (
               <section className="rail-section">
                 <div className="section-heading">
@@ -852,9 +849,20 @@ export function SocialApp({
                 </div>
                 {people.slice(0, 3).map((p) => (
                   <div className="suggestion" key={p.id}>
-                    <Avatar name={p.username} size="small" />
+                    <Link
+                      href={`/u/${p.username}`}
+                      aria-label={`@${p.username}`}
+                    >
+                      <Avatar
+                        name={p.username}
+                        src={p.avatarUrl}
+                        size="small"
+                      />
+                    </Link>
                     <div>
-                      <strong>{p.displayName}</strong>
+                      <Link href={`/u/${p.username}`}>
+                        <strong>{p.displayName}</strong>
+                      </Link>
                       <span>@{p.username}</span>
                     </div>
                     <button
@@ -886,10 +894,10 @@ export function SocialApp({
               </div>
             </section>
             <div className="rail-footer">
-              <Link href="/ayuda">{locale === "es" ? "Ayuda" : "Help"}</Link>
+              <Link href="/ayuda">{message(locale, "Help", "Ayuda")}</Link>
               <Link href="/normas">{t.norms}</Link>
               <Link href="/legal">
-                {locale === "es" ? "Centro legal" : "Legal center"}
+                {message(locale, "Legal center", "Centro legal")}
               </Link>
               <CookieSettingsLink locale={locale} />
               <span>© {new Date().getFullYear()} BuzzUp</span>
@@ -914,13 +922,19 @@ export function SocialApp({
         }}
         title={
           panel.type === "legal"
-            ? locale === "es"
-              ? "Revisa tus acuerdos"
-              : "Review your agreements"
+            ? message(locale, "Review your agreements", "Revisa tus acuerdos")
             : panelTitle
         }
         wide={panel.type === "post"}
-        layout={panel.type === "post" ? "media" : "default"}
+        layout={
+          panel.type === "post"
+            ? "media"
+            : panel.type === "compose"
+              ? "compose"
+              : panel.type === "settings"
+                ? "profile"
+                : "default"
+        }
         description={panelDescription}
       >
         {panel.type === "search" && (
@@ -945,7 +959,7 @@ export function SocialApp({
             </label>
             <button className="button button-ink" type="submit">
               <Search size={17} />
-              {locale === "es" ? "Ver resultados" : "View results"}
+              {message(locale, "View results", "Ver resultados")}
             </button>
           </form>
         )}

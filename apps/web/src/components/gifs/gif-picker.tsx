@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
@@ -16,7 +18,6 @@ export function GifPicker({
   disabled: boolean;
   onSelect: (id: string) => void;
 }) {
-  const en = locale === "en";
   const [open, setOpen] = useState(false),
     [query, setQuery] = useState(""),
     [page, setPage] = useState(0),
@@ -45,7 +46,7 @@ export function GifPicker({
   const term = query.trim(),
     key = `${locale}:${term}:${page}:${retry}`;
   useEffect(() => {
-    if (!open || !config?.enabled) return;
+    if (!open || !config?.enabled || !term) return;
     const controller = new AbortController();
     const timer = setTimeout(
       async () => {
@@ -86,15 +87,15 @@ export function GifPicker({
       controller.abort();
     };
   }, [config, key, locale, open, page, term]);
-  const loading = !!config?.enabled && result.key !== key;
+  const loading = !!term && !!config?.enabled && result.key !== key;
   return (
     <Dialog.Root open={open} onOpenChange={changeOpen} modal={false}>
       <Dialog.Trigger asChild>
         <button
           type="button"
           className="attachment-button gif-button"
-          aria-label={en ? "Search GIFs" : "Buscar GIF"}
-          title={en ? "Search GIFs" : "Buscar GIF"}
+          aria-label={message(locale, "Search GIFs", "Buscar GIF")}
+          title={message(locale, "Search GIFs", "Buscar GIF")}
           disabled={disabled}
         >
           <span aria-hidden="true">GIF</span>
@@ -106,18 +107,26 @@ export function GifPicker({
           onEscapeKeyDown={(event) => event.stopPropagation()}
         >
           <div className="gif-picker-heading">
-            <Dialog.Title>{en ? "Find a GIF" : "Busca un GIF"}</Dialog.Title>
+            <Dialog.Title>
+              {message(locale, "Find a GIF", "Busca un GIF")}
+            </Dialog.Title>
             <Dialog.Close
               className="icon-button"
-              aria-label={en ? "Close GIF search" : "Cerrar búsqueda de GIF"}
+              aria-label={message(
+                locale,
+                "Close GIF search",
+                "Cerrar búsqueda de GIF",
+              )}
             >
               <X size={18} />
             </Dialog.Close>
           </div>
           <Dialog.Description>
-            {en
-              ? "Search and media load directly from GIPHY."
-              : "La búsqueda y los archivos se cargan desde GIPHY."}
+            {message(
+              locale,
+              "Search and media load directly from GIPHY.",
+              "La búsqueda y los archivos se cargan desde GIPHY.",
+            )}
           </Dialog.Description>
           <label className="gif-search">
             <Search size={17} />
@@ -126,10 +135,12 @@ export function GifPicker({
               value={query}
               maxLength={50}
               disabled={!config?.enabled}
-              aria-label={en ? "Search GIFs" : "Buscar GIF"}
-              placeholder={
-                en ? "Happy, applause, thanks…" : "Feliz, aplausos, gracias…"
-              }
+              aria-label={message(locale, "Search GIFs", "Buscar GIF")}
+              placeholder={message(
+                locale,
+                "Happy, applause, thanks…",
+                "Feliz, aplausos, gracias…",
+              )}
               onChange={(event) => {
                 setQuery(event.target.value);
                 setPage(0);
@@ -139,14 +150,27 @@ export function GifPicker({
               }}
             />
           </label>
+          {config?.enabled && !term && (
+            <p className="gif-picker-message">
+              {message(
+                locale,
+                "Type a word to search GIPHY. BuzzUp trends are available in Popular GIFs in BuzzUp.",
+                "Escribe una palabra para buscar en GIPHY. Las tendencias propias están en GIF populares en BuzzUp.",
+              )}
+            </p>
+          )}
           {((!config && !configError) || loading) && (
-            <p role="status">{en ? "Searching GIFs…" : "Buscando GIF…"}</p>
+            <p role="status">
+              {message(locale, "Searching GIFs…", "Buscando GIF…")}
+            </p>
           )}
           {config && !config.enabled && (
             <p className="gif-picker-message" role="status">
-              {en
-                ? "GIF search is not configured yet. Please try again later."
-                : "El buscador de GIF todavía no está configurado. Inténtalo más tarde."}
+              {message(
+                locale,
+                "GIF search is not configured yet. Please try again later.",
+                "El buscador de GIF todavía no está configurado. Inténtalo más tarde.",
+              )}
             </p>
           )}
           {(configError || (result.key === key && result.error)) && (
@@ -162,17 +186,17 @@ export function GifPicker({
                   void mutate();
                 }}
               >
-                {en ? "Retry" : "Reintentar"}
+                {message(locale, "Retry", "Reintentar")}
               </button>
             </div>
           )}
-          {config?.enabled && !loading && !result.error && (
+          {config?.enabled && !!term && !loading && !result.error && (
             <div className="gif-results">
               {result.items.map((gif) => (
                 <button
                   type="button"
                   key={gif.id}
-                  aria-label={`${en ? "Choose GIF" : "Elegir GIF"}: ${gif.title}`}
+                  aria-label={`${message(locale, "Choose GIF", "Elegir GIF")}: ${gif.title}`}
                   onClick={() => {
                     onSelect(gif.id);
                     changeOpen(false);
@@ -191,22 +215,28 @@ export function GifPicker({
               ))}
               {!result.items.length && (
                 <p>
-                  {en
-                    ? "No GIFs found. Try another word."
-                    : "No encontramos GIF. Prueba con otra palabra."}
+                  {message(
+                    locale,
+                    "No GIFs found. Try another word.",
+                    "No encontramos GIF. Prueba con otra palabra.",
+                  )}
                 </p>
               )}
             </div>
           )}
-          {config?.enabled && !loading && result.more && !result.error && (
-            <button
-              type="button"
-              className="gif-more"
-              onClick={() => setPage((n) => n + 1)}
-            >
-              {en ? "Load more" : "Ver más"}
-            </button>
-          )}
+          {config?.enabled &&
+            !!term &&
+            !loading &&
+            result.more &&
+            !result.error && (
+              <button
+                type="button"
+                className="gif-more"
+                onClick={() => setPage((n) => n + 1)}
+              >
+                {message(locale, "Load more", "Ver más")}
+              </button>
+            )}
           <a
             className="giphy-attribution"
             href="https://giphy.com/"

@@ -6,14 +6,17 @@ Primera base funcional de la red social. Código en **Next.js 16 / React 19 / Ty
 
 - Registro con nombres reales privados, username único, comprobación de mayoría de edad declarada y aceptación de normas.
 - Confirmación y reenvío de correo con cola persistente, adaptador SMTP Brevo o bandeja local de pruebas; login y sesión en cookie HttpOnly; CSRF en mutaciones.
-- Feed persistido, búsqueda de texto/usuario, filtros temáticos y paginación por cursor.
+- Feed persistido, búsqueda de publicaciones y perfiles públicos, hashtags exactos y paginación por cursor.
+- Categorías creadas o seleccionadas al publicar; top 10 de las últimas 24 horas y directorio paginado. Hashtags con sugerencias de teclado y tendencias propias.
 - Publicaciones de texto, hasta cuatro imágenes o un vídeo, públicas o para seguidores; creación idempotente y retirada por su autor.
 - Seguir/dejar de seguir, listas de seguidores/seguidos, likes, guardados, republicaciones y comentarios con respuestas, edición, eliminación y adjuntos protegidos.
 - Recuperación de contraseña por correo con enlace de una hora, uso único y revocación de sesiones; no se cambian credenciales manualmente.
-- Perfiles navegables con avatar, portada, recuentos y pestañas; edición de datos y visibilidad. Las respuestas públicas omiten datos privados.
-- Interfaz ES/EN, temas claro/oscuro y menú compartido en las páginas internas; conversaciones multimedia divididas y un único diálogo activo. Borradores de publicaciones/comentarios y archivos por cuenta, con almacenamiento persistente solo si se autoriza.
+- Perfiles con editor amplio, recorte circular de avatar y portada 3:1; fotos/GIF animados, datos opcionales y visibilidad por campo. Cada nueva imagen guardada genera una publicación pública.
+- Seguridad de cuenta: autenticador TOTP, diez códigos de recuperación de un uso y passkeys nativas WebAuthn. Las respuestas públicas omiten datos privados. Ver [perfil y seguridad](docs/tecnica/PERFILES_Y_SEGURIDAD.md).
+- Interfaz ES/EN/PT/FR/DE/RU/ZH/JA, temas claro/oscuro y menú compartido en las páginas internas; conversaciones multimedia divididas y un único diálogo activo. Borradores de publicaciones/comentarios y archivos por cuenta, con almacenamiento persistente solo si se autoriza.
 - Reels en marco 9:16, vídeo a la izquierda y comentarios a la derecha en escritorio; controles propios, pausa fuera de pantalla, navegación entre vídeos y adaptación móvil. Descargas en el menú de tres puntos según permiso del autor.
-- Comentarios con imágenes/vídeo o un GIF elegido en el buscador GIPHY; tendencias, búsqueda y previsualización.
+- Comentarios con acciones diferenciadas, enlaces directos que resuelven páginas posteriores y opciones de autor agrupadas.
+- Publicaciones/comentarios con GIF de GIPHY; búsqueda explícita y selector de los más usados públicamente en BuzzUp, sin consultar tendencias externas. Imágenes de usuarios reutilizables siguen pendientes.
 - Centro legal con 18 borradores bilingües, acuerdos separados y preferencias de cookies; documentos pendientes de revisión antes de una operación pública.
 - Muestras sintéticas identificadas, generadas solo en desarrollo; esas cuentas no tienen contraseña de acceso.
 
@@ -31,7 +34,7 @@ Para pruebas aisladas se usa `--Email:Provider=Local`; no mezclar credenciales r
 
 ## Requisitos
 
-Node.js 24+, npm 11, SDK .NET 10.0.404 (o parche compatible según global.json) y PostgreSQL 17. Hay lockfile npm, versiones NuGet centralizadas y migración EF incluida. Los proveedores NuGet se limitan a nuget.org en este repo; no cambia la configuración global del usuario.
+Node.js 24+, npm 11, SDK .NET 10.0.303 o una banda estable posterior de .NET 10.0 seleccionada por `global.json`, runtimes .NET/ASP.NET Core 10.0.16 o parche posterior y PostgreSQL 17. Hay lockfile npm, versiones NuGet centralizadas y migración EF incluida. Los proveedores NuGet se limitan a nuget.org en este repo; no cambia la configuración global del usuario.
 
 ## Arranque
 
@@ -111,7 +114,7 @@ Las E2E requieren web/API levantadas en los puertos de desarrollo. Crean cuentas
 
 Para abrir PostgreSQL y consultar sus tablas, seguir la [guía de conexión de base de datos](docs/tecnica/BASE_DE_DATOS.md).
 
-Documentación de la versión implementada: [guía de uso](docs/usuario/GUIA_DE_USO.md), [referencia técnica](docs/tecnica/ARQUITECTURA_Y_DESARROLLO.md) y [sistema visual/logo](docs/tecnica/SISTEMA_VISUAL.md). La web incluye ayuda ES/EN en `/ayuda`. Estos documentos se mantienen junto a los cambios de código; el plan general conserva las funcionalidades futuras.
+Documentación de la versión implementada: [guía de uso](docs/usuario/GUIA_DE_USO.md), [referencia técnica](docs/tecnica/ARQUITECTURA_Y_DESARROLLO.md) y [sistema visual/logo](docs/tecnica/SISTEMA_VISUAL.md). La web incluye ayuda en ocho idiomas en `/ayuda`. Estos documentos se mantienen junto a los cambios de código; el plan general conserva las funcionalidades futuras.
 
 `src/BuzzUp.Domain`: invariantes sin framework. `src/BuzzUp.Application`: casos de uso/puertos/DTOs. `src/BuzzUp.Infrastructure`: Identity, PostgreSQL y consultas. `src/BuzzUp.Api`: HTTP, cookies, CSRF y composición. `apps/web`: interfaz. `tests`: dominio, integración y navegador.
 
@@ -130,3 +133,9 @@ El botón **GIF** abre el buscador GIPHY; la clave Web se configura fuera del re
 Al abrir comentarios, el reproductor de fondo se pausa y el visor toma la posición del mismo vídeo. El coordinador evita que el feed siga sonando detrás del diálogo. Al cerrar, el fondo conserva la posición y permanece pausado.
 
 Los vídeos usan controles propios de BuzzUp con saltos de ±10 segundos. Reels permite rueda sobre el vídeo y ↑/↓; los comentarios se desplazan por separado. El sonido elegido se conserva entre vídeos y, con cookies funcionales, entre visitas. Los GIF solo tienen pausa/reanudación de animación. Consulta la guía de uso para atajos y reproducción con sonido.
+
+Descubrimiento e idiomas: [guía técnica](docs/tecnica/DESCUBRIMIENTO_E_IDIOMAS.md). Los seis catálogos nuevos contienen traducciones iniciales con etiquetas principales revisadas; requieren revisión lingüística antes de un lanzamiento público. Los 18 borradores legales y los correos de confirmación/recuperación cubren los ocho idiomas; los enlaces conservan la elección sin exigir cookies opcionales. El cambio de idioma no traduce contenido de usuarios.
+
+Editor de publicación ampliado y desplegables unificados: consulta [sistema visual](docs/tecnica/SISTEMA_VISUAL.md). Los documentos legales continúan como borradores pendientes de revisión profesional.
+
+Correcciones de interacción: Guardar cambios del perfil guarda también los acuerdos pendientes seleccionados; Configuración muestra sus aceptaciones. Los GIF publicados respetan tamaño/proporción de origen dentro de la pantalla, la descripción precede a los medios y Compartir permite republicar contenido público o compartir el enlace de un perfil. Detalle en las guías de [perfiles](docs/tecnica/PERFILES_Y_SEGURIDAD.md) y [multimedia](docs/tecnica/MULTIMEDIA_Y_CONVERSACIONES.md).

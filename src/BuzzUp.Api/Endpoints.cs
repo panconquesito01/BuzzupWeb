@@ -33,7 +33,7 @@ internal static class Endpoints
         api.MapPost("/auth/logout", async (IAccounts a) => { await a.LogoutAsync(); return Results.NoContent(); }).RequireAuthorization();
         api.MapGet("/me", async (ClaimsPrincipal u, IAccounts a, CancellationToken ct) => Results.Ok(await a.GetMeAsync(Actor(u), ct))).RequireAuthorization();
         api.MapPut("/me/profile", async (UpdateProfile r, ClaimsPrincipal u, ProfileUseCases p, CancellationToken ct) =>
-        { await p.UpdateAsync(Actor(u), r.Bio, r.ShowRealName, r.FirstName, r.LastName, r.BirthDate, ct,r.AvatarId,r.CoverId,r.ReplacePictures); return Results.NoContent(); }).RequireAuthorization();
+        { await p.UpdateAsync(Actor(u), r.Bio, r.ShowRealName, r.FirstName, r.LastName, r.BirthDate, ct,r.AvatarId,r.CoverId,r.ReplacePictures,r.Details,r.ExpectedRevision); return Results.NoContent(); }).RequireAuthorization();
         api.MapGet("/profiles/{username}", async (string username, ClaimsPrincipal u, ISocialStore s, CancellationToken ct) =>
         { var p = await s.GetProfileAsync(username, Viewer(u), ct); return p is null ? Results.NotFound() : Results.Ok(p); });
         api.MapGet("/suggestions", async (ClaimsPrincipal u, ISocialStore s, CancellationToken ct) => Results.Ok(await s.SuggestionsAsync(Viewer(u), ct)));
@@ -59,5 +59,5 @@ internal static class Endpoints
     }
     private sealed record SetValue(bool Value);
     private sealed record ReplyRequest(string Body);
-    private sealed record UpdateProfile(string Bio, bool ShowRealName, string? FirstName = null, string? LastName = null, DateOnly? BirthDate = null,Guid? AvatarId=null,Guid? CoverId=null,bool ReplacePictures=false);
+    private sealed record UpdateProfile(string Bio, bool ShowRealName, string? FirstName = null, string? LastName = null, DateOnly? BirthDate = null,Guid? AvatarId=null,Guid? CoverId=null,bool ReplacePictures=false,BuzzUp.Domain.Profiles.ProfileDetails? Details=null,int? ExpectedRevision=null);
 }

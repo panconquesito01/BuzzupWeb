@@ -1,4 +1,7 @@
-import Link from "next/link";
+"use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
+import { message } from "@/lib/i18n/messages";
+import Link from "@/components/navigation/localized-link";
 import Image from "next/image";
 import { MessageCircle, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/lib/api";
@@ -6,12 +9,12 @@ import { Brand } from "@/components/ui";
 import { copy } from "@/lib/copy";
 import { accountCopy } from "./account-copy";
 export function AccountPage({
-  locale,
   children,
 }: {
-  locale: Locale;
+  locale?: Locale;
   children: React.ReactNode;
 }) {
+  const { locale } = useSitePreferences();
   const t = accountCopy(locale);
   return (
     <div className="account-page">
@@ -33,7 +36,7 @@ export function AccountPage({
             />
             <span className="account-spark">↗</span>
             <span className="account-hello">
-              {locale === "es" ? "hola." : "hello."}
+              {message(locale, "hello.", "hola.")}
             </span>
           </div>
           <h2>{t.welcome}</h2>

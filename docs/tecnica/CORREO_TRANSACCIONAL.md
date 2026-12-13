@@ -19,7 +19,7 @@ En Development, Visual Studio → BuzzUp.Api → Administrar secretos de usuario
 
 User Secrets es un almacén local de desarrollo, no un gestor de secretos de producción cifrado. No listar el almacén en logs ni copiarlo al frontend. Reiniciar la API después de cambiarlo. Otros equipos deben configurar sus propias credenciales.
 
-MailKit 5.0.0 usa STARTTLS obligatorio y validación de certificados del sistema, sin ProtocolLogger. La operación SMTP tiene un plazo de 15 segundos. No hay fallback silencioso a Local cuando falla SMTP. Los correos incluyen texto y HTML ES/EN y un enlace de 24 horas. El proveedor no garantiza llegada a la bandeja de entrada.
+MailKit 5.0.0 usa STARTTLS obligatorio y validación de certificados del sistema, sin ProtocolLogger. La operación SMTP tiene un plazo de 15 segundos. No hay fallback silencioso a Local cuando falla SMTP. Los correos incluyen texto y HTML en ocho idiomas y un enlace de 24 horas. El proveedor no garantiza llegada a la bandeja de entrada.
 
 ## Transacción y recuperación
 
@@ -55,14 +55,14 @@ Documentación oficial: [SMTP de Brevo](https://help.brevo.com/hc/en-us/articles
 | Ciclo de ejecución del worker | Infrastructure/Email/VerificationEmailWorker.cs |
 | Transporte SMTP y límites de tiempo | Infrastructure/Email/SmtpVerificationEmailSender.cs |
 | Bandeja local restringida a desarrollo/pruebas | Infrastructure/Email/LocalVerificationEmailSender.cs |
-| Plantilla ES/EN de texto y HTML | Infrastructure/Email/VerificationEmailTemplate.cs |
+| Plantilla de texto y HTML en ocho idiomas | Infrastructure/Email/VerificationEmailTemplate.cs |
 | Diagnóstico seguro de fallos, sin mensajes privados del proveedor | Infrastructure/Email/EmailDeliveryException.cs |
 
 AccountService conserva las operaciones de cuenta y sus transacciones; delega la construcción y encolado de confirmaciones. El host compone el worker. Domain/Application no dependen de MailKit ni de la base de datos. Los logs distinguen IpNotAuthorized de InvalidCredentials sin conservar respuestas SMTP con datos sensibles.
 
 ## Presentación de correo y enlaces de cuenta
 
-EmailContent mantiene los textos ES/EN y VerificationEmailTemplate la composición de tablas, sin mezclarla con transporte ni casos de uso. El correo incluye alternativa de texto, preheader, acción, caducidad y aviso sobre solicitudes no reconocidas. El logo PNG se exportó del SVG existente, se incrusta como recurso de ensamblado y se entrega por CID; no depende de descargar imágenes desde localhost. El enlace y su variante de texto se codifican para HTML.
+EmailContent carga y valida el recurso embebido BuzzUp.Email.Catalog.json desde content/email/catalog.json y VerificationEmailTemplate la composición de tablas, sin mezclarla con transporte ni casos de uso. El correo incluye alternativa de texto, preheader, acción, caducidad y aviso sobre solicitudes no reconocidas. El logo PNG se exportó del SVG existente, se incrusta como recurso de ensamblado y se entrega por CID; no depende de descargar imágenes desde localhost. El enlace y su variante de texto se codifican para HTML.
 
 Las vistas previas locales usan destinatarios y enlaces sintéticos. Renderizar HTML en Chromium no equivale a acreditar compatibilidad en todos los clientes de correo; faltan comprobaciones reales en Outlook/Gmail y dispositivos.
 
@@ -75,3 +75,9 @@ El cambio exige CSRF, token válido y contraseña de 15–128 caracteres. Bloque
 No se modificó la contraseña real del propietario ni se enviaron recuperaciones desde las pruebas a direcciones reales. Para comprobar el recorrido se usaron cuentas sintéticas y el proveedor Local.
 
 El resultado público de Reenviar confirmación explica que el correo solo se genera para cuentas pendientes. Ofrece Entrar y Recuperar contraseña sin consultar ni exponer el estado de una dirección privada en la respuesta HTTP. ConfirmationResult separa esta presentación del formulario de credenciales.
+
+## Idioma de entrega y vistas previas locales
+
+SupportedLocales admite es/en/pt/fr/de/ru/zh/ja. La cola conserva la preferencia solicitada para confirmación, reenvío y recuperación; subject, preheader, textos, acción, avisos y html lang se resuelven juntos. AccountActionLinks incluye lang en la URL sin modificar la validación de accountId/token. No se retraducen mensajes ya enviados ni se consulta un traductor en producción.
+
+LocalVerificationEmailSender escribe destinatario sintético/de desarrollo, asunto, verificationUrl, locale, htmlBody y textBody utilizando la misma composición que SMTP. La bandeja contiene enlaces sensibles: permanece ignorada por Git y solo se habilita para desarrollo/pruebas. Las pruebas no envían correo real. Las traducciones son iniciales y requieren revisión lingüística.

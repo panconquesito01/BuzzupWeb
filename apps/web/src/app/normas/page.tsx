@@ -1,51 +1,67 @@
-import { serverPreferences } from "@/lib/server-preferences";
-import Link from "next/link";
-export default async function Guidelines() {
-  const en = (await serverPreferences()).locale === "en";
+"use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
+import { message } from "@/lib/i18n/messages";
+import Link from "@/components/navigation/localized-link";
+export default function Guidelines() {
+  const { locale } = useSitePreferences();
   return (
     <main id="main" className="standalone">
       <Link className="brand" href="/">
         BuzzUp
       </Link>
       <h1>
-        {en
-          ? "A space to share. With respect."
-          : "Un espacio para compartir. Con respeto."}
+        {message(
+          locale,
+          "A space to share. With respect.",
+          "Un espacio para compartir. Con respeto.",
+        )}
       </h1>
       <p>
-        {en
-          ? "BuzzUp is being built as a general social network for adults. This local development edition supports general text posts and conversations."
-          : "BuzzUp se está construyendo como una red social generalista para adultos. Esta edición local admite publicaciones de texto general y conversaciones."}
+        {message(
+          locale,
+          "BuzzUp is being built as a general social network for adults. This local development edition supports general text posts and conversations.",
+          "BuzzUp se está construyendo como una red social generalista para adultos. Esta edición local admite publicaciones de texto general y conversaciones.",
+        )}
       </p>
       <ul>
         <li>
-          {en
-            ? "Keep your account information truthful. Your real name is private unless you choose to display it."
-            : "Mantén información real en tu cuenta. Tu nombre real es privado hasta que decidas mostrarlo."}
+          {message(
+            locale,
+            "Keep your account information truthful. Your real name is private unless you choose to display it.",
+            "Mantén información real en tu cuenta. Tu nombre real es privado hasta que decidas mostrarlo.",
+          )}
         </li>
         <li>
-          {en
-            ? "Respect other people. Threats, harassment, fraud and sharing private information are not allowed."
-            : "Respeta a las demás personas. No se admiten amenazas, acoso, fraude ni difusión de información privada."}
+          {message(
+            locale,
+            "Respect other people. Threats, harassment, fraud and sharing private information are not allowed.",
+            "Respeta a las demás personas. No se admiten amenazas, acoso, fraude ni difusión de información privada.",
+          )}
         </li>
         <li>
-          {en
-            ? "Only share content you have the right to publish."
-            : "Comparte únicamente contenido que tengas derecho a publicar."}
+          {message(
+            locale,
+            "Only share content you have the right to publish.",
+            "Comparte únicamente contenido que tengas derecho a publicar.",
+          )}
         </li>
         <li>
-          {en
-            ? "Restricted categories, verification, clubs, billing and the complete moderation workflow are not enabled in this increment."
-            : "Las categorías restringidas, verificaciones, clubs, cobros y el flujo completo de moderación todavía no están habilitados en este incremento."}
+          {message(
+            locale,
+            "Restricted categories, verification, clubs, billing and the complete moderation workflow are not enabled in this increment.",
+            "Las categorías restringidas, verificaciones, clubs, cobros y el flujo completo de moderación todavía no están habilitados en este incremento.",
+          )}
         </li>
       </ul>
       <p>
-        {en
-          ? "Production policies and regional availability will be published before the public launch."
-          : "Las políticas de producción y la disponibilidad por territorio se publicarán antes del lanzamiento público."}
+        {message(
+          locale,
+          "Production policies and regional availability will be published before the public launch.",
+          "Las políticas de producción y la disponibilidad por territorio se publicarán antes del lanzamiento público.",
+        )}
       </p>
       <Link className="button button-ink" href="/">
-        {en ? "Back to BuzzUp" : "Volver a BuzzUp"}
+        {message(locale, "Back to BuzzUp", "Volver a BuzzUp")}
       </Link>
     </main>
   );

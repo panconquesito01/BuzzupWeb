@@ -1,9 +1,35 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Link as LinkIcon, Check, Share2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Link as LinkIcon,
+  Check,
+  Share2,
+  Repeat2,
+} from "lucide-react";
 import type { Locale } from "@/lib/api";
-export function ShareMenu({ id, locale }: { id: string; locale: Locale }) {
-  const en = locale === "en";
+export function ShareMenu({
+  id,
+  locale,
+  commentId,
+  labeled = false,
+  profileUsername,
+  onRepost,
+  isReposted = false,
+  repostPending = false,
+}: (
+  | { id: string; profileUsername?: never }
+  | { id?: never; profileUsername: string }
+) & {
+  locale: Locale;
+  commentId?: string;
+  labeled?: boolean;
+  onRepost?: () => void;
+  isReposted?: boolean;
+  repostPending?: boolean;
+}) {
   const [open, setOpen] = useState(false),
     [copied, setCopied] = useState(false),
     [fallback, setFallback] = useState(false);
@@ -28,7 +54,9 @@ export function ShareMenu({ id, locale }: { id: string; locale: Locale }) {
     };
   }, [open]);
   function url() {
-    return `${location.origin}/post/${id}`;
+    return profileUsername
+      ? `${location.origin}/u/${encodeURIComponent(profileUsername)}`
+      : `${location.origin}/post/${id}${commentId ? `?comment=${encodeURIComponent(commentId)}` : ""}`;
   }
   async function copy() {
     try {
@@ -50,13 +78,17 @@ export function ShareMenu({ id, locale }: { id: string; locale: Locale }) {
   }
   return (
     <details
-      className="share-menu"
+      className={`share-menu ${labeled ? "share-labeled" : ""}`}
       ref={root}
       open={open}
       onToggle={(e) => setOpen(e.currentTarget.open)}
     >
       <summary
-        aria-label={en ? "Share post" : "Compartir publicación"}
+        aria-label={
+          profileUsername
+            ? message(locale, "Share profile", "Compartir perfil")
+            : message(locale, "Share post", "Compartir publicación")
+        }
         onClick={(e) => {
           e.preventDefault();
           setOpen(!open);
@@ -64,27 +96,64 @@ export function ShareMenu({ id, locale }: { id: string; locale: Locale }) {
           setFallback(false);
         }}
       >
-        <ArrowUpRight size={19} />
+        <ArrowUpRight size={labeled ? 15 : 19} />
+        {labeled && <span>{message(locale, "Share", "Compartir")}</span>}
       </summary>
       <div className="share-options">
         <strong>
-          {en ? "Share this conversation" : "Comparte esta conversación"}
+          {profileUsername
+            ? message(locale, "Share profile", "Compartir perfil")
+            : commentId
+              ? message(
+                  locale,
+                  "Share this comment",
+                  "Comparte este comentario",
+                )
+              : message(
+                  locale,
+                  "Share this conversation",
+                  "Comparte esta conversación",
+                )}
         </strong>
         <p>
-          {en
-            ? "Only people with access can open this post."
-            : "Solo podrán abrirla las personas con acceso."}
+          {profileUsername
+            ? message(
+                locale,
+                "Your profile only shows public information.",
+                "Tu perfil solo muestra información pública.",
+              )
+            : message(
+                locale,
+                "Only people with access can open this post.",
+                "Solo podrán abrirla las personas con acceso.",
+              )}
         </p>
+        {onRepost && (
+          <button
+            type="button"
+            disabled={repostPending}
+            aria-pressed={isReposted}
+            onClick={() => {
+              onRepost();
+              setOpen(false);
+            }}
+          >
+            <Repeat2 size={17} />
+            {isReposted
+              ? message(locale, "Undo repost", "Deshacer republicación")
+              : message(
+                  locale,
+                  "Repost to my profile",
+                  "Republicar en mi perfil",
+                )}
+          </button>
+        )}
         <button type="button" onClick={() => void copy()}>
           {copied ? <Check size={17} /> : <LinkIcon size={17} />}
           <span>
             {copied
-              ? en
-                ? "Link copied"
-                : "Enlace copiado"
-              : en
-                ? "Copy link"
-                : "Copiar enlace"}
+              ? message(locale, "Link copied", "Enlace copiado")
+              : message(locale, "Copy link", "Copiar enlace")}
           </span>
         </button>
         <button
@@ -95,18 +164,20 @@ export function ShareMenu({ id, locale }: { id: string; locale: Locale }) {
           }}
         >
           <Share2 size={17} />
-          {en ? "Share with…" : "Compartir con…"}
+          {message(locale, "Share with…", "Compartir con…")}
         </button>
         {fallback && (
           <label>
-            {en
-              ? "Select and copy this link"
-              : "Selecciona y copia este enlace"}
+            {message(
+              locale,
+              "Select and copy this link",
+              "Selecciona y copia este enlace",
+            )}
             <input readOnly value={url()} onFocus={(e) => e.target.select()} />
           </label>
         )}
         <span role="status" className="sr-only">
-          {copied ? (en ? "Link copied" : "Enlace copiado") : ""}
+          {copied ? message(locale, "Link copied", "Enlace copiado") : ""}
         </span>
       </div>
     </details>

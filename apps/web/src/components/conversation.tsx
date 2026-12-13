@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useCallback, useRef, useState } from "react";
 
 import useSWR from "swr";
@@ -12,6 +14,7 @@ import {
 import { copy, errorText } from "@/lib/copy";
 import { SocialPost } from "./posts/social-post";
 import { MediaGallery } from "./media/media-gallery";
+import { CatalogGif } from "./gifs/catalog-gif";
 import { CommentThread } from "./comments/comment-thread";
 import { CommentComposer } from "./comments/comment-composer";
 export function Conversation({
@@ -73,10 +76,13 @@ export function Conversation({
   if (!post) return <p role="status">{t.loading}…</p>;
   return (
     <div
-      className={`conversation ${post.media?.length ? "conversation-split" : "conversation-text"} ${presentation === "reel" ? "conversation-reel" : ""}`}
+      className={`conversation ${post.media?.length || post.gifId ? "conversation-split" : "conversation-text"} ${presentation === "reel" ? "conversation-reel" : ""}`}
     >
-      {!!post.media?.length && (
+      {(!!post.media?.length || !!post.gifId) && (
         <div className="conversation-stage">
+          {post.gifId && (
+            <CatalogGif id={post.gifId} locale={locale} presentation="stage" />
+          )}
           <MediaGallery
             media={post.media}
             locale={locale}
@@ -109,7 +115,16 @@ export function Conversation({
             postOwner={post.authorId}
             me={me}
             locale={locale}
-            onReply={setParent}
+            onReply={(comment) => {
+              setParent(comment);
+              requestAnimationFrame(() =>
+                document
+                  .querySelector<HTMLTextAreaElement>(
+                    ".conversation-compose textarea",
+                  )
+                  ?.focus(),
+              );
+            }}
             onAuth={onAuth}
             onChanged={refreshPost}
             onRefreshReady={ready}
@@ -131,9 +146,11 @@ export function Conversation({
           ) : (
             <button className="button button-ink" onClick={onAuth}>
               {me
-                ? locale === "es"
-                  ? "Revisar acuerdos para responder"
-                  : "Review agreements to reply"
+                ? message(
+                    locale,
+                    "Review agreements to reply",
+                    "Revisar acuerdos para responder",
+                  )
                 : t.signinToReply}
             </button>
           )}

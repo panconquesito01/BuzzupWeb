@@ -1,6 +1,6 @@
 # Guía de uso de BuzzUp
 
-Actualizada: 8 de diciembre de 2026. Describe la versión local implementada, no todas las funciones del plan de producción. También hay ayuda rápida en español e inglés dentro de la web, en `/ayuda`.
+Actualizada: 12 de diciembre de 2026. Describe la versión local implementada, no todas las funciones del plan de producción. También hay ayuda rápida en español e inglés dentro de la web, en `/ayuda`.
 
 ## Entrar por primera vez
 
@@ -44,8 +44,8 @@ Después de varios intentos incorrectos el acceso puede bloquearse temporalmente
 | Para ti | Publicaciones públicas, de las más recientes a las anteriores. No hay algoritmo personalizado todavía. |
 | Siguiendo | Publicaciones de las personas que sigues. Requiere entrar. |
 | Guardados | Publicaciones que guardaste y que todavía puedes ver. Requiere entrar. |
-| Búsqueda | Busca en el texto de publicaciones y nombres de usuario. |
-| Temas | Limita el feed actual a Tecnología, Diseño, Cultura o Vida cotidiana; Todo elimina ese filtro. |
+| Búsqueda | Busca publicaciones y perfiles por username. Pulsa un resultado para abrir su perfil; los datos personales ocultos permanecen privados. |
+| Categorías | Selecciona una categoría del ranking o del directorio. Todo quita el filtro. Los nombres los eligen los autores, no hay un catálogo fijo. |
 | Actualizar publicaciones | Vuelve a consultar las publicaciones. |
 | Ver más publicaciones | Carga la siguiente página cuando existe. |
 
@@ -57,7 +57,7 @@ Cambiar entre Para ti, Siguiendo y Guardados limpia la búsqueda y el tema anter
 
 Encima del feed hay dos botones: **Vista cómoda** da más altura a las ilustraciones; **Vista compacta** reduce esa altura y el espacio de las publicaciones. La elección permanece al recargar en el mismo navegador. No cambia el contenido ni sus permisos.
 
-El icono de luna/sol cambia el tema y el botón ES/EN cambia el idioma. Estas preferencias se recuerdan en este navegador. El idioma de una publicación depende de quien la escribió.
+El icono de luna/sol cambia el tema y el selector superior permite elegir entre ocho idiomas. Estas preferencias se recuerdan entre visitas si autorizas almacenamiento funcional. El idioma de una publicación depende de quien la escribió.
 
 ## Publicar
 
@@ -88,6 +88,29 @@ Al cerrar una conversación mediante la X, Escape o Atrás, vuelves al feed cons
 Abre **Mi perfil** para ver tu foto, portada, estadísticas y pestañas Todo, Fotos, Vídeos y Republicaciones. Pulsa los recuentos para ver seguidores o seguidos. **Editar perfil** permite cambiar tus datos, foto y portada; **Configuración** reúne ajustes y cuenta. La biografía admite hasta 280 caracteres.
 
 La opción **Mostrar mi nombre real en el perfil y las publicaciones** está desactivada por defecto. Si la activas, esos nombres serán públicos; si la desactivas, vuelve a mostrarse tu username. Correo y fecha de nacimiento no se publican. En esta entrega no se editan el username ni el correo desde el perfil.
+
+### Editar tus fotos y datos
+
+El editor tiene dos pestañas: **Presentación** y **Datos personales**. Los datos adicionales son opcionales; el registro sigue pidiendo nombres y apellidos reales, username único, correo, fecha de nacimiento, contraseña y los cuatro acuerdos. El correo es obligatorio y debe confirmarse. No se solicita cédula, dirección, datos financieros ni biométricos.
+
+1. Pulsa la cámara del avatar o **Cambiar portada** y elige JPEG, PNG, WebP o GIF de hasta 8 MB.
+2. Arrastra la imagen y ajusta el zoom. El avatar muestra una máscara circular y se guarda en 512 × 512; la portada usa 3:1 y se guarda en 1500 × 500. También puedes mover el recorte con las flechas cuando tiene el foco.
+3. Aplica el recorte. En un GIF se conserva la animación; se admiten hasta 15 segundos. La imagen queda preparada en el editor: aún debes pulsar **Guardar cambios**.
+4. Cada nueva foto de perfil o portada guardada genera siempre una publicación pública con el cambio. Cambiar ambas genera dos publicaciones. No se repiten si guardas sin cambiarlas. Reemplazar o quitar una foto no retira las publicaciones anteriores: usa **Más opciones → Retirar publicación** para retirarlas también.
+
+Puedes añadir biografía, género, pronombres, país, ciudad, sitio web, hasta diez intereses, idioma preferido y teléfono secundario. Los campos que se pueden publicar tienen su propio control de visibilidad, desactivado inicialmente. Biografía, avatar y portada son públicos. Correo, fecha de nacimiento y teléfono secundario permanecen privados. El teléfono secundario se almacena como dato de contacto; todavía no se verifica ni sirve para recuperar acceso por SMS.
+
+En **Datos personales** puedes autorizar o retirar las comunicaciones comerciales independientemente de los acuerdos necesarios. La preferencia y su fecha se registran; no se han activado campañas comerciales. El idioma preferido se aplica al guardar; su persistencia en el navegador depende de tus preferencias de almacenamiento funcional. Si tu perfil cambió en otra ventana, vuelve a abrir el editor antes de guardar.
+
+### Proteger tu cuenta
+
+Abre **Configuración → Cuenta → Seguridad y acceso**. Las operaciones sensibles solicitan tu contraseña actual y, si tienes 2FA, un código válido del autenticador o de recuperación.
+
+- **Autenticador:** pulsa **Configurar autenticador**, escanea el QR con tu aplicación o introduce la clave manual y escribe el código de seis dígitos para activar 2FA. El QR se genera dentro de BuzzUp. Guarda los diez códigos de recuperación antes de cerrar la pantalla: no podrás volver a consultar esa lista.
+- **Entrar con 2FA:** después de tu contraseña se pide el código del autenticador. Si perdiste la aplicación, elige **Usar un código de recuperación**. Cada código funciona una sola vez. Puedes generar una lista nueva desde Cuenta; invalida todos los anteriores.
+- **Passkeys:** escribe un nombre y pulsa **Crear passkey**; confirma el diálogo de tu dispositivo. Después puedes usar la opción de passkey en Entrar. Es una alternativa a la contraseña con verificación local del dispositivo; el acceso con contraseña sigue pidiendo TOTP cuando está activo. BuzzUp conserva la clave pública y no recibe tu PIN ni datos biométricos. Puedes retirar cada passkey desde Cuenta. Mantén una forma alternativa de acceso.
+- Las passkeys necesitan un navegador compatible y un contexto seguro (HTTPS o localhost). Pertenecen al dominio donde se crearon; una credencial creada en localhost no se traslada automáticamente al futuro dominio público.
+- **Desactivar 2FA** elimina el autenticador y sus códigos de recuperación. Los cambios de autenticador o códigos invalidan otras sesiones. Recuperar la contraseña por correo no desactiva 2FA ni elimina passkeys.
 
 Registrar información real no equivale a comprobar identidad o edad. No hay insignias comprables, verificación documental ni verificación de edad operativa en esta versión.
 
@@ -139,3 +162,37 @@ Comprueba formato y tamaño. La aplicación diferencia archivo no admitido, tama
 
 
 Si un vídeo ya se está reproduciendo y abres sus comentarios, el vídeo de fondo se pausa y el visor continúa desde ese momento. Al cerrar el visor, el vídeo del feed permanece pausado y conserva la posición alcanzada. Esto evita audio duplicado.
+
+## Categorías, hashtags y GIF populares
+
+**Sigue tu curiosidad** muestra hasta diez categorías con actividad pública durante las últimas 24 horas. El orden prioriza autores distintos y después publicaciones; puede haber menos de diez si no hay más actividad. No se inventan tendencias ni se cuentan muestras, publicaciones privadas o retiradas. **Ver todas las categorías** permite buscar y cargar más categorías con publicaciones públicas disponibles, incluidas las más antiguas. En móvil abre **Explorar categorías y tendencias**.
+
+Al crear una publicación puedes buscar y seleccionar una categoría existente o escribir una nueva, entre 2 y 40 caracteres. Se crea al publicar, no al escribir el borrador. Mayúsculas y espacios se normalizan: «Espacio Profundo» se guarda como `espacio-profundo`. Las categorías de publicaciones privadas no se anuncian en el directorio público.
+
+Escribe `#` y una palabra para añadir hashtags; las sugerencias usan actividad pública de BuzzUp. Usa ↑/↓ y Enter o pulsa una sugerencia. Escape cierra solo esa lista. También puedes pulsar un hashtag en tendencia. Se permiten hasta veinte distintos, de hasta cincuenta caracteres; admiten letras de otros alfabetos. Pulsa un hashtag publicado para buscar esa etiqueta exacta: `#arte` no incluye `#artista`.
+
+**GIF populares en BuzzUp** ofrece GIF de GIPHY ya utilizados en publicaciones o comentarios públicos durante las últimas 24 horas. Los contadores reflejan usos dentro de BuzzUp y el orden prioriza autores distintos. Selecciona **Usar GIF** y publica; puedes acompañarlo de texto. Un GIF de catálogo no se combina con archivos o un Reel en la misma publicación. El botón **Buscar GIF** pide una palabra y busca en GIPHY; no carga tendencias externas automáticamente. Los archivos de las vistas previas siguen procediendo de GIPHY. No se ofrece reutilización de fotos de otras personas en este incremento.
+
+## Perfiles, comentarios e idiomas
+
+Pulsa el nombre o avatar en una publicación/comentario, una sugerencia o un resultado de búsqueda para abrir el perfil público. La búsqueda de personas usa usernames y no busca en nombres reales ocultos, correos o teléfonos.
+
+Cada comentario distingue **Me gusta**, **Responder** y **Compartir**. Responder indica a quién contestas y enfoca el editor. Compartir copia un enlace al comentario; quien lo recibe necesita acceso a la publicación. El enlace encuentra y resalta el comentario incluso si está después de la primera página. **Más opciones** reúne Editar/Eliminar según los permisos existentes. Las respuestas conservan sus líneas de hilo y controles para plegarlas.
+
+En Reels, la rueda funciona sobre el vídeo y las áreas vacías de la página, aunque hayas hecho clic fuera del vídeo. Sobre los comentarios desplaza su panel, sin cambiar de Reel. Los campos de texto, menús, diálogos y pantalla completa conservan su propia interacción. Las flechas ↑/↓ siguen disponibles fuera de los campos.
+
+El selector superior permite español, inglés, portugués, francés, alemán, ruso, chino simplificado y japonés. También puedes elegir idioma en Configuración y en el perfil. La elección se conserva en los enlaces internos y en la dirección mediante `?lang=`, incluso al recargar sin cookies opcionales. Para recordarla al abrir una dirección sin ese parámetro, autoriza almacenamiento funcional. Las publicaciones, categorías e intereses de usuarios no se traducen automáticamente. Los 18 documentos legales y los correos de confirmación, reenvío y recuperación aparecen en el idioma elegido al realizar la acción. Los enlaces de correo conservan ese idioma. Las traducciones nuevas son iniciales y requieren revisión lingüística antes del lanzamiento público.
+
+## Publicar con más espacio y elegir opciones
+
+Crear publicación abre un editor más amplio en escritorio y una hoja adaptada al móvil. Desplaza el contenido para revisar adjuntos, categoría y audiencia; el botón Publicar permanece visible. Cerrar y volver a abrir conserva el borrador de la sesión. Los desplegables usan el mismo diseño claro/oscuro: Tab enfoca, las flechas recorren opciones, Enter selecciona y Escape cierra la lista sin cerrar el editor. En categoría puedes seleccionar una existente o escribir una nueva; se crea al publicar.
+
+La versión legal `2026-12-12.2-draft` puede solicitar revisar nuevamente los acuerdos. Los documentos siguen siendo borradores y contienen datos operativos pendientes.
+
+## Acuerdos guardados, GIF y compartir
+
+Si tus acuerdos están pendientes al editar el perfil, marca los cuatro y pulsa **Guardar cambios**: se guardan primero los acuerdos y después los datos del perfil. Tras guardarlos verás «Acuerdos legales guardados». En **Configuración → Acuerdos** puedes consultar las cuatro aceptaciones, versión, fecha e idioma; esta sección se conserva al recargar. El aviso previo a publicar mantiene su botón **Guardar mis acuerdos**. Si una petición falla, se conservan las casillas marcadas y puedes reintentar. Los consentimientos comerciales siguen siendo independientes y opcionales.
+
+La descripción de una publicación aparece antes de sus archivos. Los GIF publicados usan la versión original disponible de GIPHY y su proporción natural; se reducen si no caben en pantalla. Las vistas previas permanecen compactas. No tienen una barra de controles de vídeo.
+
+En **Compartir** de una publicación pública encontrarás **Republicar en mi perfil**; después aparece en **Mi perfil → Republicaciones** y puedes deshacerla. Una publicación solo para seguidores conserva sus permisos y no ofrece republicación pública. En la cabecera de tu perfil también tienes **Compartir** para copiar su enlace o utilizar el menú de compartir del dispositivo.

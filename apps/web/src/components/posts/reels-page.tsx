@@ -1,7 +1,9 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useRouter } from "@/components/navigation/use-localized-router";
+import Link from "@/components/navigation/localized-link";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import { ChevronUp, ChevronDown, Film } from "lucide-react";
@@ -13,7 +15,6 @@ import { useSitePreferences } from "@/components/navigation/site-preferences";
 export function ReelsPage() {
   const { locale } = useSitePreferences(),
     t = copy(locale),
-    en = locale === "en",
     router = useRouter();
   const { data: me } = useSWR("account", currentAccount, {
     shouldRetryOnError: false,
@@ -80,9 +81,11 @@ export function ReelsPage() {
           <h1>Reels</h1>
         </div>
         <p>
-          {en
-            ? "Watch. Connect. Keep the conversation going."
-            : "Mira, conecta y sigue la conversación."}
+          {message(
+            locale,
+            "Watch. Connect. Keep the conversation going.",
+            "Mira, conecta y sigue la conversación.",
+          )}
         </p>
       </header>
       {isLoading && <p role="status">{t.loading}…</p>}
@@ -101,14 +104,18 @@ export function ReelsPage() {
         <div className="empty-state">
           <Film size={34} />
           <h2>
-            {en
-              ? "Your next video starts here."
-              : "El próximo vídeo empieza aquí."}
+            {message(
+              locale,
+              "Your next video starts here.",
+              "El próximo vídeo empieza aquí.",
+            )}
           </h2>
           <p>
-            {en
-              ? "Upload a video up to 90 seconds and choose Publish as a reel."
-              : "Sube un vídeo de hasta 90 segundos y marca Publicar como reel."}
+            {message(
+              locale,
+              "Upload a video up to 90 seconds and choose Publish as a reel.",
+              "Sube un vídeo de hasta 90 segundos y marca Publicar como reel.",
+            )}
           </p>
           <Link className="button button-ink" href="/create">
             {t.create}
@@ -134,16 +141,17 @@ export function ReelsPage() {
             onReplied={() => mutate()}
           />
           <p className="sr-only" aria-live="polite" aria-atomic="true">
-            {en ? "Reel" : "Reel"} {currentIndex + 1} / {posts.length}
+            {message(locale, "Reel", "Reel")} {currentIndex + 1} /{" "}
+            {posts.length}
           </p>
           <nav
             className="reel-pager"
-            aria-label={en ? "Browse reels" : "Recorrer reels"}
+            aria-label={message(locale, "Browse reels", "Recorrer reels")}
           >
             <button
               className="icon-button"
-              aria-label={en ? "Previous reel" : "Reel anterior"}
-              title={en ? "Previous reel" : "Reel anterior"}
+              aria-label={message(locale, "Previous reel", "Reel anterior")}
+              title={message(locale, "Previous reel", "Reel anterior")}
               disabled={currentIndex === 0 || moving}
               onClick={previous}
             >
@@ -155,8 +163,8 @@ export function ReelsPage() {
             </span>
             <button
               className="icon-button"
-              aria-label={en ? "Next reel" : "Siguiente reel"}
-              title={en ? "Next reel" : "Siguiente reel"}
+              aria-label={message(locale, "Next reel", "Siguiente reel")}
+              title={message(locale, "Next reel", "Siguiente reel")}
               disabled={moving || (!more && currentIndex === posts.length - 1)}
               onClick={() => void next()}
             >
@@ -167,9 +175,11 @@ export function ReelsPage() {
       )}
       {post && (
         <p className="reel-navigation-hint">
-          {en
-            ? "Scroll over the video or use ↑ ↓ to browse. Comments scroll separately."
-            : "Desplázate sobre el vídeo o usa ↑ ↓ para cambiar de reel. Los comentarios se desplazan por separado."}
+          {message(
+            locale,
+            "Scroll over the video or use ↑ ↓ to browse. Comments scroll separately.",
+            "Desplázate sobre el vídeo o usa ↑ ↓ para cambiar de reel. Los comentarios se desplazan por separado.",
+          )}
         </p>
       )}
       {moveError && (

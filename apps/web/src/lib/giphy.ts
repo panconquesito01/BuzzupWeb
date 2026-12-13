@@ -29,7 +29,10 @@ export function gifMediaUrl(value: unknown): value is string {
     return false;
   }
 }
-function item(raw: Record<string, unknown>): CatalogGif | null {
+function item(
+  raw: Record<string, unknown>,
+  original = false,
+): CatalogGif | null {
   if (
     typeof raw.id !== "string" ||
     !/^[a-zA-Z0-9]{1,100}$/.test(raw.id) ||
@@ -44,8 +47,15 @@ function item(raw: Record<string, unknown>): CatalogGif | null {
       >
     | undefined;
   if (!images) return null;
-  const motion = images.fixed_width?.mp4 ? images.fixed_width : images.original,
-    still = images.fixed_width_still ?? images.original_still;
+  const motion =
+      original && images.original?.mp4
+        ? images.original
+        : images.fixed_width?.mp4
+          ? images.fixed_width
+          : images.original,
+    still = original
+      ? (images.original_still ?? images.fixed_width_still)
+      : (images.fixed_width_still ?? images.original_still);
   const url = motion?.mp4,
     preview = still?.url,
     width = Number(motion?.width),
@@ -110,22 +120,20 @@ export async function searchGifs(
   locale: Locale,
   signal: AbortSignal,
 ) {
+  if (!query.trim()) return { items: [] as CatalogGif[], more: false };
   const params = new URLSearchParams({ limit: "24", offset: String(offset) });
   if (query) {
     params.set("q", query);
-    params.set("lang", locale);
+    params.set("lang", locale === "zh" ? "zh-CN" : locale);
   }
-  const response = await request(
-    config,
-    query ? "search" : "trending",
-    params,
-    signal,
-  );
+  const response = await request(config, "search", params, signal);
   if (!Array.isArray(response.data))
     throw new ApiError("gif_service_unavailable", 503);
-  const items = (response.data.map(item) as (CatalogGif | null)[]).filter(
-    (gif): gif is CatalogGif => !!gif,
-  );
+  const items = (
+    response.data.map((raw: Record<string, unknown>) =>
+      item(raw),
+    ) as (CatalogGif | null)[]
+  ).filter((gif): gif is CatalogGif => !!gif);
   return {
     items,
     more:
@@ -138,6 +146,7 @@ export async function resolveGif(
   config: GifConfig,
   id: string,
   signal: AbortSignal,
+  original = true,
 ) {
   if (!/^[a-zA-Z0-9]{1,100}$/.test(id)) throw new ApiError("gif_invalid", 400);
   const response = await request(
@@ -146,7 +155,7 @@ export async function resolveGif(
     new URLSearchParams(),
     signal,
   );
-  const gif = item(response.data ?? {});
+  const gif = item(response.data ?? {}, original);
   if (!gif) throw new ApiError("gif_unavailable", 404);
   return gif;
 }

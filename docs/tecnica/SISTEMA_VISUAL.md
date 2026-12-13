@@ -54,3 +54,9 @@ La respuesta optimista es parte de la fluidez, independiente de la animación. D
 ## Revisión
 
 Verificar claro/oscuro, ES/EN, teclado, reducir movimiento, errores de red y anchos de 320, 390, 768, 1024, 1440 y 1920 px. Las capturas sirven para inspección humana: no equivalen a medir FPS, rendimiento en dispositivos reales ni cumplimiento completo de WCAG. Mantener estados de error/vacío y evitar que barras fijas impidan llegar al último control.
+
+## Selecciones y editor de publicación
+
+SelectField comparte Trigger/Portal/Content/Item de Radix Select 2.4.4: tokens claro/oscuro, indicador de selección, foco visible, teclado, typeahead y límites del viewport. El portal usa z-index 140 y Escape cierra primero la lista. Se utiliza en idioma superior, audiencia, idioma de perfil, tema/idioma/densidad de configuración. CategoryPicker es un combobox editable con lista propia y creación al publicar. No usar select/datalist nativos visibles.
+
+Sheet permite layout compose: 940 px de ancho máximo, área de contenido desplazable y pie fijo para errores/acción. En móvil ocupa el ancho disponible y 94dvh con safe area; se verificaron 320×760, 768×900 y 1440×600. No aplicar estilos de input visible a `.sr-only`, pues puede crear desplazamiento lateral al enfocar el adjunto oculto.

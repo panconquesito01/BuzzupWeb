@@ -1,0 +1,226 @@
+{
+  "es": {
+    "confirm": {
+      "subject": "Confirma tu cuenta de BuzzUp",
+      "preheader": "Solo falta un paso. Tu próxima conversación te espera.",
+      "title": "Tu gente está ahí fuera.",
+      "intro": "Te damos la bienvenida a BuzzUp. Confirma que este correo es tuyo y empieza a compartir ideas, descubrir personas y sumarte a la conversación.",
+      "action": "Confirmar mi cuenta",
+      "expiry": "Válido por 24 horas",
+      "notice": "¿No creaste esta cuenta? Puedes ignorar este correo con tranquilidad.",
+      "fallback": "¿El botón no funciona? Copia este enlace en tu navegador:",
+      "footer": "Tu nombre real sigue siendo privado hasta que tú decidas compartirlo.",
+      "accountLabel": "Tu cuenta. Tu espacio.",
+      "tagline": "Lo que te mueve, nos conecta."
+    },
+    "reset": {
+      "subject": "Recupera el acceso a BuzzUp",
+      "preheader": "Un enlace seguro para volver a tus conversaciones.",
+      "title": "Volvamos a conectar.",
+      "intro": "Solicitaste una nueva contraseña para tu cuenta de BuzzUp. Elige una con el botón de abajo.",
+      "action": "Elegir nueva contraseña",
+      "expiry": "Válido por 1 hora · un solo uso",
+      "notice": "¿No lo solicitaste? Ignora este correo. Tu contraseña actual seguirá siendo la misma.",
+      "fallback": "¿El botón no funciona? Copia este enlace en tu navegador:",
+      "footer": "Por tu seguridad, BuzzUp nunca te pedirá responder con tu contraseña.",
+      "accountLabel": "Tu cuenta. Tu espacio.",
+      "tagline": "Lo que te mueve, nos conecta."
+    }
+  },
+  "en": {
+    "confirm": {
+      "subject": "Confirm your BuzzUp account",
+      "preheader": "One last step. Your next conversation is waiting.",
+      "title": "Your people are out there.",
+      "intro": "Welcome to BuzzUp. Confirm that this email belongs to you and start sharing ideas, discovering people and joining the conversation.",
+      "action": "Confirm my account",
+      "expiry": "Valid for 24 hours",
+      "notice": "Didn't create this account? You can safely ignore this email.",
+      "fallback": "Button not working? Copy this link into your browser:",
+      "footer": "Your real name stays private until you decide to share it.",
+      "accountLabel": "Your account. Your space.",
+      "tagline": "What moves you brings us together."
+    },
+    "reset": {
+      "subject": "Reset your BuzzUp password",
+      "preheader": "A secure link to get back to your conversations.",
+      "title": "Let's get you back in.",
+      "intro": "You requested a new password for your BuzzUp account. Choose one using the button below.",
+      "action": "Choose a new password",
+      "expiry": "Valid for 1 hour · one use only",
+      "notice": "Didn't request this? Ignore this email. Your current password will stay the same.",
+      "fallback": "Button not working? Copy this link into your browser:",
+      "footer": "For your security, BuzzUp will never ask you to reply with your password.",
+      "accountLabel": "Your account. Your space.",
+      "tagline": "What moves you brings us together."
+    }
+  },
+  "pt": {
+    "confirm": {
+      "subject": "Confirme sua conta BuzzUp",
+      "preheader": "Uma última etapa. Sua próxima conversa está esperando.",
+      "title": "Seu pessoal está lá fora.",
+      "intro": "Bem-vindo ao BuzzUp. Confirme que este e-mail pertence a você e comece a compartilhar ideias, descobrir pessoas e participar da conversa.",
+      "action": "Confirmar minha conta",
+      "expiry": "Válido por 24 horas",
+      "notice": "Não criou esta conta? Você pode ignorar este e-mail com segurança.",
+      "fallback": "O botão não funciona? Copie este link em seu navegador:",
+      "footer": "Seu nome verdadeiro permanece privado até você decidir compartilhá-lo.",
+      "accountLabel": "Sua conta. Seu espaço.",
+      "tagline": "O que te move nos une."
+    },
+    "reset": {
+      "subject": "Redefina sua senha BuzzUp",
+      "preheader": "Um link seguro para voltar às suas conversas.",
+      "title": "Vamos colocar você de volta.",
+      "intro": "Você solicitou uma nova senha para sua conta BuzzUp. Escolha um usando o botão abaixo.",
+      "action": "Escolher nova senha",
+      "expiry": "Válido por 1 hora · apenas um uso",
+      "notice": "Não solicitou isso? Ignore este e-mail. Sua senha atual permanecerá a mesma.",
+      "fallback": "O botão não funciona? Copie este link em seu navegador:",
+      "footer": "Para sua segurança, BuzzUp nunca solicitará que você responda com sua senha.",
+      "accountLabel": "Sua conta. Seu espaço.",
+      "tagline": "O que te move nos une."
+    }
+  },
+  "fr": {
+    "confirm": {
+      "subject": "Confirmez votre compte BuzzUp",
+      "preheader": "Une dernière étape. Votre prochaine conversation vous attend.",
+      "title": "Votre peuple est là-bas.",
+      "intro": "Bienvenue sur BuzzUp. Confirmez que cet e-mail vous appartient et commencez à partager des idées, à découvrir des personnes et à rejoindre la conversation.",
+      "action": "Confirmer mon compte",
+      "expiry": "Valable 24 heures",
+      "notice": "Vous n'avez pas créé ce compte ? Vous pouvez ignorer cet e-mail en toute sécurité.",
+      "fallback": "Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :",
+      "footer": "Votre vrai nom reste privé jusqu'à ce que vous décidiez de le partager.",
+      "accountLabel": "Votre compte. Votre espace.",
+      "tagline": "Ce qui vous émeut nous rassemble."
+    },
+    "reset": {
+      "subject": "Réinitialisez votre mot de passe BuzzUp",
+      "preheader": "Un lien sécurisé pour revenir à vos conversations.",
+      "title": "On vous ramène.",
+      "intro": "Vous avez demandé un nouveau mot de passe pour votre compte BuzzUp. Choisissez-en un en utilisant le bouton ci-dessous.",
+      "action": "Choisir un nouveau mot de passe",
+      "expiry": "Valable 1 heure · une seule utilisation",
+      "notice": "Vous n'avez pas demandé cela ? Ignorez cet e-mail. Votre mot de passe actuel restera le même.",
+      "fallback": "Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :",
+      "footer": "Pour votre sécurité, BuzzUp ne vous demandera jamais de répondre avec votre mot de passe.",
+      "accountLabel": "Votre compte. Votre espace.",
+      "tagline": "Ce qui vous émeut nous rassemble."
+    }
+  },
+  "de": {
+    "confirm": {
+      "subject": "Bestätigen Sie Ihr BuzzUp-Konto",
+      "preheader": "Ein letzter Schritt. Ihr nächstes Gespräch wartet.",
+      "title": "Deine Leute sind da draußen.",
+      "intro": "Willkommen bei BuzzUp. Bestätigen Sie, dass diese E-Mail Ihnen gehört, und fangen Sie an, Ideen auszutauschen, neue Leute kennenzulernen und an der Unterhaltung teilzunehmen.",
+      "action": "Mein Konto bestätigen",
+      "expiry": "Gültig für 24 Stunden",
+      "notice": "Haben Sie dieses Konto nicht erstellt? Sie können diese E-Mail getrost ignorieren.",
+      "fallback": "Schaltfläche funktioniert nicht? Kopieren Sie diesen Link in Ihren Browser:",
+      "footer": "Ihr richtiger Name bleibt privat, bis Sie sich entscheiden, ihn weiterzugeben.",
+      "accountLabel": "Ihr Konto. Dein Raum.",
+      "tagline": "Was Sie bewegt, bringt uns zusammen."
+    },
+    "reset": {
+      "subject": "Setzen Sie Ihr BuzzUp-Passwort zurück",
+      "preheader": "Ein sicherer Link, um zu Ihren Gesprächen zurückzukehren.",
+      "title": "Lass uns dich wieder reinholen.",
+      "intro": "Sie haben ein neues Passwort für Ihr BuzzUp-Konto angefordert. Wählen Sie eines aus, indem Sie auf die Schaltfläche unten klicken.",
+      "action": "Neues Passwort wählen",
+      "expiry": "Gültig für 1 Stunde · Nur einmalige Nutzung",
+      "notice": "Haben Sie dies nicht angefordert? Ignorieren Sie diese E-Mail. Ihr aktuelles Passwort bleibt gleich.",
+      "fallback": "Schaltfläche funktioniert nicht? Kopieren Sie diesen Link in Ihren Browser:",
+      "footer": "Zu Ihrer Sicherheit wird BuzzUp Sie niemals auffordern, mit Ihrem Passwort zu antworten.",
+      "accountLabel": "Ihr Konto. Dein Raum.",
+      "tagline": "Was Sie bewegt, bringt uns zusammen."
+    }
+  },
+  "ru": {
+    "confirm": {
+      "subject": "Подтвердите свою учетную запись BuzzUp.",
+      "preheader": "Последний шаг. Ваш следующий разговор ждет.",
+      "title": "Твои люди там.",
+      "intro": "Добро пожаловать в BuzzUp. Подтвердите, что это письмо принадлежит вам, и начните делиться идеями, находить людей и присоединяться к обсуждению.",
+      "action": "Подтвердить аккаунт",
+      "expiry": "Действует 24 часа.",
+      "notice": "Не создавали эту учетную запись? Вы можете смело игнорировать это письмо.",
+      "fallback": "Кнопка не работает? Скопируйте эту ссылку в свой браузер:",
+      "footer": "Ваше настоящее имя останется конфиденциальным, пока вы не решите поделиться им.",
+      "accountLabel": "Ваш аккаунт. Ваше пространство.",
+      "tagline": "То, что вы движете, объединяет нас."
+    },
+    "reset": {
+      "subject": "Сбросьте пароль BuzzUp.",
+      "preheader": "Безопасная ссылка для возврата к вашим разговорам.",
+      "title": "Давайте вернемся.",
+      "intro": "Вы запросили новый пароль для своей учетной записи BuzzUp. Выберите один, используя кнопку ниже.",
+      "action": "Выбрать новый пароль",
+      "expiry": "Действительно в течение 1 часа · только одно использование",
+      "notice": "Не просили об этом? Проигнорируйте это письмо. Ваш текущий пароль останется прежним.",
+      "fallback": "Кнопка не работает? Скопируйте эту ссылку в свой браузер:",
+      "footer": "В целях вашей безопасности BuzzUp никогда не попросит вас указать пароль в ответ.",
+      "accountLabel": "Ваш аккаунт. Ваше пространство.",
+      "tagline": "То, что вы движете, объединяет нас."
+    }
+  },
+  "zh": {
+    "confirm": {
+      "subject": "确认您的BuzzUp账户",
+      "preheader": "最后一步。您的下一次对话正在等待。",
+      "title": "你的人就在那里。",
+      "intro": "欢迎来到BuzzUp。确认这封电子邮件属于您，然后开始分享想法、发现人并加入对话。",
+      "action": "确认我的账户",
+      "expiry": "24小时有效",
+      "notice": "没有创建此帐户？您可以放心地忽略这封电子邮件。",
+      "fallback": "按钮不起作用？将此链接复制到您的浏览器中：",
+      "footer": "在您决定分享之前，您的真实姓名将保持私密。",
+      "accountLabel": "您的帐户。你的空间。",
+      "tagline": "你的感动让我们走到了一起。"
+    },
+    "reset": {
+      "subject": "重置您的 BuzzUp 密码",
+      "preheader": "返回对话的安全链接。",
+      "title": "让我们带你回去吧。",
+      "intro": "您为您的 BuzzUp 帐户请求了新密码。使用下面的按钮选择一项。",
+      "action": "设置新密码",
+      "expiry": "有效期1小时 · 仅限使用一次",
+      "notice": "没有要求这个吗？忽略这封电子邮件。您当前的密码将保持不变。",
+      "fallback": "按钮不起作用？将此链接复制到您的浏览器中：",
+      "footer": "为了您的安全，BuzzUp 绝不会要求您回复密码。",
+      "accountLabel": "您的帐户。你的空间。",
+      "tagline": "你的感动让我们走到了一起。"
+    }
+  },
+  "ja": {
+    "confirm": {
+      "subject": "BuzzUp アカウントを確認します",
+      "preheader": "最後のステップです。次の会話が待っています。",
+      "title": "あなたの仲間はそこにいます。",
+      "intro": "BuzzUp へようこそ。このメールが自分のものであることを確認し、アイデアの共有、人を見つけて会話に参加してください。",
+      "action": "アカウントを確認",
+      "expiry": "24 時間有効",
+      "notice": "このアカウントを作成しませんでしたか?このメールは無視しても問題ありません。",
+      "fallback": "ボタンが機能しませんか?このリンクをブラウザにコピーします。",
+      "footer": "あなたが共有することを決定するまで、あなたの本名は非公開のままです。",
+      "accountLabel": "あなたのアカウント。あなたのスペース。",
+      "tagline": "あなたが動かしたものは私たちを結び付けます。"
+    },
+    "reset": {
+      "subject": "BuzzUp パスワードをリセットします",
+      "preheader": "会話に戻るための安全なリンク。",
+      "title": "戻りましょう。",
+      "intro": "BuzzUp アカウントの新しいパスワードを要求しました。下のボタンを使用していずれかを選択してください。",
+      "action": "新しいパスワードを設定",
+      "expiry": "1時間有効・1回限り",
+      "notice": "これをリクエストしませんでしたか?このメールは無視してください。現在のパスワードはそのまま残ります。",
+      "fallback": "ボタンが機能しませんか?このリンクをブラウザにコピーします。",
+      "footer": "セキュリティのため、BuzzUp がパスワードの返信を求めることはありません。",
+      "accountLabel": "あなたのアカウント。あなたのスペース。",
+      "tagline": "あなたが動かしたものは私たちを結び付けます。"
+    }
+  }
+}

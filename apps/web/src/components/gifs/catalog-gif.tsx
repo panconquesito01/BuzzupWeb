@@ -1,11 +1,21 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import type { Locale } from "@/lib/api";
 import { gifConfig, resolveGif, type CatalogGif as Gif } from "@/lib/giphy";
 import { errorText } from "@/lib/copy";
 import { VideoPlayer } from "@/components/media/video-player";
-export function CatalogGif({ id, locale }: { id: string; locale: Locale }) {
+export function CatalogGif({
+  id,
+  locale,
+  presentation = "comment",
+}: {
+  id: string;
+  locale: Locale;
+  presentation?: "post" | "comment" | "preview" | "stage";
+}) {
   const { data: config, error: configError } = useSWR("gif-config", gifConfig, {
     shouldRetryOnError: false,
   });
@@ -17,7 +27,7 @@ export function CatalogGif({ id, locale }: { id: string; locale: Locale }) {
   useEffect(() => {
     if (!config?.enabled) return;
     const controller = new AbortController();
-    void resolveGif(config, id, controller.signal)
+    void resolveGif(config, id, controller.signal, presentation !== "preview")
       .then((gif) => {
         if (!controller.signal.aborted) setState({ id, gif });
       })
@@ -25,11 +35,31 @@ export function CatalogGif({ id, locale }: { id: string; locale: Locale }) {
         if (!controller.signal.aborted) setState({ id, error });
       });
     return () => controller.abort();
-  }, [config, id]);
+  }, [config, id, presentation]);
   const gif = state.id === id ? state.gif : undefined,
     error = configError ?? (state.id === id ? state.error : undefined);
   return (
-    <div className="catalog-gif">
+    <div
+      className={`catalog-gif catalog-gif-${presentation}`}
+      style={
+        gif && presentation !== "stage"
+          ? {
+              width: Math.round(
+                gif.width *
+                  Math.min(
+                    1,
+                    (presentation === "post"
+                      ? 640
+                      : presentation === "comment"
+                        ? 320
+                        : 160) / gif.height,
+                  ),
+              ),
+              maxWidth: "100%",
+            }
+          : undefined
+      }
+    >
       {gif ? (
         <>
           <VideoPlayer
@@ -57,14 +87,14 @@ export function CatalogGif({ id, locale }: { id: string; locale: Locale }) {
         <p role="status">{errorText(error, locale)}</p>
       ) : config && !config.enabled ? (
         <p role="status">
-          {locale === "es"
-            ? "GIF no disponible mientras se configura el servicio."
-            : "GIF unavailable while the service is being configured."}
+          {message(
+            locale,
+            "GIF unavailable while the service is being configured.",
+            "GIF no disponible mientras se configura el servicio.",
+          )}
         </p>
       ) : (
-        <p role="status">
-          {locale === "es" ? "Cargando GIF…" : "Loading GIF…"}
-        </p>
+        <p role="status">{message(locale, "Loading GIF…", "Cargando GIF…")}</p>
       )}
     </div>
   );

@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { serverPreferences } from "@/lib/server-preferences";
 import { Confirmation } from "./view";
-export default async function ConfirmEmail() {
-  const locale = (await serverPreferences()).locale;
+import { LocalizedLoading } from "@/components/navigation/localized-loading";
+export default function ConfirmEmail() {
   return (
-    <Suspense>
-      <Confirmation locale={locale} />
+    <Suspense fallback={<LocalizedLoading />}>
+      <Confirmation />
     </Suspense>
   );
 }

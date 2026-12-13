@@ -1,13 +1,17 @@
 "use client";
-import { api, type Locale } from "@/lib/api";
+import { message } from "@/lib/i18n/messages";
+
+import { api, ApiError, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import { RegistrationAgreements } from "./legal/registration-agreements";
 import { agreementsFromForm } from "@/lib/legal-catalog";
 import { PasswordField } from "./auth/password-field";
 import { accountCopy } from "./auth/account-copy";
 import { ConfirmationResult } from "./auth/confirmation-result";
+import { PasskeySignIn } from "./auth/passkey-sign-in";
+import { TwoFactorChallenge } from "./auth/two-factor-challenge";
 import { ArrowRight } from "lucide-react";
 export function AuthForm({
   mode,
@@ -21,6 +25,7 @@ export function AuthForm({
   onDone: () => Promise<void>;
 }) {
   const t = copy(locale);
+  const [twoFactor, setTwoFactor] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -63,7 +68,9 @@ export function AuthForm({
         setSent(true);
       } else await onDone();
     } catch (e) {
-      setError(errorText(e, locale));
+      if (e instanceof ApiError && e.code === "two_factor_required")
+        setTwoFactor(true);
+      else setError(errorText(e, locale));
     } finally {
       setBusy(false);
     }
@@ -88,6 +95,14 @@ export function AuthForm({
       setBusy(false);
     }
   }
+  if (twoFactor)
+    return (
+      <TwoFactorChallenge
+        locale={locale}
+        onDone={onDone}
+        onCancel={() => setTwoFactor(false)}
+      />
+    );
   if (resend)
     return (
       <form className="form-stack" onSubmit={resendEmail}>
@@ -145,6 +160,15 @@ export function AuthForm({
   return (
     <form className="form-stack" onSubmit={submit}>
       <fieldset className="form-fields" disabled={busy}>
+        {mode === "register" && (
+          <p className="registration-data-note">
+            {message(
+              locale,
+              "Start with what is needed to create and secure your account. You can add photos and optional details later, with your own privacy settings.",
+              "Primero, lo necesario para crear y proteger tu cuenta. Después podrás añadir fotos y datos opcionales con tu propia configuración de privacidad.",
+            )}
+          </p>
+        )}
         {mode === "register" && (
           <>
             <div className="form-row">
@@ -224,11 +248,13 @@ export function AuthForm({
             <label className="check-label">
               <input name="acceptTerms" type="checkbox" required />
               <span>
-                {locale === "es"
-                  ? "Declaro que soy mayor de 18 años."
-                  : "I declare that I am at least 18 years old."}{" "}
+                {message(
+                  locale,
+                  "I declare that I am at least 18 years old.",
+                  "Declaro que soy mayor de 18 años.",
+                )}{" "}
                 <Link href="/normas" target="_blank">
-                  {locale === "es" ? "Ver las normas" : "Read the guidelines"}
+                  {message(locale, "Read the guidelines", "Ver las normas")}
                 </Link>
               </span>
             </label>
@@ -236,6 +262,7 @@ export function AuthForm({
           </>
         )}
       </fieldset>
+      {mode === "login" && <PasskeySignIn locale={locale} onDone={onDone} />}
       {error && (
         <p className="form-error" role="alert">
           {error}

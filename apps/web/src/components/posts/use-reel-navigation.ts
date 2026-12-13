@@ -4,7 +4,7 @@ const interactive =
   "input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=slider], [role=combobox], [role=menu], details[open]";
 function overlayOpen() {
   return !!document.querySelector(
-    '[role="dialog"], [role="alertdialog"], details[open], .cookie-panel',
+    '[role="dialog"], [role="alertdialog"], [role="listbox"], details[open], .cookie-panel',
   );
 }
 /** One wheel gesture changes one reel; scrolling a conversation never changes its post. */
@@ -24,6 +24,7 @@ export function useReelNavigation({
     if (!enabled) return;
     function keys(event: KeyboardEvent) {
       if (
+        !workspace.current?.getClientRects().length ||
         event.defaultPrevented ||
         event.ctrlKey ||
         event.metaKey ||
@@ -42,6 +43,7 @@ export function useReelNavigation({
     }
     function wheel(event: WheelEvent) {
       if (
+        !workspace.current?.getClientRects().length ||
         event.defaultPrevented ||
         event.ctrlKey ||
         event.metaKey ||
@@ -50,7 +52,9 @@ export function useReelNavigation({
         document.fullscreenElement ||
         overlayOpen() ||
         !(event.target instanceof Element) ||
-        !event.target.closest(".conversation-stage") ||
+        !!event.target.closest(
+          ".conversation-discussion, .topbar, .sidebar, .mobile-navigation",
+        ) ||
         event.target.closest(interactive) ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)
       )
@@ -79,12 +83,12 @@ export function useReelNavigation({
       if (state.delta > 0) next();
       else previous();
     }
-    const element = workspace.current;
+
     document.addEventListener("keydown", keys);
-    element?.addEventListener("wheel", wheel, { passive: false });
+    document.addEventListener("wheel", wheel, { passive: false });
     return () => {
       document.removeEventListener("keydown", keys);
-      element?.removeEventListener("wheel", wheel);
+      document.removeEventListener("wheel", wheel);
     };
   }, [enabled, next, previous, workspace]);
 }

@@ -5,11 +5,13 @@ using BuzzUp.Domain.Relationships;
 
 namespace BuzzUp.Application;
 
-public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetStore media)
+public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetStore media,IGifCatalog gifs)
 {
     public async Task<PostView> PublishAsync(Guid actor, CreatePostRequest request, CancellationToken ct)
     {
+        var topic=BuzzUp.Domain.Discovery.ContentLabels.Topic(request.Topic);
         var ids=request.MediaIds??[];
+        if(request.GifId is not null && (ids.Count>0 || request.IsReel))throw new RuleViolation("gif_selection_conflict");
         if(ids.Count>4||ids.Distinct().Count()!=ids.Count)throw new RuleViolation("media_invalid");
         var attachments=new List<MediaAsset>();foreach(var id in ids){var a=await media.FindAsync(id,ct);if(a is null||a.OwnerId!=actor||a.Purpose!=MediaPurpose.Post)throw new RuleViolation("media_unavailable");attachments.Add(a);}
         if(attachments.Any(a=>a.Kind==MediaKind.Video)&&attachments.Count!=1)throw new RuleViolation("media_invalid");
@@ -17,12 +19,14 @@ public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetSto
         var prior = await store.FindRequestAsync(actor, request.RequestId, ct);
         if (prior is not null)
         {
-            if (prior.Body != request.Body.Trim() || prior.Topic != request.Topic || prior.Audience != request.Audience || prior.Category != request.Category || prior.AllowDownloads!=request.AllowDownloads || prior.IsReel!=request.IsReel)
+            if (prior.Body != (request.Body??"").Trim() || prior.Topic != topic || prior.Audience != request.Audience || prior.Category != request.Category || prior.AllowDownloads!=request.AllowDownloads || prior.IsReel!=request.IsReel || prior.GifId!=request.GifId)
                 throw new RuleViolation("idempotency_conflict");
             var priorView=await store.ReadPostAsync(prior.Id,actor,ct)??throw new RuleViolation("post_unavailable");
             if(!(priorView.Media??[]).Select(m=>m.Id).SequenceEqual(ids))throw new RuleViolation("idempotency_conflict");return priorView;
         }
-        var post = Post.Create(actor, request.RequestId, request.Body, request.Topic, request.Audience, request.Category, clock.UtcNow,ids.Count>0);
+        if(request.GifId is not null)await gifs.ValidateAsync(request.GifId,ct);
+        var post = Post.Create(actor, request.RequestId, request.Body??"", topic, request.Audience, request.Category, clock.UtcNow,ids.Count>0||request.GifId is not null);
+        post.SetGif(request.GifId);
         post.ConfigureMedia(request.AllowDownloads,request.IsReel);
         post = await store.AddPostAsync(post, ct,ids);
         return await store.ReadPostAsync(post.Id, actor, ct) ?? throw new RuleViolation("post_unavailable");
@@ -53,16 +57,25 @@ public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetSto
     }
 }
 
-public sealed class ProfileUseCases(ISocialStore store, IClock clock,IMediaAssetStore media)
+public sealed class ProfileUseCases(ISocialStore store, IClock clock,IMediaAssetStore media,IAgreementStore agreements,ILegalPolicy legal)
 {
-    public async Task UpdateAsync(Guid actor, string bio, bool showRealName, string? firstName, string? lastName, DateOnly? birthDate, CancellationToken ct,Guid? avatar=null,Guid? cover=null,bool replacePictures=false)
+    public async Task UpdateAsync(Guid actor, string bio, bool showRealName, string? firstName, string? lastName, DateOnly? birthDate, CancellationToken ct,Guid? avatar=null,Guid? cover=null,bool replacePictures=false,BuzzUp.Domain.Profiles.ProfileDetails? details=null,int? expectedRevision=null)
     {
         var profile = await store.FindProfileAsync(actor, ct) ?? throw new RuleViolation("profile_unavailable");
+        if(expectedRevision is int revision&&revision!=profile.Revision)throw new RuleViolation("profile_changed");
+        var oldAvatar=profile.AvatarId;var oldCover=profile.CoverId;
+        if(replacePictures&&(avatar!=oldAvatar&&avatar is not null||cover!=oldCover&&cover is not null)&&!await agreements.HasCurrentAsync(actor,ct))throw new RuleViolation("agreements_required");
         if(replacePictures){foreach(var pair in new[]{(avatar,MediaPurpose.Avatar),(cover,MediaPurpose.Cover)})if(pair.Item1 is Guid id){var a=await media.FindAsync(id,ct);if(a is null||a.OwnerId!=actor||a.Purpose!=pair.Item2)throw new RuleViolation("media_unavailable");}profile.SetPictures(avatar,cover);}
         profile.UpdateIdentity(firstName ?? profile.FirstName, lastName ?? profile.LastName, birthDate ?? profile.BirthDate, clock.UtcNow);
-        profile.Update(bio, showRealName); await store.SaveProfileAsync(ct);
+        profile.Update(bio, showRealName);
+        if(details is not null){profile.SetDetails(details);profile.SetCommercialConsent(details.CommercialConsent,legal.Version,clock.UtcNow);}
+        profile.Touch(clock.UtcNow);
+        var changes=new List<ProfilePictureChange>();
+        if(oldAvatar!=profile.AvatarId&&profile.AvatarId is Guid avatarMedia)changes.Add(new(actor,avatarMedia,"avatar",clock.UtcNow));
+        if(oldCover!=profile.CoverId&&profile.CoverId is Guid coverMedia)changes.Add(new(actor,coverMedia,"cover",clock.UtcNow));
+        await store.SaveProfileAsync(ct,changes);
     }
-    public async Task PrivacyAsync(Guid actor,bool showName,CancellationToken ct){var profile=await store.FindProfileAsync(actor,ct)??throw new RuleViolation("profile_unavailable");profile.Update(profile.Bio,showName);await store.SaveProfileAsync(ct);}
+    public async Task PrivacyAsync(Guid actor,bool showName,CancellationToken ct){var profile=await store.FindProfileAsync(actor,ct)??throw new RuleViolation("profile_unavailable");profile.Update(profile.Bio,showName);profile.Touch(clock.UtcNow);await store.SaveProfileAsync(ct);}
     public async Task FollowAsync(Guid actor, Guid target, bool value, CancellationToken ct)
     {
         if (await store.FindProfileAsync(target, ct) is null) throw new RuleViolation("profile_unavailable");

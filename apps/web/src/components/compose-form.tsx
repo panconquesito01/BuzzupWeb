@@ -1,4 +1,7 @@
 "use client";
+import { SelectField } from "@/components/controls/select-field";
+import { message } from "@/lib/i18n/messages";
+
 import {
   api,
   type Account,
@@ -10,11 +13,17 @@ import { copy, errorText } from "@/lib/copy";
 import { useState, useRef, type FormEvent } from "react";
 import { Send, ShieldCheck } from "lucide-react";
 import { Avatar } from "./ui";
-import { topics } from "@/lib/catalog";
+import { CategoryPicker } from "./discovery/category-picker";
+import { HashtagEditor } from "./discovery/hashtag-editor";
+import { PopularGifs } from "./discovery/popular-gifs";
+import { GifPicker } from "./gifs/gif-picker";
+import { CatalogGif } from "./gifs/catalog-gif";
+import { categoryName } from "@/lib/discovery";
 import { MediaUploader } from "./media/media-uploader";
 import { useDraftStorage } from "./privacy/draft-storage";
 import { functionalAllowed } from "@/lib/cookie-preferences";
 type Draft = {
+  gifId: string | null;
   body: string;
   topic: string;
   audience: "Public" | "Followers";
@@ -25,6 +34,7 @@ type Draft = {
 };
 function readDraft(raw: string | null): Draft {
   const empty: Draft = {
+    gifId: null,
     body: "",
     topic: "general",
     audience: "Public",
@@ -57,10 +67,11 @@ function readDraft(raw: string | null): Draft {
       return {
         ...empty,
         body: d.body.slice(0, 10000),
-        topic:
-          topics.some((t) => t === d.topic) && d.topic !== "all"
-            ? d.topic
-            : "general",
+        gifId:
+          typeof d.gifId === "string" && /^[a-z0-9]{1,100}$/i.test(d.gifId)
+            ? d.gifId
+            : null,
+        topic: typeof d.topic === "string" ? d.topic.slice(0, 50) : "general",
         audience: d.audience === "Followers" ? "Followers" : "Public",
         requestId:
           typeof d.requestId === "string" &&
@@ -84,8 +95,7 @@ export function ComposeForm({
   locale: Locale;
   onDone: (post: Post) => Promise<void>;
 }) {
-  const t = copy(locale),
-    en = locale === "en";
+  const t = copy(locale);
   const store = useDraftStorage();
   const key = `buzzup:draft:${me.id}`;
   const [draft, setDraft] = useState(() => readDraft(store.read(key)));
@@ -105,7 +115,11 @@ export function ComposeForm({
   }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy || uploading || (!draft.body.trim() && !draft.media.length))
+    if (
+      busy ||
+      uploading ||
+      (!draft.body.trim() && !draft.media.length && !draft.gifId)
+    )
       return;
     setBusy(true);
     setError("");
@@ -119,7 +133,8 @@ export function ComposeForm({
         method: "POST",
         body: JSON.stringify({
           body: draft.body,
-          topic: draft.topic,
+          topic: categoryName(draft.topic),
+          gifId: draft.gifId,
           audience: draft.audience,
           requestId: draft.requestId,
           mediaIds: draft.media.map((m) => m.id),
@@ -138,128 +153,157 @@ export function ComposeForm({
   }
   const disabled = busy || uploading;
   return (
-    <form className="form-stack" onSubmit={submit}>
-      <div className="compose-identity">
-        <Avatar name={me.username} src={me.avatarUrl} />
-        <strong>@{me.username}</strong>
-      </div>
-      <label className="sr-only" htmlFor="post-body">
-        {t.content}
-      </label>
-      <textarea
-        id="post-body"
-        name="body"
-        className="compose-text"
-        rows={5}
-        value={draft.body}
-        placeholder={t.write}
-        required={!draft.media.length}
-        maxLength={10000}
-        disabled={disabled}
-        onChange={(e) => change({ body: e.target.value })}
-      />
-      <small className="draft-note">
-        {draft.body || draft.media.length
-          ? functionalAllowed()
-            ? t.draft
-            : en
-              ? "Draft kept while this session is open"
-              : "Borrador conservado mientras esta sesión esté abierta"
-          : " "}
-        <span>{draft.body.length} / 10 000</span>
-      </small>
-      <MediaUploader
-        disabled={busy}
-        locale={locale}
-        media={draft.media}
-        onChange={(media) =>
-          change({
-            media,
-            isReel:
-              media.length === 1 && media[0].kind === "video"
-                ? latest.current.isReel
-                : false,
-          })
-        }
-        onBusyChange={setUploading}
-      />
-      <div className="form-row">
-        <label>
-          {t.audience}
-          <select
-            name="audience"
-            value={draft.audience}
-            disabled={disabled}
-            onChange={(e) =>
-              change({ audience: e.target.value as Draft["audience"] })
+    <form className="compose-form" onSubmit={submit}>
+      <div className="compose-scroll form-stack">
+        <div className="compose-identity">
+          <Avatar name={me.username} src={me.avatarUrl} />
+          <strong>@{me.username}</strong>
+        </div>
+        <HashtagEditor
+          value={draft.body}
+          onChange={(body) => change({ body })}
+          disabled={disabled}
+          locale={locale}
+          hasAttachment={!!draft.media.length || !!draft.gifId}
+        />
+        <small className="draft-note">
+          {draft.body || draft.media.length
+            ? functionalAllowed()
+              ? t.draft
+              : message(
+                  locale,
+                  "Draft kept while this session is open",
+                  "Borrador conservado mientras esta sesión esté abierta",
+                )
+            : " "}
+          <span>{draft.body.length} / 10 000</span>
+        </small>
+        <MediaUploader
+          disabled={busy || !!draft.gifId}
+          locale={locale}
+          media={draft.media}
+          onChange={(media) =>
+            change({
+              media,
+              isReel:
+                media.length === 1 && media[0].kind === "video"
+                  ? latest.current.isReel
+                  : false,
+            })
+          }
+          onBusyChange={setUploading}
+        />
+        <div className="compose-gif-tools">
+          <GifPicker
+            locale={locale}
+            disabled={disabled || !!draft.media.length}
+            onSelect={(gifId) =>
+              change({ gifId, isReel: false, allowDownloads: false })
             }
-          >
-            <option value="Public">{t.public}</option>
-            <option value="Followers">{t.followers}</option>
-          </select>
-        </label>
-        <label>
-          {t.topic}
-          <select
-            name="topic"
+          />
+          <PopularGifs
+            locale={locale}
+            disabled={disabled || !!draft.media.length}
+            onSelect={(gifId) =>
+              change({ gifId, isReel: false, allowDownloads: false })
+            }
+          />
+        </div>
+        {draft.gifId && (
+          <div className="compose-selected-gif">
+            <CatalogGif
+              id={draft.gifId}
+              locale={locale}
+              presentation="preview"
+            />
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => change({ gifId: null })}
+            >
+              {message(locale, "Remove GIF", "Quitar GIF")}
+            </button>
+          </div>
+        )}
+        <div className="form-row">
+          <label>
+            {t.audience}
+            <SelectField
+              name="audience"
+              aria-label={t.audience}
+              value={draft.audience}
+              disabled={disabled}
+              onValueChange={(selected) =>
+                change({ audience: selected as Draft["audience"] })
+              }
+            >
+              <option value="Public">{t.public}</option>
+              <option value="Followers">{t.followers}</option>
+            </SelectField>
+          </label>
+          <CategoryPicker
             value={draft.topic}
+            onChange={(topic) => change({ topic })}
+            locale={locale}
             disabled={disabled}
-            onChange={(e) => change({ topic: e.target.value })}
-          >
-            {topics.slice(1).map((k) => (
-              <option key={k} value={k}>
-                {t[k]}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {draft.media.length > 0 && (
-        <label className="check-label">
-          <input
-            type="checkbox"
-            checked={draft.allowDownloads}
-            disabled={disabled}
-            onChange={(e) => change({ allowDownloads: e.target.checked })}
           />
-          <span>
-            {en
-              ? "Allow other viewers to download these files"
-              : "Permitir que quienes puedan ver la publicación descarguen estos archivos"}
-          </span>
-        </label>
-      )}
-      {draft.media.length === 1 && draft.media[0].kind === "video" && (
-        <label className="check-label">
-          <input
-            type="checkbox"
-            checked={draft.isReel}
-            disabled={disabled || draft.media[0].duration > 90}
-            onChange={(e) => change({ isReel: e.target.checked })}
-          />
-          <span>
-            {en
-              ? "Publish as a reel (up to 90 seconds)"
-              : "Publicar como reel (hasta 90 segundos)"}
-          </span>
-        </label>
-      )}
-      <p className="form-help">
-        <ShieldCheck size={15} />
-        {t.restrictedNote}
-      </p>
-      {error && (
-        <p className="form-error" role="alert">
-          {error}
+        </div>
+        {draft.media.length > 0 && (
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={draft.allowDownloads}
+              disabled={disabled}
+              onChange={(e) => change({ allowDownloads: e.target.checked })}
+            />
+            <span>
+              {message(
+                locale,
+                "Allow other viewers to download these files",
+                "Permitir que quienes puedan ver la publicación descarguen estos archivos",
+              )}
+            </span>
+          </label>
+        )}
+        {draft.media.length === 1 && draft.media[0].kind === "video" && (
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={draft.isReel}
+              disabled={disabled || draft.media[0].duration > 90}
+              onChange={(e) => change({ isReel: e.target.checked })}
+            />
+            <span>
+              {message(
+                locale,
+                "Publish as a reel (up to 90 seconds)",
+                "Publicar como reel (hasta 90 segundos)",
+              )}
+            </span>
+          </label>
+        )}
+        <p className="form-help">
+          <ShieldCheck size={15} />
+          {t.restrictedNote}
         </p>
-      )}
-      <button
-        className="button button-coral"
-        disabled={disabled || (!draft.body.trim() && !draft.media.length)}
-      >
-        {busy ? t.loading : t.publish}
-        <Send size={17} />
-      </button>
+      </div>
+      <footer className="compose-footer">
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+        <button
+          className="button button-coral"
+          disabled={
+            disabled ||
+            (!draft.body.trim() && !draft.media.length && !draft.gifId)
+          }
+        >
+          {busy ? t.loading : t.publish}
+          <Send size={17} />
+        </button>
+      </footer>
     </form>
   );
 }

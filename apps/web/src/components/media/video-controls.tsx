@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import {
   Play,
   Pause,
@@ -40,29 +42,16 @@ export function VideoControls({
   onSeek: (seconds: number) => void;
   onFullscreen: () => void;
 }) {
-  const en = locale === "en",
-    available = duration > 0;
+  const available = duration > 0;
   const playLabel = playing
-    ? en
-      ? "Pause video"
-      : "Pausar vídeo"
-    : en
-      ? "Play video"
-      : "Reproducir vídeo";
+    ? message(locale, "Pause video", "Pausar vídeo")
+    : message(locale, "Play video", "Reproducir vídeo");
   const soundLabel = muted
-    ? en
-      ? "Turn sound on"
-      : "Activar sonido"
-    : en
-      ? "Mute video"
-      : "Silenciar vídeo";
+    ? message(locale, "Turn sound on", "Activar sonido")
+    : message(locale, "Mute video", "Silenciar vídeo");
   const fullLabel = fullscreen
-    ? en
-      ? "Exit fullscreen"
-      : "Salir de pantalla completa"
-    : en
-      ? "Fullscreen"
-      : "Pantalla completa";
+    ? message(locale, "Exit fullscreen", "Salir de pantalla completa")
+    : message(locale, "Fullscreen", "Pantalla completa");
   const progress = available
     ? Math.max(0, Math.min(100, (position / duration) * 100))
     : 0;
@@ -72,15 +61,19 @@ export function VideoControls({
       data-visible={visible}
       data-playing={playing}
       role="group"
-      aria-label={en ? "Video controls" : "Controles de vídeo"}
+      aria-label={message(locale, "Video controls", "Controles de vídeo")}
     >
       <div className="video-center-controls video-transient">
         <button
           type="button"
           className="video-control video-skip"
           disabled={!available || position <= 0}
-          aria-label={en ? "Back 10 seconds" : "Retroceder 10 segundos"}
-          title={en ? "Back 10 seconds" : "Retroceder 10 segundos"}
+          aria-label={message(
+            locale,
+            "Back 10 seconds",
+            "Retroceder 10 segundos",
+          )}
+          title={message(locale, "Back 10 seconds", "Retroceder 10 segundos")}
           onClick={() => onSeek(position - 10)}
         >
           <RotateCcw size={28} strokeWidth={1.7} />
@@ -103,8 +96,12 @@ export function VideoControls({
           type="button"
           className="video-control video-skip"
           disabled={!available || position >= duration}
-          aria-label={en ? "Forward 10 seconds" : "Adelantar 10 segundos"}
-          title={en ? "Forward 10 seconds" : "Adelantar 10 segundos"}
+          aria-label={message(
+            locale,
+            "Forward 10 seconds",
+            "Adelantar 10 segundos",
+          )}
+          title={message(locale, "Forward 10 seconds", "Adelantar 10 segundos")}
           onClick={() => onSeek(position + 10)}
         >
           <RotateCw size={28} strokeWidth={1.7} />
@@ -155,7 +152,11 @@ export function VideoControls({
           value={Math.min(position, duration || 1)}
           disabled={!available}
           style={{ "--video-progress": `${progress}%` } as CSSProperties}
-          aria-label={en ? "Seek video" : "Avanzar o retroceder el vídeo"}
+          aria-label={message(
+            locale,
+            "Seek video",
+            "Avanzar o retroceder el vídeo",
+          )}
           aria-valuetext={`${formatTime(position)} / ${formatTime(duration)}`}
           onChange={(event) => onSeek(Number(event.target.value))}
         />

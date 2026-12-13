@@ -1,16 +1,19 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import useSWR from "swr";
-import { Search, Globe2, Moon, Sun, ArrowUpRight } from "lucide-react";
+import { Search, Moon, Sun, ArrowUpRight } from "lucide-react";
 import { currentAccount } from "@/lib/api";
 import { copy } from "@/lib/copy";
 import { Avatar, Brand } from "@/components/ui";
 import { PrimaryNavigation } from "./primary-navigation";
+import { LanguageSelector } from "@/components/navigation/language-selector";
 import { useSitePreferences } from "./site-preferences";
 export function RouteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
-    { locale, theme, setLocale, setTheme } = useSitePreferences(),
+    { locale, theme, setTheme } = useSitePreferences(),
     t = copy(locale);
   const { data: me } = useSWR("account", currentAccount, {
     shouldRetryOnError: false,
@@ -22,6 +25,7 @@ export function RouteShell({ children }: { children: React.ReactNode }) {
         <div className="topbar-inner">
           <Brand />
           <form action="/" className="search-box">
+            <input type="hidden" name="lang" value={locale} />
             <Search size={19} />
             <input name="query" aria-label={t.search} placeholder={t.search} />
             <button type="submit" className="icon-button" aria-label={t.search}>
@@ -29,14 +33,8 @@ export function RouteShell({ children }: { children: React.ReactNode }) {
             </button>
           </form>
           <div className="top-actions">
-            <button
-              className="language-button"
-              onClick={() => setLocale(locale === "es" ? "en" : "es")}
-              aria-label={t.language}
-            >
-              <Globe2 size={16} />
-              {locale.toUpperCase()}
-            </button>
+            <LanguageSelector />
+
             <button
               className="icon-button"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
@@ -66,9 +64,9 @@ export function RouteShell({ children }: { children: React.ReactNode }) {
             <p className="sidebar-tagline">{t.tagline}</p>
             <PrimaryNavigation locale={locale} me={me ?? null} />
             <div className="route-sidebar-bottom">
-              <Link href="/ayuda">{locale === "es" ? "Ayuda" : "Help"}</Link>
+              <Link href="/ayuda">{message(locale, "Help", "Ayuda")}</Link>
               <Link href="/legal">
-                {locale === "es" ? "Centro legal" : "Legal center"}
+                {message(locale, "Legal center", "Centro legal")}
               </Link>
             </div>
           </div>

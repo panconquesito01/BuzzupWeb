@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
+import { copy } from "@/lib/copy";
 import type { Locale } from "@/lib/api";
 import { savePreference } from "@/lib/cookie-preferences";
 type Preferences = {
@@ -22,6 +23,7 @@ export function SitePreferences({
     [theme, changeTheme] = useState(initialTheme);
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.title = `BuzzUp — ${copy(locale).tagline}`;
     document.documentElement.dataset.theme = theme;
   }, [locale, theme]);
   useEffect(() => {
@@ -40,6 +42,13 @@ export function SitePreferences({
   }, []);
   function setLocale(value: Locale) {
     changeLocale(value);
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", value);
+    window.history.replaceState(
+      window.history.state,
+      "",
+      url.pathname + url.search + url.hash,
+    );
     savePreference("buzzup-locale", value);
   }
   function setTheme(value: "light" | "dark") {

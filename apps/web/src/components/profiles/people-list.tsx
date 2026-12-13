@@ -1,5 +1,7 @@
 "use client";
-import Link from "next/link";
+import { message } from "@/lib/i18n/messages";
+
+import Link from "@/components/navigation/localized-link";
 import { useState } from "react";
 import useSWRInfinite from "swr/infinite";
 import { api, type Locale, type Account, type PeoplePage } from "@/lib/api";
@@ -91,9 +93,11 @@ export function PeopleList({
       )}
       {!isLoading && !error && !people.length && (
         <p>
-          {locale === "es"
-            ? "Todavía no hay personas en esta lista."
-            : "No people in this list yet."}
+          {message(
+            locale,
+            "No people in this list yet.",
+            "Todavía no hay personas en esta lista.",
+          )}
         </p>
       )}
       {people.map((p) => (

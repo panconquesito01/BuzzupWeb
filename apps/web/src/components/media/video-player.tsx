@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Play, Pause } from "lucide-react";
 import { claimPlayback, playbackAllowed } from "./playback-coordinator";
@@ -99,9 +101,11 @@ export function VideoPlayer({
         setBlocked(false);
       } catch {
         setError(
-          en
-            ? "Playback could not start. Try again."
-            : "No pudimos reproducir el vídeo. Inténtalo de nuevo.",
+          message(
+            locale,
+            "Playback could not start. Try again.",
+            "No pudimos reproducir el vídeo. Inténtalo de nuevo.",
+          ),
         );
       }
     } else {
@@ -127,9 +131,11 @@ export function VideoPlayer({
       else await frame.current?.requestFullscreen();
     } catch {
       setError(
-        en
-          ? "Fullscreen is unavailable in this browser."
-          : "La pantalla completa no está disponible en este navegador.",
+        message(
+          locale,
+          "Fullscreen is unavailable in this browser.",
+          "La pantalla completa no está disponible en este navegador.",
+        ),
       );
     }
   }
@@ -224,13 +230,15 @@ export function VideoPlayer({
         }}
         onError={() =>
           setError(
-            en
-              ? "This video is unavailable. Reload the conversation to try again."
-              : "Este vídeo no está disponible. Actualiza la conversación para intentarlo de nuevo.",
+            message(
+              locale,
+              "This video is unavailable. Reload the conversation to try again.",
+              "Este vídeo no está disponible. Actualiza la conversación para intentarlo de nuevo.",
+            ),
           )
         }
         aria-label={
-          media.alt || (en ? "Post video" : "Vídeo de la publicación")
+          media.alt || message(locale, "Post video", "Vídeo de la publicación")
         }
       />
       {animated ? (
@@ -239,21 +247,13 @@ export function VideoPlayer({
           className={`gif-playback-toggle ${playing ? "gif-playing" : ""}`}
           aria-label={
             playing
-              ? en
-                ? "Pause GIF"
-                : "Pausar GIF"
-              : en
-                ? "Play GIF"
-                : "Reproducir GIF"
+              ? message(locale, "Pause GIF", "Pausar GIF")
+              : message(locale, "Play GIF", "Reproducir GIF")
           }
           title={
             playing
-              ? en
-                ? "Pause GIF"
-                : "Pausar GIF"
-              : en
-                ? "Play GIF"
-                : "Reproducir GIF"
+              ? message(locale, "Pause GIF", "Pausar GIF")
+              : message(locale, "Play GIF", "Reproducir GIF")
           }
           onClick={() => void playback()}
         >
@@ -268,7 +268,7 @@ export function VideoPlayer({
               onClick={() => void playback()}
             >
               <Play size={20} fill="currentColor" />
-              {en ? "Play with sound" : "Reproducir con sonido"}
+              {message(locale, "Play with sound", "Reproducir con sonido")}
             </button>
           )}
           <VideoControls

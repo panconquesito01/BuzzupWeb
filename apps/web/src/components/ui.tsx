@@ -1,8 +1,9 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import Image from "next/image";
 import { enterMediaDialog } from "./media/playback-coordinator";
+import { MotionImage } from "./media/motion-image";
 import { X } from "lucide-react";
 import { useRef, useLayoutEffect, useCallback } from "react";
 export function Avatar({
@@ -20,7 +21,7 @@ export function Avatar({
   return (
     <span className={`avatar ${tone} ${size}`} aria-hidden="true">
       {src ? (
-        <Image src={src} alt="" width={80} height={80} unoptimized />
+        <MotionImage src={src} alt="" width={80} height={80} />
       ) : (
         name.slice(0, 2).toUpperCase()
       )}
@@ -55,7 +56,7 @@ export function Sheet({
   layout = "default",
 }: {
   wide?: boolean;
-  layout?: "default" | "media";
+  layout?: "default" | "media" | "profile" | "compose";
   open: boolean;
   onOpenChange: (value: boolean) => void;
   title: string;
@@ -100,7 +101,7 @@ export function Sheet({
         <Dialog.Content
           ref={content}
           data-media-modal
-          className={`dialog-content ${wide ? "dialog-wide" : ""} ${layout === "media" ? "dialog-media" : ""}`}
+          className={`dialog-content ${wide ? "dialog-wide" : ""} ${layout === "media" ? "dialog-media" : layout === "profile" ? "dialog-profile" : layout === "compose" ? "dialog-compose" : ""}`}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             releasePlayback.current?.();

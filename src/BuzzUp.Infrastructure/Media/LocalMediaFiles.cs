@@ -1,3 +1,4 @@
+using static BuzzUp.Infrastructure.Media.MediaProcess;
 using System.Diagnostics;
 using System.ComponentModel;
 using System.Text.Json;
@@ -26,7 +27,7 @@ public sealed class LocalMediaFiles(IConfiguration config,IHostEnvironment env):
  {
   File.Delete(PathFor(media.StorageKey));if(media.PosterKey is not null)File.Delete(PathFor(media.PosterKey));return Task.CompletedTask;
  }
- public async Task<ProcessedMedia> ProcessAsync(Stream content,MediaPurpose purpose,CancellationToken ct)
+ public async Task<ProcessedMedia> ProcessAsync(Stream content,MediaPurpose purpose,CancellationToken ct,MediaCrop? crop=null)
  {
   Directory.CreateDirectory(Root);var name=Guid.NewGuid().ToString("N");var input=Path.Combine(Root,name+".input");
   string? output=null,poster=null;var completed=false;
@@ -38,7 +39,7 @@ public sealed class LocalMediaFiles(IConfiguration config,IHostEnvironment env):
    var image=header[0]==0xff&&header[1]==0xd8||header[0]==137&&header[1]==80&&header[2]==78&&header[3]==71||System.Text.Encoding.ASCII.GetString(header,0,4)=="RIFF"&&System.Text.Encoding.ASCII.GetString(header,8,4)=="WEBP";
    var gif=System.Text.Encoding.ASCII.GetString(header,0,6) is "GIF87a" or "GIF89a";
    var video=System.Text.Encoding.ASCII.GetString(header,4,4)=="ftyp"||header[0]==0x1a&&header[1]==0x45&&header[2]==0xdf&&header[3]==0xa3;
-   if(!image&&!video&&!gif||purpose is MediaPurpose.Avatar or MediaPurpose.Cover&&!image)throw new RuleViolation("media_invalid");
+   if(!image&&!video&&!gif||purpose is MediaPurpose.Avatar or MediaPurpose.Cover&&!(image||gif))throw new RuleViolation("media_invalid");
    if((image||gif)&&new FileInfo(input).Length>8*1024*1024)throw new RuleViolation("media_too_large");
    var metadata=await RunAsync(config["Media:FFprobe"]??"ffprobe",["-v","error","-protocol_whitelist","file,pipe","-show_entries","stream=codec_type,codec_name,width,height:format=duration","-of","json",input],15,ct);
    using var json=JsonDocument.Parse(metadata);var stream=json.RootElement.GetProperty("streams").EnumerateArray().FirstOrDefault(s=>s.GetProperty("codec_type").GetString()=="video");
@@ -46,6 +47,12 @@ public sealed class LocalMediaFiles(IConfiguration config,IHostEnvironment env):
    var width=stream.GetProperty("width").GetInt32();var height=stream.GetProperty("height").GetInt32();
    if(width<=0||height<=0||width>8192||height>8192||(long)width*height>16_777_216)throw new RuleViolation("media_dimensions_invalid");
    double duration=0;if(video||gif){if(!json.RootElement.GetProperty("format").TryGetProperty("duration",out var d)||!double.TryParse(d.GetString(),System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out duration)||!double.IsFinite(duration)||duration<=0||duration>(gif?15:180))throw new RuleViolation("video_duration_invalid");}
+   if(purpose is MediaPurpose.Avatar or MediaPurpose.Cover){
+    output=name+".webp";if(gif)poster=name+"-poster.jpg";
+    var result=await ProfilePictureProcessor.ProcessAsync(config["Media:FFmpeg"]??"ffmpeg",input,PathFor(output),poster is null?null:PathFor(poster),purpose,gif,width,height,duration,crop,ct);
+    completed=true;return result with{StorageKey=output,PosterKey=poster};
+   }
+   if(crop is not null)throw new RuleViolation("media_invalid");
    output=name+(image?".webp":".mp4");
    var ffmpeg=config["Media:FFmpeg"]??"ffmpeg";
    if(image)await RunAsync(ffmpeg,["-nostdin","-v","error","-protocol_whitelist","file,pipe","-i",input,"-frames:v","1","-vf","scale=w='min(2048,iw)':h='min(2048,ih)':force_original_aspect_ratio=decrease","-map_metadata","-1","-c:v","libwebp","-quality","82",PathFor(output)],45,ct);
@@ -59,17 +66,5 @@ public sealed class LocalMediaFiles(IConfiguration config,IHostEnvironment env):
    return new(output,poster,image?"image/webp":"video/mp4",image?MediaKind.Image:gif?MediaKind.Gif:MediaKind.Video,Math.Max(1,(int)(width*ratio)),Math.Max(1,(int)(height*ratio)),duration);
   }catch(EndOfStreamException){throw new RuleViolation("media_invalid");}
   finally{File.Delete(input);if(!completed){if(output is not null)File.Delete(PathFor(output));if(poster is not null)File.Delete(PathFor(poster));}}
- }
- private static async Task<string> RunAsync(string executable,IReadOnlyList<string> args,int seconds,CancellationToken ct)
- {
-  var info=new ProcessStartInfo(executable){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};foreach(var arg in args)info.ArgumentList.Add(arg);
-  using var process=new Process{StartInfo=info};using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(seconds));
-  var started=false;
-  try{
-   if(!process.Start())throw new InvalidOperationException("Media processor unavailable.");started=true;var output=process.StandardOutput.ReadToEndAsync(timeout.Token);var error=process.StandardError.ReadToEndAsync(timeout.Token);
-   await process.WaitForExitAsync(timeout.Token);await error;if(process.ExitCode!=0)throw new RuleViolation("media_invalid");return await output;
-  }catch(Win32Exception){throw new RuleViolation("media_processor_unavailable");}
-  catch(OperationCanceledException)when(!ct.IsCancellationRequested){throw new RuleViolation("media_processing_timeout");}
-  finally{if(started&&!process.HasExited){process.Kill(entireProcessTree:true);await process.WaitForExitAsync(CancellationToken.None);}}
  }
 }

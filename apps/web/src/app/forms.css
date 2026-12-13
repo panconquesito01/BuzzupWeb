@@ -41,7 +41,7 @@
   flex-direction: column;
   gap: 7px;
 }
-.form-stack input:not([type="checkbox"]),
+.form-stack input:not([type="checkbox"]):not(.sr-only),
 .form-stack textarea,
 .form-stack select {
   width: 100%;

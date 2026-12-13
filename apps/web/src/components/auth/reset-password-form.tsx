@@ -1,14 +1,16 @@
 "use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useSWRConfig } from "swr";
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import { Check, KeyRound } from "lucide-react";
-import { api, type Locale } from "@/lib/api";
+import { api } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
 import { accountCopy } from "./account-copy";
 import { PasswordField } from "./password-field";
-export function ResetPasswordForm({ locale }: { locale: Locale }) {
+export function ResetPasswordForm() {
+  const { locale } = useSitePreferences();
   const { mutate } = useSWRConfig();
   const params = useSearchParams();
   const t = accountCopy(locale),
@@ -46,7 +48,11 @@ export function ResetPasswordForm({ locale }: { locale: Locale }) {
       });
       await mutate("account", null, { revalidate: false });
       setDone(true);
-      window.history.replaceState(null, "", location.pathname);
+      window.history.replaceState(
+        null,
+        "",
+        location.pathname + "?lang=" + locale,
+      );
     } catch (e) {
       setError(errorText(e, locale));
     } finally {

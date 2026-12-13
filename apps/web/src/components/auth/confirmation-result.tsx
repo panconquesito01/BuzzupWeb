@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/localized-link";
 import { Send, ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/api";
 import { copy } from "@/lib/copy";

@@ -1,9 +1,12 @@
-import { serverPreferences } from "@/lib/server-preferences";
-import Link from "next/link";
+"use client";
+import { useSitePreferences } from "@/components/navigation/site-preferences";
+import { message } from "@/lib/i18n/messages";
+import Link from "@/components/navigation/localized-link";
 import { Brand } from "@/components/ui";
 
-export default async function HelpPage() {
-  const en = (await serverPreferences()).locale === "en";
+export default function HelpPage() {
+  const { locale } = useSitePreferences();
+  const en = locale !== "es";
   const sections = en
     ? [
         [
@@ -28,11 +31,27 @@ export default async function HelpPage() {
         ],
         [
           "Videos, Reels and GIFs",
-          "Open a media post to see the file and comments side by side on desktop. Reels keep a vertical 9:16 frame with comments on the right; on mobile they appear below. Use ↑/↓ or scroll over the video to switch reels. Scrolling comments stays within the conversation. Tap the video to pause or resume. Floating BuzzUp controls place playback in the center, sound in a corner and a thin timeline along the edge. Secondary controls fade while playing; move the pointer or use Tab to bring them back. They include ±10-second skips, seeking, sound and fullscreen. GIFs only have an animation pause button. Sound stays as you chose across videos; functional cookies also remember it after reloading. If autoplay with sound is blocked, press Play with sound. The three-dot menu contains file options and any permitted download. In comments, attach images/video or choose GIF to search GIPHY, select a result and post it. This opens GIF search, not a device file picker. Searches and GIF media load from the external provider. Reduced motion disables automatic playback; you can still press Play.",
+          "Open a media post to see the file and comments side by side on desktop. Reels keep a vertical 9:16 frame with comments on the right; on mobile they appear below. Use ↑/↓ or scroll over the video and empty page areas to switch reels. Scrolling comments stays within the conversation. Tap the video to pause or resume. Floating BuzzUp controls place playback in the center, sound in a corner and a thin timeline along the edge. Secondary controls fade while playing; move the pointer or use Tab to bring them back. They include ±10-second skips, seeking, sound and fullscreen. GIFs only have an animation pause button. Sound stays as you chose across videos; functional cookies also remember it after reloading. If autoplay with sound is blocked, press Play with sound. The three-dot menu contains file options and any permitted download. In comments, attach images/video or choose GIF to search GIPHY, select a result and post it. This opens GIF search, not a device file picker. Searches and GIF media load from the external provider. Reduced motion disables automatic playback; you can still press Play.",
+        ],
+        [
+          "Categories and hashtags",
+          "Choose or create a category when publishing. Follow your curiosity ranks up to ten categories from public activity in the last 24 hours; See all categories opens the directory. Type # for hashtag suggestions, use arrow keys and Enter, or select a trending tag. Published hashtags open exact searches. Search also finds public profiles by username without exposing hidden personal details.",
+        ],
+        [
+          "Popular GIFs in BuzzUp",
+          "Choose Popular GIFs in BuzzUp while creating a post to reuse a GIPHY GIF already used publicly here. Rankings count BuzzUp posts and comments from the last 24 hours, not external GIPHY trends. Search GIFs needs a search term. Images uploaded by other users are not offered for reuse yet.",
+        ],
+        [
+          "Edit your profile pictures",
+          "Choose a photo or GIF up to 8 MB, drag and zoom to crop your circular avatar or 3:1 cover, then save. Every new saved picture creates a public post; changing or removing your picture does not remove earlier posts. Reduced motion uses a still preview.",
+        ],
+        [
+          "Secure your account",
+          "Settings → Account includes an authenticator, ten single-use recovery codes and passkeys. Store recovery codes safely; a new list invalidates the previous one. Password sign-in requires your second factor when enabled. Passkeys provide an alternative using device verification, require a compatible browser and HTTPS or localhost, and do not send biometrics to BuzzUp. Your optional secondary phone has no SMS recovery yet.",
         ],
         [
           "Control your privacy",
-          "Open My profile to edit your name, birth date and bio. Your real name is hidden by default. The visibility setting makes it public on your profile and posts; email and birth date stay private. Declared information is not verified identity or proof of age.",
+          "Open My profile to edit your name, birth date, bio and optional details. Choose field visibility for gender, pronouns, location, website and interests; email, birth date and phone stay private. Your real name is hidden by default. The visibility setting makes it public on your profile and posts; email and birth date stay private. Declared information is not verified identity or proof of age.",
         ],
         [
           "About this development edition",
@@ -62,11 +81,27 @@ export default async function HelpPage() {
         ],
         [
           "Vídeos, Reels y GIF",
-          "Abre una publicación multimedia para ver el archivo y los comentarios en dos columnas en escritorio. Reels mantiene un marco vertical 9:16 con comentarios a la derecha; en móvil aparecen debajo. Usa ↑/↓ o la rueda sobre el vídeo para cambiar de reel. Sobre los comentarios, desplazas la conversación. Toca el vídeo para pausar o reanudar. Los controles flotantes de BuzzUp sitúan reproducción en el centro, sonido en una esquina y una línea fina de progreso en el borde. Los controles secundarios se ocultan al reproducir; mueve el puntero o usa Tab para recuperarlos. Incluyen saltos de ±10 segundos, progreso, sonido y pantalla completa. Los GIF solo tienen un botón para pausar la animación. Tu elección de sonido se conserva entre vídeos; con cookies funcionales, también al recargar. Si se bloquea la reproducción con audio, pulsa Reproducir con sonido. Los tres puntos reúnen opciones y la descarga permitida por el autor. Al comentar, adjunta imágenes/vídeo o pulsa GIF para buscar en GIPHY, elegir un resultado y publicarlo. Se abre un buscador, no los archivos del dispositivo. La búsqueda y sus archivos se cargan desde el proveedor externo. Reducir movimiento impide la reproducción automática, pero puedes pulsar Reproducir.",
+          "Abre una publicación multimedia para ver el archivo y los comentarios en dos columnas en escritorio. Reels mantiene un marco vertical 9:16 con comentarios a la derecha; en móvil aparecen debajo. Usa ↑/↓ o la rueda sobre el vídeo y las áreas vacías para cambiar de reel. Sobre los comentarios, desplazas la conversación. Toca el vídeo para pausar o reanudar. Los controles flotantes de BuzzUp sitúan reproducción en el centro, sonido en una esquina y una línea fina de progreso en el borde. Los controles secundarios se ocultan al reproducir; mueve el puntero o usa Tab para recuperarlos. Incluyen saltos de ±10 segundos, progreso, sonido y pantalla completa. Los GIF solo tienen un botón para pausar la animación. Tu elección de sonido se conserva entre vídeos; con cookies funcionales, también al recargar. Si se bloquea la reproducción con audio, pulsa Reproducir con sonido. Los tres puntos reúnen opciones y la descarga permitida por el autor. Al comentar, adjunta imágenes/vídeo o pulsa GIF para buscar en GIPHY, elegir un resultado y publicarlo. Se abre un buscador, no los archivos del dispositivo. La búsqueda y sus archivos se cargan desde el proveedor externo. Reducir movimiento impide la reproducción automática, pero puedes pulsar Reproducir.",
+        ],
+        [
+          "Categorías y hashtags",
+          "Selecciona o crea una categoría al publicar. Sigue tu curiosidad ordena hasta diez categorías con actividad pública de las últimas 24 horas; Ver todas las categorías abre el directorio. Escribe # para ver sugerencias de hashtags, usa flechas y Enter o pulsa una etiqueta en tendencia. Las etiquetas publicadas abren búsquedas exactas. La búsqueda también encuentra perfiles por username sin exponer datos personales ocultos.",
+        ],
+        [
+          "GIF populares en BuzzUp",
+          "Al crear una publicación, pulsa GIF populares en BuzzUp para reutilizar un GIF de GIPHY ya usado públicamente aquí. El ranking cuenta publicaciones y comentarios de BuzzUp de las últimas 24 horas, no tendencias externas. Buscar GIF requiere una palabra. Las imágenes de otros usuarios todavía no se ofrecen para reutilizar.",
+        ],
+        [
+          "Edita tus fotos",
+          "Elige foto o GIF de hasta 8 MB, arrastra y ajusta el zoom para recortar el avatar circular o la portada 3:1 y guarda. Cada imagen nueva guardada genera una publicación pública; cambiarla o quitarla no retira publicaciones anteriores. Reducir movimiento muestra una vista estática.",
+        ],
+        [
+          "Protege tu cuenta",
+          "Configuración → Cuenta incluye autenticador, diez códigos de recuperación de un uso y passkeys. Guarda los códigos; una nueva lista invalida la anterior. Entrar con contraseña requiere el segundo factor si está activo. Las passkeys son una alternativa con verificación del dispositivo, necesitan navegador compatible y HTTPS o localhost y no envían biometría a BuzzUp. El teléfono secundario opcional aún no permite recuperar por SMS.",
         ],
         [
           "Decide qué compartes",
-          "Abre Mi perfil para editar nombres, fecha de nacimiento y biografía. Tu nombre real está oculto por defecto. La opción de visibilidad lo hace público en tu perfil y publicaciones; correo y fecha de nacimiento siguen privados. Los datos declarados no equivalen a identidad ni edad verificadas.",
+          "Abre Mi perfil para editar nombres, fecha de nacimiento, biografía y datos opcionales. Elige por campo si publicas género, pronombres, ubicación, web e intereses; correo, nacimiento y teléfono permanecen privados. Tu nombre real está oculto por defecto. La opción de visibilidad lo hace público en tu perfil y publicaciones; correo y fecha de nacimiento siguen privados. Los datos declarados no equivalen a identidad ni edad verificadas.",
         ],
         [
           "Sobre esta edición de desarrollo",
@@ -77,25 +112,59 @@ export default async function HelpPage() {
     <main id="main" className="standalone help-page">
       <Brand />
       <h1>
-        {en ? "A little help to get started." : "Todo listo para empezar."}
+        {message(
+          locale,
+          "A little help to get started.",
+          "Todo listo para empezar.",
+        )}
       </h1>
       <p>
-        {en
-          ? "Your guide to the current BuzzUp experience."
-          : "Tu guía para la experiencia actual de BuzzUp."}
+        {message(
+          locale,
+          "Your guide to the current BuzzUp experience.",
+          "Tu guía para la experiencia actual de BuzzUp.",
+        )}
       </p>
       {sections.map(([title, body]) => (
         <section key={title}>
-          <h2>{title}</h2>
-          <p>{body}</p>
+          <h2>{message(locale, title)}</h2>
+          <p>{message(locale, body)}</p>
         </section>
       ))}
+      <section>
+        <h2>
+          {message(locale, "Language and publishing", "Idioma y publicaciones")}
+        </h2>
+        <p>
+          {message(
+            locale,
+            "Legal documents and account emails follow your selected language. Internal links keep it when you reload. The wider post editor scrolls while Publish stays visible. In option lists, use the arrow keys, Enter to choose and Escape to close the list.",
+            "Los documentos legales y correos de cuenta usan el idioma elegido. Los enlaces internos lo conservan al recargar. El editor de publicación es más amplio: desplaza su contenido mientras Publicar sigue visible. En las listas usa las flechas, Enter para elegir y Escape para cerrar la lista.",
+          )}
+        </p>
+      </section>
+      <section>
+        <h2>
+          {message(
+            locale,
+            "Legal agreements saved",
+            "Acuerdos legales guardados",
+          )}
+        </h2>
+        <p>
+          {message(
+            locale,
+            "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.",
+            "Guardar cambios del perfil también guarda los cuatro acuerdos que marques. Configuración muestra el registro guardado. La descripción va encima de los archivos y los GIF conservan sus proporciones. En Compartir puedes republicar una publicación pública en tu perfil o copiar el enlace de un perfil.",
+          )}
+        </p>
+      </section>
       <div className="help-actions">
         <Link className="button button-coral" href="/">
-          {en ? "Back to BuzzUp" : "Volver a BuzzUp"}
+          {message(locale, "Back to BuzzUp", "Volver a BuzzUp")}
         </Link>
         <Link href="/normas">
-          {en ? "Community guidelines" : "Normas de convivencia"}
+          {message(locale, "Community guidelines", "Normas de convivencia")}
         </Link>
       </div>
     </main>

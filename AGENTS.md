@@ -6,7 +6,7 @@ These project rules apply to any AI coding agent reading this repository. Respon
 
 - This workspace contains the specification, project-local skills and the first working social increment. Read README.md for implemented scope, startup and verification; the specification also includes future capabilities.
 - Start with `BUZZUP_PLAN_DE_PRODUCCION.md`, then `especificacion/00_DECISIONES_Y_ALCANCE.md` and only the documents relevant to the task.
-- BuzzUp is a global, ES/EN, adult-oriented general social network. It is not an art-only marketplace.
+- BuzzUp is a global, adult-oriented general social network with ES/EN/PT/FR/DE/RU/ZH/JA UI, legal drafts and transactional email. It is not an art-only marketplace.
 - Real registration information is private by default; public usernames are unique. User-controlled field visibility must be enforced in server projections, search, mentions, notifications and media.
 - Consensual adult explicit content is part of the requested product, subject to eligibility, markets, evidence and moderation. Eligible users may opt in to seeing it in feeds. Do not silently change that decision.
 - Subscription capabilities include creating clubs/communities; participation can be free. Payment status, verified identity, age assurance and moderator role are different facts.
@@ -40,7 +40,7 @@ These project rules apply to any AI coding agent reading this repository. Respon
 - Read `especificacion/02_PANTALLAS_Y_RECORRIDOS.md` and `03_DISENO_Y_MOVIMIENTO.md` for UI work.
 - Use tokens, accessible primitives and purposeful motion. Preserve keyboard operation, focus, reduced motion, scroll position and browser navigation.
 - Every shipped screen covers loading, empty, error, forbidden/unavailable, processing/review and successful states as applicable.
-- ES/EN includes errors, email, policy, moderation and billing, not only navigation. Content language is independent of UI language.
+- All supported locales include shipped errors, transactional email, legal drafts and account flows, not only navigation. Content language is independent of UI language.
 - User messages must say clearly what happened and what to do next, using plain language and matching action labels. Do not say an email was sent when only a request was accepted or when no delivery applies. Keep public account-recovery responses private and conditional without implying failure or delivery.
 - Keep interactive client boundaries small; do not share mutable per-user server state or cache private responses globally.
 - Optimistic interactions must reconcile or roll back; preserve drafts and discard obsolete search responses.

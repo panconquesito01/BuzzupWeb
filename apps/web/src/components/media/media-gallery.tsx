@@ -1,6 +1,8 @@
 "use client";
+import { message, formatMessage } from "@/lib/i18n/messages";
+
 import { useState } from "react";
-import Image from "next/image";
+import { MotionImage } from "./motion-image";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import type { Media, Locale } from "@/lib/api";
 import { Sheet } from "@/components/ui";
@@ -25,24 +27,18 @@ export function MediaGallery({
 }) {
   const [index, setIndex] = useState(0),
     [lightbox, setLightbox] = useState(false);
-  const en = locale === "en",
-    selected = media[Math.min(index, Math.max(0, media.length - 1))];
+  const selected = media[Math.min(index, Math.max(0, media.length - 1))];
   if (!selected) return null;
   const image = (m: Media) => (
-    <Image
-      src={m.url}
-      width={m.width}
-      height={m.height}
-      alt={m.alt}
-      unoptimized
-    />
+    <MotionImage src={m.url} width={m.width} height={m.height} alt={m.alt} />
   );
   function stage() {
     return (
       <div
         className={`media-stage ${selected.kind === "video" ? "stage-video" : ""}`}
       >
-        {selected.kind === "image" ? (
+        {selected.kind === "image" ||
+        (selected.kind === "gif" && selected.url.includes("animated=1")) ? (
           image(selected)
         ) : (
           <VideoPlayer
@@ -61,14 +57,18 @@ export function MediaGallery({
         {media.length > 1 && (
           <nav
             className="media-pagination"
-            aria-label={en ? "Post images" : "Imágenes de la publicación"}
+            aria-label={message(
+              locale,
+              "Post images",
+              "Imágenes de la publicación",
+            )}
           >
             <button
               type="button"
               className="icon-button"
               disabled={index === 0}
               onClick={() => setIndex((i) => i - 1)}
-              aria-label={en ? "Previous image" : "Imagen anterior"}
+              aria-label={message(locale, "Previous image", "Imagen anterior")}
             >
               <ChevronLeft size={21} />
             </button>
@@ -80,7 +80,7 @@ export function MediaGallery({
               className="icon-button"
               disabled={index >= media.length - 1}
               onClick={() => setIndex((i) => i + 1)}
-              aria-label={en ? "Next image" : "Imagen siguiente"}
+              aria-label={message(locale, "Next image", "Imagen siguiente")}
             >
               <ChevronRight size={21} />
             </button>
@@ -94,7 +94,8 @@ export function MediaGallery({
     <div className="media-gallery">
       <div className={`media-grid media-count-${media.length}`}>
         {media.map((m, i) =>
-          m.kind === "image" ? (
+          m.kind === "image" ||
+          (m.kind === "gif" && m.url.includes("animated=1")) ? (
             <button
               type="button"
               key={m.id}
@@ -105,7 +106,12 @@ export function MediaGallery({
                   setLightbox(true);
                 }
               }}
-              aria-label={en ? `Open image ${i + 1}` : `Abrir imagen ${i + 1}`}
+              aria-label={formatMessage(
+                locale,
+                "Open image {0}",
+                "Abrir imagen {0}",
+                [i + 1],
+              )}
             >
               {image(m)}
             </button>
@@ -128,7 +134,11 @@ export function MediaGallery({
                   onClick={onOpen}
                 >
                   <Play size={15} />
-                  {en ? "Open video and comments" : "Abrir vídeo y comentarios"}
+                  {message(
+                    locale,
+                    "Open video and comments",
+                    "Abrir vídeo y comentarios",
+                  )}
                 </button>
               )}
             </div>
@@ -138,9 +148,9 @@ export function MediaGallery({
       <Sheet
         open={lightbox}
         onOpenChange={setLightbox}
-        title={en ? "Post image" : "Imagen de la publicación"}
+        title={message(locale, "Post image", "Imagen de la publicación")}
         description={selected.alt || "BuzzUp"}
-        closeLabel={en ? "Close" : "Cerrar"}
+        closeLabel={message(locale, "Close", "Cerrar")}
         wide
         layout="media"
       >

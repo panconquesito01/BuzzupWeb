@@ -331,7 +331,6 @@
   margin-bottom: 16px;
 }
 .post-header {
-  order: 0;
   display: flex;
   gap: 11px;
   align-items: center;
@@ -406,9 +405,6 @@
   border-radius: 8px;
   font-size: 14px;
 }
-.post-copy {
-  order: 1;
-}
 .post-body {
   font-size: 17px;
   line-height: 1.65;
@@ -417,7 +413,6 @@
   margin: 16px 0;
 }
 .post-art {
-  order: 2;
   position: relative;
   display: block;
   width: 100%;
@@ -429,13 +424,8 @@
 }
 .post-visual .post-art {
   margin-top: 17px;
-  order: 1;
-}
-.post-visual .post-copy {
-  order: 2;
 }
 .post-meta {
-  order: 3;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -454,7 +444,6 @@
   margin-left: auto;
 }
 .post-actions {
-  order: 4;
   display: flex;
   align-items: center;
   border-top: 1px solid var(--line);

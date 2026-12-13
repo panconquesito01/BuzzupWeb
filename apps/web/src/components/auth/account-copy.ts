@@ -1,3 +1,4 @@
+import { translateRecord } from "@/lib/i18n/messages";
 import type { Locale } from "@/lib/api";
 const messages = {
   es: {
@@ -93,5 +94,5 @@ const messages = {
   },
 };
 export function accountCopy(locale: Locale) {
-  return messages[locale];
+  return translateRecord(locale, messages.en, messages.es);
 }

@@ -98,3 +98,23 @@ D24 — El propietario eligió GIPHY para el buscador de GIF y facilitó una cla
 GIF sin barra ni controles de vídeo; reproductor propio con saltos de ±10 segundos; cambio de Reels por rueda sobre el vídeo y flechas ↑/↓; la elección de audio se mantiene entre vídeos. Implementado con preferencia durante la visita y persistencia entre visitas solo con cookies funcionales. Menús, selectores, escritura, comentarios y pantalla completa conservan sus interacciones.
 
 Refinamiento de D25: el propietario pide una composición social tomando TikTok e Instagram como referencias visuales. Reproducción central, utilidades flotantes, progreso mínimo y ocultación de secundarios durante reproducción; conservar operación táctil/teclado, GIF sin barra y saltos de 10 segundos.
+
+### D26 — Perfil completo y seguridad (confirmado, 2026-12-12)
+
+El propietario decidió publicar siempre los reemplazos guardados de avatar y portada, mantener correo obligatorio y teléfono secundario opcional, e incluir ahora TOTP, códigos de recuperación y passkeys. No esperar a una entrega posterior de seguridad.
+
+Editor amplio con recorte circular de avatar 512 × 512 y portada 1500 × 500, GIF animado y publicación pública por cada imagen cambiada. No se duplican posts al guardar sin cambios; eliminar/reemplazar imágenes no retira publicaciones anteriores. Datos opcionales después del registro, visibilidad del servidor por campo y consentimiento comercial independiente. Nunca publicar email, DOB ni teléfono. No pedir documentos, biometría ni datos financieros en el registro.
+
+Implementación local: passkeys son acceso primario alternativo con verificación del dispositivo; contraseña con 2FA requiere autenticador o recuperación de un uso. No hay SMS ni verificación real de identidad/edad. Detalles de implementación y límites: docs/tecnica/PERFILES_Y_SEGURIDAD.md.
+
+### D27 — Descubrimiento e idiomas (confirmado, 2026-12-12)
+
+El propietario pide portugués, francés, alemán, ruso, chino y japonés adicionales; categorías elegidas o creadas por el autor al publicar, con ranking24h y opción de ver todas. No se contrata clasificación IA. Para tendencias multimedia en este incremento, usar solo referencias GIPHY ya utilizadas públicamente dentro de BuzzUp; imágenes de usuarios quedan después. No confundir popularidad interna con tendencias de la API externa.
+
+Implementación: hasta10categorías,10hashtags y20GIF públicos elegibles, priorizando autores distintos y después usos. Directorio paginado de categorías públicas con actividad; nombres normalizados evitan variantes por mayúsculas/espacios. No poblar con popularidad ficticia. Hashtags con autocompletado, perfiles navegables y búsqueda por username sin exponer identidad oculta. Comentarios con acciones diferenciadas y permalink bajo permisos. Rueda de Reels disponible fuera del vídeo salvo controles/conversación/overlays.
+
+Los seis idiomas nuevos son catálogos iniciales pendientes de revisión lingüística. D28 amplía documentos legales y correos a los mismos ocho idiomas. Detalle: docs/tecnica/DESCUBRIMIENTO_E_IDIOMAS.md.
+
+### D28 — Idioma integral y controles cómodos (confirmado, 2026-12-13)
+
+Interfaz, 18 borradores legales y correos de confirmación/reenvío/recuperación deben respetar el idioma elegido. El usuario autorizó expresamente enviar solo textos públicos de borradores legales y plantillas de correo a Google Translate para obtener traducciones estáticas; no datos de cuentas ni secretos. Se conserva el idioma en enlaces y recibos. Los documentos no se consideran aprobados jurídicamente ni revisados por hablantes nativos. Desplegables coherentes en todas las pantallas y editor de publicación más amplio, responsive y con acción accesible.

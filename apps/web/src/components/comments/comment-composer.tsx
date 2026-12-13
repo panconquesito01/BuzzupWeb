@@ -1,4 +1,6 @@
 "use client";
+import { message } from "@/lib/i18n/messages";
+
 import { useId, useRef, useState, type FormEvent } from "react";
 import { Send, X } from "lucide-react";
 import {
@@ -39,8 +41,7 @@ export function CommentComposer({
   initialBody: string;
   onDraftChange: (s: string) => void;
 }) {
-  const en = locale === "en",
-    id = useId();
+  const id = useId();
   const key = `buzzup:draft:comment:${me.id}:${postId}:${parent?.id ?? "root"}`,
     storage = useDraftStorage();
   const [state, setState] = useState<Draft>(() => {
@@ -139,7 +140,8 @@ export function CommentComposer({
       {parent && (
         <div className="comment-replying">
           <span>
-            {en ? "Replying to " : "Respondiendo a "}@{parent.username}
+            {message(locale, "Replying to ", "Respondiendo a ")}@
+            {parent.username}
           </span>
           <button
             type="button"
@@ -173,7 +175,7 @@ export function CommentComposer({
           <button
             type="button"
             className="icon-button"
-            aria-label={en ? "Remove GIF" : "Quitar GIF"}
+            aria-label={message(locale, "Remove GIF", "Quitar GIF")}
             disabled={busy}
             onClick={() => change({ gifId: null })}
           >
@@ -198,8 +200,8 @@ export function CommentComposer({
         />
         <button
           className="comment-send"
-          aria-label={en ? "Post comment" : "Publicar comentario"}
-          title={en ? "Post comment" : "Publicar comentario"}
+          aria-label={message(locale, "Post comment", "Publicar comentario")}
+          title={message(locale, "Post comment", "Publicar comentario")}
           disabled={
             busy ||
             uploading ||
@@ -218,9 +220,11 @@ export function CommentComposer({
             disabled={busy || uploading}
             onChange={(e) => change({ allowDownloads: e.target.checked })}
           />
-          {en
-            ? "Allow downloads of my attachments"
-            : "Permitir la descarga de mis archivos"}
+          {message(
+            locale,
+            "Allow downloads of my attachments",
+            "Permitir la descarga de mis archivos",
+          )}
         </label>
       )}
       {error && (
@@ -230,7 +234,7 @@ export function CommentComposer({
       )}
       {success && (
         <p className="comment-success" role="status">
-          {en ? "Comment posted." : "Comentario publicado."}
+          {message(locale, "Comment posted.", "Comentario publicado.")}
         </p>
       )}
     </form>

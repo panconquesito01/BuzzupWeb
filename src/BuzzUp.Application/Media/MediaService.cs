@@ -3,10 +3,10 @@ using BuzzUp.Domain.Media;
 namespace BuzzUp.Application;
 public sealed class MediaService(IMediaAssetStore store,IMediaFiles files,IClock clock)
 {
- public async Task<MediaView> UploadAsync(Guid actor,MediaPurpose purpose,string alt,Stream input,CancellationToken ct)
+ public async Task<MediaView> UploadAsync(Guid actor,MediaPurpose purpose,string alt,Stream input,CancellationToken ct,MediaCrop? crop=null)
  {
   if (!Enum.IsDefined(purpose) || alt.Length>500) throw new RuleViolation("media_invalid");
-  var result=await files.ProcessAsync(input,purpose,ct);
+  var result=await files.ProcessAsync(input,purpose,ct,crop);
   var asset=MediaAsset.Create(Guid.CreateVersion7(),actor,result.Kind,purpose,result.StorageKey,result.PosterKey,result.MimeType,result.Width,result.Height,result.Duration,alt,clock.UtcNow);
   try {await store.AddAsync(asset,ct);} catch {await files.DeleteAsync(result,CancellationToken.None);throw;}
   return View(asset);

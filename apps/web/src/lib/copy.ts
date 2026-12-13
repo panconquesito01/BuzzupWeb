@@ -1,3 +1,4 @@
+import { message, translateRecord } from "./i18n/messages";
 import type { Locale } from "./api";
 export const dictionary = {
   es: {
@@ -74,7 +75,7 @@ export const dictionary = {
     public: "Público",
     followers: "Seguidores",
     audience: "Quién puede verlo",
-    topic: "Tema",
+    topic: "Categoría",
     content: "Contenido de la publicación",
     draft: "Borrador guardado en este navegador",
     noAccount: "¿Primera vez aquí?",
@@ -200,7 +201,7 @@ export const dictionary = {
     public: "Public",
     followers: "Followers",
     audience: "Who can see this",
-    topic: "Topic",
+    topic: "Category",
     content: "Post content",
     draft: "Draft saved in this browser",
     noAccount: "New here?",
@@ -253,12 +254,42 @@ export const dictionary = {
     readMore: "Read more",
     readLess: "Read less",
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies Record<"es" | "en", Record<string, string>>;
 export function copy(locale: Locale) {
-  return dictionary[locale];
+  return translateRecord(locale, dictionary.en, dictionary.es);
 }
-const errors: Record<Locale, Record<string, string>> = {
+const errors: Record<"es" | "en", Record<string, string>> = {
   es: {
+    topic_invalid:
+      "Escribe una categoría de 2 a 40 caracteres: letras, números, espacios o guiones.",
+    hashtags_limit:
+      "Puedes añadir hasta 20 hashtags distintos en una publicación.",
+    crop_invalid:
+      "El recorte no es válido. Ajusta de nuevo la imagen y vuelve a intentarlo.",
+    profile_changed:
+      "El perfil cambió en otra ventana. Vuelve a abrir el editor para revisar los cambios.",
+    profile_details_invalid:
+      "Revisa los datos del perfil: hasta 10 intereses de 30 caracteres y los límites indicados en cada campo.",
+    phone_invalid:
+      "Escribe el teléfono con + y el código de país, sin espacios. Ejemplo: +573001234567.",
+    website_invalid:
+      "Escribe un sitio web completo que empiece por https:// o http://.",
+    security_proof_invalid:
+      "La contraseña actual no es correcta. Revísala e inténtalo de nuevo.",
+    security_code_invalid:
+      "El código no es válido o ya se usó. Usa el código actual del autenticador o uno de recuperación sin usar.",
+    security_change_failed:
+      "No pudimos guardar el cambio de seguridad. Vuelve a revisar su estado antes de reintentar.",
+    passkey_invalid:
+      "No pudimos verificar la passkey. Inténtalo de nuevo desde el dispositivo donde la registraste.",
+    passkey_limit:
+      "Ya tienes 10 passkeys. Elimina una antes de registrar otra.",
+    two_factor_already_enabled:
+      "El autenticador ya está activo. Revisa la sección de seguridad.",
+    two_factor_not_enabled:
+      "Activa primero el autenticador para generar códigos de recuperación.",
+    two_factor_expired:
+      "Este intento de acceso caducó. Vuelve a entrar con tu correo y contraseña.",
     gif_not_configured:
       "El buscador de GIF todavía no está configurado. Inténtalo más tarde.",
     gif_service_unavailable:
@@ -334,6 +365,34 @@ const errors: Record<Locale, Record<string, string>> = {
       "Esta categoría todavía no está habilitada.",
   },
   en: {
+    topic_invalid:
+      "Use a category of 2–40 characters: letters, numbers, spaces or hyphens.",
+    hashtags_limit: "You can add up to 20 different hashtags to a post.",
+    crop_invalid: "The crop is invalid. Adjust the image and try again.",
+    profile_changed:
+      "The profile changed in another window. Reopen the editor to review it.",
+    profile_details_invalid:
+      "Check your profile fields: up to 10 interests of 30 characters and the limits shown for each field.",
+    phone_invalid:
+      "Enter the phone with + and its country code, without spaces. Example: +573001234567.",
+    website_invalid:
+      "Enter a full website address starting with https:// or http://.",
+    security_proof_invalid:
+      "Your current password is incorrect. Check it and try again.",
+    security_code_invalid:
+      "The code is invalid or already used. Use the current authenticator code or an unused recovery code.",
+    security_change_failed:
+      "We could not save the security change. Check its current state before retrying.",
+    passkey_invalid:
+      "We could not verify the passkey. Try again using the device where you registered it.",
+    passkey_limit:
+      "You already have 10 passkeys. Remove one before adding another.",
+    two_factor_already_enabled:
+      "The authenticator is already enabled. Check security settings.",
+    two_factor_not_enabled:
+      "Enable the authenticator before generating recovery codes.",
+    two_factor_expired:
+      "This sign-in attempt expired. Sign in again with your email and password.",
     gif_not_configured:
       "GIF search is not configured yet. Please try again later.",
     gif_service_unavailable:
@@ -411,5 +470,9 @@ export function errorText(error: unknown, locale: Locale) {
     error && typeof error === "object" && "code" in error
       ? String(error.code)
       : "service_unavailable";
-  return errors[locale][code] ?? errors[locale].service_unavailable;
+  return message(
+    locale,
+    errors.en[code] ?? errors.en.service_unavailable,
+    errors.es[code] ?? errors.es.service_unavailable,
+  );
 }

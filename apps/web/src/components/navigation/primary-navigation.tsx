@@ -1,5 +1,7 @@
 "use client";
-import Link from "next/link";
+import { message } from "@/lib/i18n/messages";
+
+import Link from "@/components/navigation/localized-link";
 import { usePathname } from "next/navigation";
 import {
   Compass,
@@ -50,7 +52,7 @@ export function PrimaryNavigation({
     },
     {
       key: "settings",
-      label: locale === "es" ? "Configuración" : "Settings",
+      label: message(locale, "Settings", "Configuración"),
       Icon: Settings,
       href: "/settings",
     },
@@ -61,12 +63,8 @@ export function PrimaryNavigation({
         className={mobile ? "mobile-nav" : "primary-navigation"}
         aria-label={
           mobile
-            ? locale === "es"
-              ? "Navegación móvil"
-              : "Mobile navigation"
-            : locale === "es"
-              ? "Navegación principal"
-              : "Main navigation"
+            ? message(locale, "Mobile navigation", "Navegación móvil")
+            : message(locale, "Main navigation", "Navegación principal")
         }
       >
         {items
@@ -113,7 +111,11 @@ export function PrimaryNavigation({
                 }}
               >
                 <Icon size={22} />
-                <span>{label}</span>
+                <span>
+                  {mobile && key === "profile"
+                    ? message(locale, "Profile", "Perfil")
+                    : label}
+                </span>
                 {active && !mobile && <span className="active-dot" />}
               </Link>
             );
