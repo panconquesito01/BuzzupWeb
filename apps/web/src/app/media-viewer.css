@@ -1,0 +1,224 @@
+.media-stage {
+  outline: none;
+}
+.media-stage:focus-visible {
+  outline: 2px solid #b3c2ff;
+  outline-offset: -3px;
+}
+.media-stage-surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.media-stage-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.media-stage-image > picture {
+  display: contents;
+}
+.media-stage-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.media-stage-surface > .video-player,
+.media-stage-surface > .video-player > video {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+.media-stage.media-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+.media-step {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #080c159e;
+  color: white;
+  backdrop-filter: blur(12px);
+}
+.media-step-prev {
+  left: 16px;
+}
+.media-step-next {
+  right: 16px;
+}
+.media-step:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.media-step:not(:disabled):hover {
+  background: #27334bd9;
+}
+.media-step:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.media-file-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-top: 1px solid #ffffff17;
+  background: #0e1420;
+  color: #f1f4fb;
+}
+.media-file-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.media-file-thumbnails {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+.media-file-thumbnails button {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #263145;
+  color: white;
+  padding: 0;
+  opacity: 0.6;
+}
+.media-file-thumbnails button[aria-current="true"] {
+  border-color: white;
+  opacity: 1;
+}
+.media-file-thumbnails button:focus-visible {
+  outline: 2px solid #b3c2ff;
+  outline-offset: 1px;
+  opacity: 1;
+}
+.media-file-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gif-open-target {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.gif-open-target > span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  background: #080c15a6;
+  color: white;
+}
+.gif-open-target:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+.gif-playback-toggle {
+  z-index: 4;
+}
+@media (max-width: 650px) {
+  .media-step {
+    width: 40px;
+    height: 40px;
+  }
+  .media-step-prev {
+    left: 10px;
+  }
+  .media-step-next {
+    right: 10px;
+  }
+  .media-file-strip {
+    gap: 8px;
+    padding: 8px;
+  }
+  .media-file-thumbnails button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .media-stage-image {
+    animation: media-file-reveal 140ms ease-out;
+  }
+  .media-file-thumbnails button {
+    transition:
+      opacity 140ms ease,
+      border-color 140ms ease;
+  }
+}
+@keyframes media-file-reveal {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.conversation-stage {
+  position: relative;
+}
+.media-return-post {
+  position: absolute;
+  z-index: 8;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 70px);
+  padding: 9px 12px;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  background: #080c15d9;
+  color: #fff;
+  font-size: 12px;
+  text-align: left;
+}
+.media-return-post:focus-visible {
+  outline: 2px solid #b3c2ff;
+  outline-offset: 2px;
+}

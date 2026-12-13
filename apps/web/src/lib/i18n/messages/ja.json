@@ -582,5 +582,13 @@
   "Share profile": "プロフィールを共有",
   "Your profile only shows public information.": "プロフィールには公開情報のみが表示されます。",
   "Read the current documents and select each agreement before saving.": "現在の文書を読み、保存する前に各規約への同意を選択してください。",
-  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "プロフィールの変更を保存すると、選択した4つの規約への同意も保存されます。設定で保存記録を確認できます。説明はメディアの上に表示され、GIF は元の縦横比を維持します。共有メニューでは公開投稿を自分のプロフィールに再投稿したり、プロフィールへのリンクをコピーしたりできます。"
+  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "プロフィールの変更を保存すると、選択した4つの規約への同意も保存されます。設定で保存記録を確認できます。説明はメディアの上に表示され、GIF は元の縦横比を維持します。共有メニューでは公開投稿を自分のプロフィールに再投稿したり、プロフィールへのリンクをコピーしたりできます。",
+  "Post files": "投稿のファイル",
+  "Previous file": "前のファイル",
+  "Next file": "次のファイル",
+  "View file {0} of {1}": "{1} 件中 {0} 件目のファイルを表示",
+  "Open GIF and comments": "GIF とコメントを開く",
+  "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "写真や GIF を開くと、コメントと一緒に大きく表示できます。矢印やサムネイルで投稿内のファイルを切り替えられます。スマートフォンでは横にスワイプしてください。閲覧中も返信の下書きは保持されます。",
+  "Back to post": "投稿に戻る",
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "コメントの添付ファイルも同じビューアーを使います。「投稿に戻る」を選択すると元の表示に戻れます。"
 }

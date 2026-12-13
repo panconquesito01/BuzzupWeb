@@ -17,7 +17,7 @@ export function SocialPost({
   post: Post;
   me: Account | null;
   locale: Locale;
-  onOpen: () => void;
+  onOpen: (mediaIndex?: number) => void;
   onChanged: () => Promise<unknown>;
   onAuth: () => void;
   hideMedia?: boolean;

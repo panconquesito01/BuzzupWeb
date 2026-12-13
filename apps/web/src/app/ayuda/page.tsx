@@ -159,6 +159,23 @@ export default function HelpPage() {
           )}
         </p>
       </section>
+      <section>
+        <h2>{message(locale, "Post files", "Archivos de la publicación")}</h2>
+        <p>
+          {message(
+            locale,
+            "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.",
+            "Pulsa una foto o GIF para verlo en grande con sus comentarios. Usa las flechas o miniaturas para recorrer la publicación; en el teléfono, desliza horizontalmente. El borrador de tu respuesta se conserva mientras navegas.",
+          )}
+        </p>
+      </section>
+      <p>
+        {message(
+          locale,
+          "Attachments in comments use the same viewer. Choose Back to post to return.",
+          "Los adjuntos de los comentarios usan el mismo visor. Elige Volver a la publicación para regresar.",
+        )}
+      </p>
       <div className="help-actions">
         <Link className="button button-coral" href="/">
           {message(locale, "Back to BuzzUp", "Volver a BuzzUp")}

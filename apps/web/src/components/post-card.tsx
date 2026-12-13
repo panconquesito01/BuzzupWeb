@@ -42,7 +42,7 @@ export function PostCard({
   post: Post;
   me: Account | null;
   locale: Locale;
-  onOpen: () => void;
+  onOpen: (mediaIndex?: number) => void;
   onLike: () => void;
   onSave: () => void;
   onFollow: () => void;
@@ -158,7 +158,7 @@ export function PostCard({
             <MoreHorizontal size={20} />
           </summary>
           <div onClick={() => setMenuOpen(false)}>
-            <button onClick={onOpen}>{t.view}</button>
+            <button onClick={() => onOpen()}>{t.view}</button>
             <button onClick={onShare}>{t.share}</button>
             {me?.id === p.authorId && !!p.media?.length && onDownloads && (
               <button onClick={onDownloads}>
@@ -212,7 +212,7 @@ export function PostCard({
         <button
           className={`post-art art-${p.illustration}`}
           aria-label={t.view}
-          onClick={onOpen}
+          onClick={() => onOpen()}
         >
           {p.illustration === "studio" ? (
             <>
@@ -265,7 +265,12 @@ export function PostCard({
       )}
       {!hideMedia && p.gifId && (
         <div className="post-catalog-gif">
-          <CatalogGif id={p.gifId} locale={locale} presentation="post" />
+          <CatalogGif
+            id={p.gifId}
+            locale={locale}
+            presentation="post"
+            onOpen={() => onOpen(0)}
+          />
         </div>
       )}
       <div className="post-meta">
@@ -290,7 +295,7 @@ export function PostCard({
             )}
           </span>
         </button>
-        <button aria-label={t.reply} onClick={onOpen}>
+        <button aria-label={t.reply} onClick={() => onOpen()}>
           <MessageCircle size={19} />
           <span>
             {new Intl.NumberFormat(locale, { notation: "compact" }).format(

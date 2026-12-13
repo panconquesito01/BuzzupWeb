@@ -196,3 +196,11 @@ Si tus acuerdos están pendientes al editar el perfil, marca los cuatro y pulsa 
 La descripción de una publicación aparece antes de sus archivos. Los GIF publicados usan la versión original disponible de GIPHY y su proporción natural; se reducen si no caben en pantalla. Las vistas previas permanecen compactas. No tienen una barra de controles de vídeo.
 
 En **Compartir** de una publicación pública encontrarás **Republicar en mi perfil**; después aparece en **Mi perfil → Republicaciones** y puedes deshacerla. Una publicación solo para seguidores conserva sus permisos y no ofrece republicación pública. En la cabecera de tu perfil también tienes **Compartir** para copiar su enlace o utilizar el menú de compartir del dispositivo.
+
+## Abrir archivos en grande
+
+Pulsa una imagen o un GIF de una publicación para abrir el visor. Se muestra exactamente el archivo elegido. En escritorio los comentarios están a la derecha; en móvil, debajo del archivo. Si hay varios archivos, usa las flechas laterales o las miniaturas inferiores. Con el foco en el visor también puedes usar ←/→; en móvil puedes deslizar horizontalmente sobre la imagen. El borrador del comentario se conserva mientras recorres la publicación.
+
+El GIF conserva un botón de pausa independiente en su esquina. Cierra el visor con la X o Escape para volver al archivo original. Iniciar sesión para responder reemplaza temporalmente el visor y, al regresar, conserva el archivo seleccionado.
+
+Las imágenes y los GIF de los comentarios también se amplían en el mismo visor. Usa **Volver a la publicación** para recuperar los archivos originales; no se abre una segunda ventana.

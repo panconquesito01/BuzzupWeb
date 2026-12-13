@@ -27,6 +27,7 @@ import { ShareMenu } from "@/components/sharing/share-menu";
 type Pane = {
   kind: "followers" | "following" | "edit" | "post" | "legal";
   id?: string;
+  mediaIndex?: number;
 };
 export function ProfilePage({
   username,
@@ -369,9 +370,9 @@ export function ProfilePage({
                     post={post}
                     me={me ?? null}
                     locale={locale}
-                    onOpen={() => {
+                    onOpen={(mediaIndex) => {
                       setReplyDraft("");
-                      show({ kind: "post", id: post.id });
+                      show({ kind: "post", id: post.id, mediaIndex });
                     }}
                     onChanged={refresh}
                     onAuth={auth}
@@ -427,6 +428,10 @@ export function ProfilePage({
             key={pane.id + viewer}
             id={pane.id}
             initialPost={posts.find((p) => p.id === pane.id)}
+            initialMediaIndex={pane.mediaIndex}
+            onMediaIndexChange={(mediaIndex) =>
+              setDialog((d) => ({ ...d, pane: { ...d.pane, mediaIndex } }))
+            }
             me={me ?? null}
             locale={locale}
             draft={replyDraft}

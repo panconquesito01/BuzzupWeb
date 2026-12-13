@@ -90,3 +90,15 @@ Las tarjetas siguen el orden del DOM: autor, texto, medios/GIF, categoría y acc
 ShareMenu expone opcionalmente onRepost/isReposted/repostPending; PostCard solo proporciona la acción cuando Audience es Public. Los handlers existentes conservan la autorización, reversión en error e idempotencia. El menú del perfil acepta un destino discriminado profileUsername en lugar de postId; construye únicamente la ruta pública `/u/{username}`. Copiar/compartir no agrega información privada al enlace. El backend mantiene la prohibición de republicar Followers.
 
 La presentación stage del GIF ocupa el visor y utiliza object-fit: contain en un área flexible, conservando la proporción sin invadir los comentarios de móvil. La pausa sigue disponible y el contenido animado respeta movimiento reducido.
+
+## Visor ampliado y selección de archivos (2026-12-13)
+
+PostCard y SocialPost propagan un índice opcional al abrir MediaGallery; SocialApp/ProfilePage lo guardan en el panel y Conversation lo entrega como initialMediaIndex. Abrir desde comentarios conserva el recorrido habitual; abrir una miniatura comienza en ese archivo. El retorno desde acceso conserva id/índice, sin apilar diálogos. Los cambios de archivo no remontan Conversation ni CommentComposer: el hilo y el borrador permanecen.
+
+useMediaNavigation concentra índice limitado al rango disponible, foco, flechas cuando el foco está en el escenario y deslizamiento táctil de50px con predominio horizontal1.4. Excluye campos editables, controles de vídeo, menús, modificadores y pantalla completa. MediaGallery dibuja superficie contenida, flechas, contador anunciado y miniaturas con aria-current. El escenario usa una columna explícita minmax(0,1fr) para llenar el ancho móvil. Los estilos viven en media-viewer.css y respetan movimiento reducido.
+
+CatalogGif pasa una acción opcional de apertura a VideoPlayer. La superficie GIF tiene un botón accesible con zoom, separado del botón de pausa por orden de capas. El GIF abierto se sigue renderizando en la presentación stage con comentarios. Las URLs/rendiciones y la protección de medios no cambian; no se copian archivos del proveedor. El reproductor de vídeo permanece operativo dentro de la nueva superficie y el coordinador de reproducción pausa el origen.
+
+Esta entrega conserva la regla existente de adjuntos por publicación (varias imágenes o un vídeo; GIF de catálogo independiente). No habilita nuevas combinaciones de archivos ni modifica permisos o contratos de API.
+
+MediaViewerContext ofrece una selección local a CommentItem. Los adjuntos ya autorizados del comentario sustituyen solo la fuente del panel grande, manteniendo el hilo/autor y borrador. Cambiar de colección remonta MediaGallery por clave de comentario/revisión; cambiar su índice conserva la misma colección. Volver a la publicación restaura su índice anterior. El contexto se desmonta con la conversación/identidad; no persiste archivos privados ni crea un segundo Sheet. La superficie permite pan vertical y pinch-zoom del navegador además del gesto horizontal de un dedo.

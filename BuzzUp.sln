@@ -61,6 +61,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E68
 		apps\web\src\app\discovery.css = apps\web\src\app\discovery.css
 		apps\web\src\app\controls.css = apps\web\src\app\controls.css
 		apps\web\src\app\not-found.tsx = apps\web\src\app\not-found.tsx
+		apps\web\src\app\media-viewer.css = apps\web\src\app\media-viewer.css
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
@@ -214,6 +215,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{A0DEBFEA
 		apps\web\src\components\media\video-controls.tsx = apps\web\src\components\media\video-controls.tsx
 		apps\web\src\components\media\use-video-controls.ts = apps\web\src\components\media\use-video-controls.ts
 		apps\web\src\components\media\motion-image.tsx = apps\web\src\components\media\motion-image.tsx
+		apps\web\src\components\media\use-media-navigation.ts = apps\web\src\components\media\use-media-navigation.ts
+		apps\web\src\components\media\media-viewer-context.tsx = apps\web\src\components\media\media-viewer-context.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", "{FDC5D428-2329-5A6E-BCE9-9FF798C010B1}"

@@ -56,7 +56,7 @@ type Kind = "discover" | "following" | "saved";
 type ScopedFeedPage = FeedPage & { viewer: string };
 type Panel =
   | { type: "auth"; mode: "login" | "register" }
-  | { type: "post"; id: string }
+  | { type: "post"; id: string; mediaIndex?: number }
   | { type: "compose" | "settings" | "search" | "legal" };
 export function SocialApp({
   initialPostId,
@@ -96,7 +96,10 @@ export function SocialApp({
       ? { type: "post", id: initialPostId }
       : { type: "auth", mode: "login" },
   });
-  const [returnToPost, setReturnToPost] = useState<string | null>(null);
+  const [returnToPost, setReturnToPost] = useState<{
+    id: string;
+    mediaIndex?: number;
+  } | null>(null);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [postId, setPostId] = useState<string | null>(initialPostId ?? null);
   const [toast, setToast] = useState("");
@@ -336,7 +339,7 @@ export function SocialApp({
       release(key);
     }
   }
-  function openPost(id: string) {
+  function openPost(id: string, mediaIndex?: number) {
     if (postId === id && dialog.open && dialog.panel.type === "post") return;
     window.history.pushState(
       { buzzupPost: true },
@@ -344,7 +347,7 @@ export function SocialApp({
       navigationHref(`/post/${id}`, locale),
     );
     setPostId(id);
-    setDialog({ open: true, panel: { type: "post", id } });
+    setDialog({ open: true, panel: { type: "post", id, mediaIndex } });
   }
   function closePost() {
     setPostId(null);
@@ -357,7 +360,10 @@ export function SocialApp({
   }
   function setAuth(mode: "login" | "register") {
     if (dialog.open && dialog.panel.type === "post")
-      setReturnToPost(dialog.panel.id);
+      setReturnToPost({
+        id: dialog.panel.id,
+        mediaIndex: dialog.panel.mediaIndex,
+      });
     show({ type: "auth", mode });
   }
   function setCompose(open: boolean) {
@@ -376,7 +382,7 @@ export function SocialApp({
     const id = returnToPost;
     setReturnToPost(null);
     if (id && dialog.panel.type === "auth") {
-      show({ type: "post", id });
+      show({ type: "post", ...id });
       return;
     }
     setDialog((current) => ({ ...current, open: false }));
@@ -723,7 +729,7 @@ export function SocialApp({
                   followPending={pendingKeys.includes(
                     `${identity}:/relationships/${post.authorId}/follow`,
                   )}
-                  onOpen={() => openPost(post.id)}
+                  onOpen={(index) => openPost(post.id, index)}
                   onRepost={() =>
                     requireAccount(() => void togglePost(post, "isReposted"))
                   }
@@ -1028,6 +1034,14 @@ export function SocialApp({
             key={`${identity}:${panel.id}`}
             id={panel.id}
             initialPost={items.find((p) => p.id === panel.id)}
+            initialMediaIndex={panel.mediaIndex}
+            onMediaIndexChange={(mediaIndex) =>
+              setDialog((d) =>
+                d.panel.type === "post"
+                  ? { ...d, panel: { ...d.panel, mediaIndex } }
+                  : d,
+              )
+            }
             me={me ?? null}
             locale={locale}
             draft={replyDrafts[`${identity}:${panel.id}`] ?? ""}

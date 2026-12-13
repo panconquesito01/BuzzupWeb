@@ -582,5 +582,13 @@
   "Share profile": "分享个人资料",
   "Your profile only shows public information.": "您的个人资料仅显示公开信息。",
   "Read the current documents and select each agreement before saving.": "请阅读当前文件，并在保存前勾选每项协议。",
-  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "保存个人资料更改也会保存您勾选的四项协议。设置中会显示已保存的记录。帖子说明显示在媒体上方，GIF 保持原始比例。在分享菜单中，您可以将公开帖子转发到自己的个人资料，或复制个人资料链接。"
+  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "保存个人资料更改也会保存您勾选的四项协议。设置中会显示已保存的记录。帖子说明显示在媒体上方，GIF 保持原始比例。在分享菜单中，您可以将公开帖子转发到自己的个人资料，或复制个人资料链接。",
+  "Post files": "帖子的文件",
+  "Previous file": "上一个文件",
+  "Next file": "下一个文件",
+  "View file {0} of {1}": "查看第 {0} 个文件，共 {1} 个",
+  "Open GIF and comments": "打开 GIF 和评论",
+  "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "打开照片或 GIF，即可放大查看并阅读评论。使用箭头或缩略图浏览帖子的文件；在手机上可以横向滑动。浏览时会保留您的回复草稿。",
+  "Back to post": "返回帖子",
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "评论附件使用同一个查看器。选择返回帖子即可返回。"
 }

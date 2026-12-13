@@ -8,6 +8,7 @@ import { Heart, MessageCircle, MoreHorizontal } from "lucide-react";
 import type { Comment, Locale, Account } from "@/lib/api";
 import { CatalogGif } from "@/components/gifs/catalog-gif";
 import { MediaGallery } from "@/components/media/media-gallery";
+import { useMediaViewer } from "@/components/media/media-viewer-context";
 import { Avatar } from "@/components/ui";
 export function CommentItem({
   comment: c,
@@ -35,6 +36,17 @@ export function CommentItem({
   pending: boolean;
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
+  const openMedia = useMediaViewer();
+  const openAttachment = openMedia
+    ? (index: number, gif = false) =>
+        openMedia({
+          commentId: c.id,
+          media: gif ? [] : (c.media ?? []),
+          gifId: gif ? c.gifId : null,
+          index,
+          allowDownloads: c.allowDownloads || me?.id === c.authorId,
+        })
+    : undefined;
   useEffect(() => {
     const close = (event: PointerEvent) => {
       if (
@@ -133,9 +145,20 @@ export function CommentItem({
               ) : (
                 <p className="comment-body">{c.body}</p>
               )}
-              {c.gifId && <CatalogGif id={c.gifId} locale={locale} />}
+              {c.gifId && (
+                <CatalogGif
+                  id={c.gifId}
+                  locale={locale}
+                  onOpen={
+                    openAttachment ? () => openAttachment(0, true) : undefined
+                  }
+                />
+              )}
               <MediaGallery
                 media={c.media ?? []}
+                onOpen={
+                  openAttachment ? (index) => openAttachment(index) : undefined
+                }
                 locale={locale}
                 download={c.allowDownloads || me?.id === c.authorId}
               />

@@ -6,6 +6,7 @@ import { MotionImage } from "./motion-image";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import type { Media, Locale } from "@/lib/api";
 import { Sheet } from "@/components/ui";
+import { useMediaNavigation } from "./use-media-navigation";
 import { VideoPlayer } from "./video-player";
 import { MediaOptions } from "./media-options";
 export function MediaGallery({
@@ -16,17 +17,36 @@ export function MediaGallery({
   onOpen,
   reel = false,
   permalink,
+  initialIndex = 0,
+  onIndexChange,
+  autofocus = false,
 }: {
   media: Media[];
   locale: Locale;
   download?: boolean;
   presentation?: "grid" | "stage";
-  onOpen?: () => void;
+  onOpen?: (index: number) => void;
+  initialIndex?: number;
+  onIndexChange?: (index: number) => void;
+  autofocus?: boolean;
   reel?: boolean;
   permalink?: string;
 }) {
-  const [index, setIndex] = useState(0),
-    [lightbox, setLightbox] = useState(false);
+  const [lightbox, setLightbox] = useState(false);
+  const {
+    index,
+    select,
+    stage: stageRef,
+    keydown,
+    down,
+    up,
+    cancel,
+  } = useMediaNavigation(
+    media.length,
+    initialIndex,
+    onIndexChange,
+    (presentation === "stage" || lightbox) && autofocus,
+  );
   const selected = media[Math.min(index, Math.max(0, media.length - 1))];
   if (!selected) return null;
   const image = (m: Media) => (
@@ -35,55 +55,104 @@ export function MediaGallery({
   function stage() {
     return (
       <div
-        className={`media-stage ${selected.kind === "video" ? "stage-video" : ""}`}
+        className={`media-stage ${selected.kind === "video" ? "stage-video" : ""} ${media.length > 1 ? "media-carousel" : ""}`}
+        ref={stageRef}
+        tabIndex={0}
+        role="group"
+        aria-label={message(locale, "Post files", "Archivos de la publicación")}
+        onKeyDown={keydown}
       >
-        {selected.kind === "image" ||
-        (selected.kind === "gif" && selected.url.includes("animated=1")) ? (
-          image(selected)
-        ) : (
-          <VideoPlayer
-            key={selected.id}
+        <div
+          className="media-stage-surface"
+          onPointerDown={down}
+          onPointerUp={up}
+          onPointerCancel={cancel}
+        >
+          {selected.kind === "image" ||
+          (selected.kind === "gif" && selected.url.includes("animated=1")) ? (
+            <span className="media-stage-image" key={selected.id}>
+              {image(selected)}
+            </span>
+          ) : (
+            <VideoPlayer
+              key={selected.id}
+              media={selected}
+              locale={locale}
+              reel={reel}
+            />
+          )}
+          <MediaOptions
             media={selected}
             locale={locale}
-            reel={reel}
+            download={download}
+            permalink={permalink}
           />
-        )}
-        <MediaOptions
-          media={selected}
-          locale={locale}
-          download={download}
-          permalink={permalink}
-        />
+          {media.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="media-step media-step-prev"
+                disabled={index === 0}
+                onClick={() => select(index - 1)}
+                aria-label={message(
+                  locale,
+                  "Previous file",
+                  "Archivo anterior",
+                )}
+              >
+                <ChevronLeft size={25} />
+              </button>
+              <button
+                type="button"
+                className="media-step media-step-next"
+                disabled={index === media.length - 1}
+                onClick={() => select(index + 1)}
+                aria-label={message(locale, "Next file", "Archivo siguiente")}
+              >
+                <ChevronRight size={25} />
+              </button>
+            </>
+          )}
+        </div>
         {media.length > 1 && (
           <nav
-            className="media-pagination"
+            className="media-file-strip"
             aria-label={message(
               locale,
               "Post images",
               "Imágenes de la publicación",
             )}
           >
-            <button
-              type="button"
-              className="icon-button"
-              disabled={index === 0}
-              onClick={() => setIndex((i) => i - 1)}
-              aria-label={message(locale, "Previous image", "Imagen anterior")}
-            >
-              <ChevronLeft size={21} />
-            </button>
-            <span>
+            <span className="media-file-count" role="status" aria-live="polite">
               {index + 1} / {media.length}
             </span>
-            <button
-              type="button"
-              className="icon-button"
-              disabled={index >= media.length - 1}
-              onClick={() => setIndex((i) => i + 1)}
-              aria-label={message(locale, "Next image", "Imagen siguiente")}
-            >
-              <ChevronRight size={21} />
-            </button>
+            <div className="media-file-thumbnails">
+              {media.map((m, i) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-current={index === i ? "true" : undefined}
+                  aria-label={formatMessage(
+                    locale,
+                    "View file {0} of {1}",
+                    "Ver archivo {0} de {1}",
+                    [i + 1, media.length],
+                  )}
+                  onClick={() => select(i)}
+                >
+                  {m.kind === "image" || m.posterUrl ? (
+                    <MotionImage
+                      src={m.posterUrl ?? m.url}
+                      width={60}
+                      height={60}
+                      alt=""
+                    />
+                  ) : (
+                    <Play size={20} />
+                  )}
+                </button>
+              ))}
+            </div>
           </nav>
         )}
       </div>
@@ -100,9 +169,9 @@ export function MediaGallery({
               type="button"
               key={m.id}
               onClick={() => {
-                if (onOpen) onOpen();
+                if (onOpen) onOpen(i);
                 else {
-                  setIndex(i);
+                  select(i);
                   setLightbox(true);
                 }
               }}
@@ -120,7 +189,13 @@ export function MediaGallery({
               className={`post-video ${m.kind === "gif" ? "comment-gif" : ""}`}
               key={m.id}
             >
-              <VideoPlayer media={m} locale={locale} />
+              <VideoPlayer
+                media={m}
+                locale={locale}
+                onOpen={
+                  m.kind === "gif" && onOpen ? () => onOpen(i) : undefined
+                }
+              />
               <MediaOptions
                 media={m}
                 locale={locale}
@@ -131,7 +206,7 @@ export function MediaGallery({
                 <button
                   type="button"
                   className="video-discussion-link"
-                  onClick={onOpen}
+                  onClick={() => onOpen?.(i)}
                 >
                   <Play size={15} />
                   {message(

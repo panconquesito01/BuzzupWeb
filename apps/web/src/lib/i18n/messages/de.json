@@ -582,5 +582,13 @@
   "Share profile": "Profil teilen",
   "Your profile only shows public information.": "Ihr Profil zeigt nur öffentliche Informationen.",
   "Read the current documents and select each agreement before saving.": "Lesen Sie die aktuellen Dokumente und wählen Sie jede Vereinbarung aus, bevor Sie speichern.",
-  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Änderungen speichern im Profil speichert auch die vier ausgewählten Vereinbarungen. Die Einstellungen zeigen den gespeicherten Nachweis. Beschreibungen stehen über den Medien und GIFs behalten ihre Proportionen. Über Teilen können Sie öffentliche Beiträge auf Ihrem Profil erneut veröffentlichen oder einen Profillink kopieren."
+  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Änderungen speichern im Profil speichert auch die vier ausgewählten Vereinbarungen. Die Einstellungen zeigen den gespeicherten Nachweis. Beschreibungen stehen über den Medien und GIFs behalten ihre Proportionen. Über Teilen können Sie öffentliche Beiträge auf Ihrem Profil erneut veröffentlichen oder einen Profillink kopieren.",
+  "Post files": "Dateien des Beitrags",
+  "Previous file": "Vorherige Datei",
+  "Next file": "Nächste Datei",
+  "View file {0} of {1}": "Datei {0} von {1} ansehen",
+  "Open GIF and comments": "GIF und Kommentare öffnen",
+  "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "Öffnen Sie ein Foto oder GIF, um es mit den Kommentaren vergrößert zu sehen. Wechseln Sie mit Pfeilen oder Vorschaubildern durch den Beitrag; auf dem Smartphone können Sie seitlich wischen. Ihr Antwortentwurf bleibt erhalten.",
+  "Back to post": "Zurück zum Beitrag",
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "Anhänge in Kommentaren verwenden dieselbe Ansicht. Wählen Sie Zurück zum Beitrag, um zurückzukehren."
 }

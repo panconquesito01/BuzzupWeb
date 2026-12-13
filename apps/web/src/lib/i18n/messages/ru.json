@@ -582,5 +582,13 @@
   "Share profile": "Поделиться профилем",
   "Your profile only shows public information.": "В профиле отображается только общедоступная информация.",
   "Read the current documents and select each agreement before saving.": "Прочитайте действующие документы и отметьте каждое соглашение перед сохранением.",
-  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Сохранение изменений профиля также сохраняет четыре отмеченных соглашения. В настройках отображается запись о принятии. Описание находится над медиафайлами, а GIF сохраняют исходные пропорции. В меню «Поделиться» можно повторно опубликовать общедоступный пост в своём профиле или скопировать ссылку на профиль."
+  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Сохранение изменений профиля также сохраняет четыре отмеченных соглашения. В настройках отображается запись о принятии. Описание находится над медиафайлами, а GIF сохраняют исходные пропорции. В меню «Поделиться» можно повторно опубликовать общедоступный пост в своём профиле или скопировать ссылку на профиль.",
+  "Post files": "Файлы публикации",
+  "Previous file": "Предыдущий файл",
+  "Next file": "Следующий файл",
+  "View file {0} of {1}": "Посмотреть файл {0} из {1}",
+  "Open GIF and comments": "Открыть GIF и комментарии",
+  "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "Откройте фото или GIF, чтобы увеличить его и увидеть комментарии. Переключайте файлы стрелками или миниатюрами; на телефоне проводите по изображению вбок. Черновик ответа сохраняется при просмотре.",
+  "Back to post": "Вернуться к публикации",
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "Вложения комментариев открываются в том же окне. Выберите «Вернуться к публикации», чтобы вернуться к её файлам."
 }

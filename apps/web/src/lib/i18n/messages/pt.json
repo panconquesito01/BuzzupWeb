@@ -582,5 +582,13 @@
   "Share profile": "Compartilhar perfil",
   "Your profile only shows public information.": "Seu perfil mostra apenas informações públicas.",
   "Read the current documents and select each agreement before saving.": "Leia os documentos atuais e selecione cada acordo antes de salvar.",
-  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Salvar alterações no perfil também salva os quatro acordos selecionados. Configurações mostra o registro salvo. A descrição aparece acima dos arquivos, e os GIFs mantêm as proporções originais. Em Compartilhar, republique uma publicação pública no seu perfil ou copie o link de um perfil."
+  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Salvar alterações no perfil também salva os quatro acordos selecionados. Configurações mostra o registro salvo. A descrição aparece acima dos arquivos, e os GIFs mantêm as proporções originais. Em Compartilhar, republique uma publicação pública no seu perfil ou copie o link de um perfil.",
+  "Post files": "Arquivos da publicação",
+  "Previous file": "Arquivo anterior",
+  "Next file": "Próximo arquivo",
+  "View file {0} of {1}": "Ver arquivo {0} de {1}",
+  "Open GIF and comments": "Abrir GIF e comentários",
+  "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "Abra uma foto ou GIF para vê-lo maior com os comentários. Use as setas ou miniaturas para percorrer a publicação; no celular, deslize para os lados. O rascunho da sua resposta é mantido enquanto você navega.",
+  "Back to post": "Voltar à publicação",
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "Os anexos dos comentários usam o mesmo visualizador. Escolha Voltar à publicação para retornar."
 }

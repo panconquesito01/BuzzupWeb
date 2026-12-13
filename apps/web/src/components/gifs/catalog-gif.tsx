@@ -11,8 +11,10 @@ export function CatalogGif({
   id,
   locale,
   presentation = "comment",
+  onOpen,
 }: {
   id: string;
+  onOpen?: () => void;
   locale: Locale;
   presentation?: "post" | "comment" | "preview" | "stage";
 }) {
@@ -74,6 +76,7 @@ export function CatalogGif({
               alt: gif.title,
             }}
             locale={locale}
+            onOpen={onOpen}
           />
           <a
             href={`https://giphy.com/gifs/${id}`}

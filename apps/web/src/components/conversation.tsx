@@ -15,6 +15,11 @@ import { copy, errorText } from "@/lib/copy";
 import { SocialPost } from "./posts/social-post";
 import { MediaGallery } from "./media/media-gallery";
 import { CatalogGif } from "./gifs/catalog-gif";
+import {
+  MediaViewerContext,
+  type CommentMediaSelection,
+} from "./media/media-viewer-context";
+import { ArrowLeft } from "lucide-react";
 import { CommentThread } from "./comments/comment-thread";
 import { CommentComposer } from "./comments/comment-composer";
 export function Conversation({
@@ -27,8 +32,12 @@ export function Conversation({
   draft,
   onDraftChange,
   presentation = "dialog",
+  initialMediaIndex,
+  onMediaIndexChange,
 }: {
   presentation?: "dialog" | "reel";
+  initialMediaIndex?: number;
+  onMediaIndexChange?: (index: number) => void;
   id: string;
   me: Account | null;
   locale: Locale;
@@ -39,7 +48,18 @@ export function Conversation({
   onDraftChange: (value: string) => void;
 }) {
   const t = copy(locale);
+  const [attachment, setAttachment] = useState<
+    (CommentMediaSelection & { revision: number }) | null
+  >(null);
   const [parent, setParent] = useState<Comment | null>(null);
+  const openAttachment = useCallback(
+    (selection: CommentMediaSelection) =>
+      setAttachment((old) => ({
+        ...selection,
+        revision: (old?.revision ?? 0) + 1,
+      })),
+    [],
+  );
   const refreshComments = useRef<(() => Promise<unknown>) | null>(null);
   const ready = useCallback((refresh: (() => Promise<unknown>) | null) => {
     refreshComments.current = refresh;
@@ -74,88 +94,125 @@ export function Conversation({
       </div>
     );
   if (!post) return <p role="status">{t.loading}…</p>;
+  const source = attachment ?? {
+    media: post.media ?? [],
+    gifId: post.gifId,
+    index: initialMediaIndex,
+    allowDownloads: post.allowDownloads || me?.id === post.authorId,
+  };
   return (
-    <div
-      className={`conversation ${post.media?.length || post.gifId ? "conversation-split" : "conversation-text"} ${presentation === "reel" ? "conversation-reel" : ""}`}
-    >
-      {(!!post.media?.length || !!post.gifId) && (
-        <div className="conversation-stage">
-          {post.gifId && (
-            <CatalogGif id={post.gifId} locale={locale} presentation="stage" />
-          )}
-          <MediaGallery
-            media={post.media}
-            locale={locale}
-            presentation="stage"
-            reel={presentation === "reel"}
-            download={post.allowDownloads || me?.id === post.authorId}
-            permalink={`/post/${post.id}`}
-          />
-        </div>
-      )}
-      <div className="conversation-discussion">
-        <SocialPost
-          post={post}
-          me={me}
-          locale={locale}
-          hideMedia
-          onOpen={() =>
-            document
-              .querySelector<HTMLTextAreaElement>(
-                ".conversation-discussion textarea",
-              )
-              ?.focus()
-          }
-          onAuth={onAuth}
-          onChanged={refresh}
-        />
-        <div className="conversation-comments">
-          <CommentThread
-            postId={id}
-            postOwner={post.authorId}
+    <MediaViewerContext.Provider value={openAttachment}>
+      <div
+        className={`conversation ${source.media.length || source.gifId ? "conversation-split" : "conversation-text"} ${presentation === "reel" ? "conversation-reel" : ""}`}
+      >
+        {(!!source.media.length || !!source.gifId) && (
+          <div className="conversation-stage">
+            {attachment && (
+              <button
+                type="button"
+                className="media-return-post"
+                onClick={() => setAttachment(null)}
+              >
+                <ArrowLeft size={16} />
+                {message(locale, "Back to post", "Volver a la publicación")}
+              </button>
+            )}
+            {source.gifId && (
+              <CatalogGif
+                key={source.gifId}
+                id={source.gifId}
+                locale={locale}
+                presentation="stage"
+              />
+            )}
+            <MediaGallery
+              key={
+                attachment
+                  ? attachment.commentId + ":" + attachment.revision
+                  : "post"
+              }
+              media={source.media}
+              locale={locale}
+              presentation="stage"
+              initialIndex={source.index}
+              onIndexChange={(index) => {
+                if (attachment)
+                  setAttachment((current) =>
+                    current ? { ...current, index } : null,
+                  );
+                else onMediaIndexChange?.(index);
+              }}
+              autofocus={source.index !== undefined}
+              reel={presentation === "reel"}
+              download={source.allowDownloads}
+              permalink={`/post/${post.id}`}
+            />
+          </div>
+        )}
+        <div className="conversation-discussion">
+          <SocialPost
+            post={post}
             me={me}
             locale={locale}
-            onReply={(comment) => {
-              setParent(comment);
-              requestAnimationFrame(() =>
-                document
-                  .querySelector<HTMLTextAreaElement>(
-                    ".conversation-compose textarea",
-                  )
-                  ?.focus(),
-              );
-            }}
+            hideMedia
+            onOpen={() =>
+              document
+                .querySelector<HTMLTextAreaElement>(
+                  ".conversation-discussion textarea",
+                )
+                ?.focus()
+            }
             onAuth={onAuth}
-            onChanged={refreshPost}
-            onRefreshReady={ready}
+            onChanged={refresh}
           />
-        </div>
-        <div className="conversation-compose">
-          {me && !me.needsAgreements ? (
-            <CommentComposer
-              key={`${me.id}:${id}:${parent?.id ?? "root"}`}
+          <div className="conversation-comments">
+            <CommentThread
               postId={id}
+              postOwner={post.authorId}
               me={me}
               locale={locale}
-              parent={parent}
-              onCancelParent={() => setParent(null)}
-              initialBody={parent ? "" : draft}
-              onDraftChange={parent ? () => {} : onDraftChange}
-              onDone={refresh}
+              onReply={(comment) => {
+                setParent(comment);
+                requestAnimationFrame(() =>
+                  document
+                    .querySelector<HTMLTextAreaElement>(
+                      ".conversation-compose textarea",
+                    )
+                    ?.focus(),
+                );
+              }}
+              onAuth={onAuth}
+              onChanged={refreshPost}
+              onRefreshReady={ready}
             />
-          ) : (
-            <button className="button button-ink" onClick={onAuth}>
-              {me
-                ? message(
-                    locale,
-                    "Review agreements to reply",
-                    "Revisar acuerdos para responder",
-                  )
-                : t.signinToReply}
-            </button>
-          )}
+          </div>
+          <div className="conversation-compose">
+            {me && !me.needsAgreements ? (
+              <CommentComposer
+                key={`${me.id}:${id}:${parent?.id ?? "root"}`}
+                postId={id}
+                me={me}
+                locale={locale}
+                parent={parent}
+                onCancelParent={() => setParent(null)}
+                initialBody={parent ? "" : draft}
+                onDraftChange={parent ? () => {} : onDraftChange}
+                onDone={refresh}
+              />
+            ) : (
+              <button className="button button-ink" onClick={onAuth}>
+                {me
+                  ? message(
+                      locale,
+                      "Review agreements to reply",
+                      "Revisar acuerdos para responder",
+                    )
+                  : t.signinToReply}
+              </button>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </MediaViewerContext.Provider>
   );
 }

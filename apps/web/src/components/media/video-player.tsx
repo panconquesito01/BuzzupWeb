@@ -2,7 +2,7 @@
 import { message } from "@/lib/i18n/messages";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, Maximize2 } from "lucide-react";
 import { claimPlayback, playbackAllowed } from "./playback-coordinator";
 import { useVideoControls } from "./use-video-controls";
 import { VideoControls } from "./video-controls";
@@ -12,10 +12,12 @@ export function VideoPlayer({
   media,
   locale,
   reel = false,
+  onOpen,
 }: {
   media: Media;
   locale: Locale;
   reel?: boolean;
+  onOpen?: () => void;
 }) {
   const animated = media.kind === "gif",
     immersive = reel && !animated,
@@ -241,6 +243,22 @@ export function VideoPlayer({
           media.alt || message(locale, "Post video", "Vídeo de la publicación")
         }
       />
+      {animated && onOpen && (
+        <button
+          type="button"
+          className="gif-open-target"
+          onClick={onOpen}
+          aria-label={message(
+            locale,
+            "Open GIF and comments",
+            "Abrir GIF y comentarios",
+          )}
+        >
+          <span>
+            <Maximize2 size={18} />
+          </span>
+        </button>
+      )}
       {animated ? (
         <button
           type="button"

@@ -582,5 +582,13 @@
   "Share profile": "Partager le profil",
   "Your profile only shows public information.": "Votre profil affiche uniquement des informations publiques.",
   "Read the current documents and select each agreement before saving.": "Lisez les documents en vigueur et cochez chaque accord avant d’enregistrer.",
-  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Enregistrer les modifications du profil enregistre aussi les quatre accords cochés. Les paramètres affichent cet enregistrement. Les descriptions précèdent les médias et les GIF conservent leurs proportions. Partager permet de republier une publication publique sur votre profil ou de copier un lien de profil."
+  "Save changes in your profile also saves the four agreements you selected. Settings shows the saved record. Post descriptions appear above media, and GIFs keep their original proportions. Choose Share to repost a public post to your profile or copy a profile link.": "Enregistrer les modifications du profil enregistre aussi les quatre accords cochés. Les paramètres affichent cet enregistrement. Les descriptions précèdent les médias et les GIF conservent leurs proportions. Partager permet de republier une publication publique sur votre profil ou de copier un lien de profil.",
+  "Post files": "Fichiers de la publication",
+  "Previous file": "Fichier précédent",
+  "Next file": "Fichier suivant",
+  "View file {0} of {1}": "Voir le fichier {0} sur {1}",
+  "Open GIF and comments": "Ouvrir le GIF et les commentaires",
+  "Open a photo or GIF to view it larger with comments. Use arrows or thumbnails to move through the post; on a phone, swipe sideways. Your reply draft stays while you browse.": "Ouvrez une photo ou un GIF pour l’agrandir avec les commentaires. Utilisez les flèches ou les miniatures pour parcourir la publication ; sur téléphone, balayez horizontalement. Le brouillon de votre réponse est conservé.",
+  "Back to post": "Revenir à la publication",
+  "Attachments in comments use the same viewer. Choose Back to post to return.": "Les pièces jointes des commentaires utilisent la même visionneuse. Choisissez Revenir à la publication pour retourner aux fichiers d’origine."
 }
