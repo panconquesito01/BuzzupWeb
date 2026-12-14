@@ -137,3 +137,7 @@ PUT /api/v1/posts/{id} modifica solo publicaciones propias activas con sesión, 
 ## Título opcional (2026-12-13)
 
 Confirmado por el propietario: título general opcional, separado de la descripción y presentado en negrita. Incremento implementado: title de hasta 200 caracteres en creación, edición y lectura; búsqueda de texto incluye título. El texto alternativo de cada foto permanece independiente. Véase [contrato y límites](../docs/tecnica/COMENTARIOS_Y_EDICION_DE_FOTOS.md).
+
+### Lectura implementada de seguidores/seguidos
+
+`GET /profiles/{username}/people` admite `kind=followers|following`, `offset` opcional (0..100000) y `query` opcional (máximo 100 caracteres). Busca literalmente dentro de las relaciones seleccionadas por username o nombre completo públicamente visible, sin distinguir mayúsculas; admite @ inicial. Filtro previo a páginas de 20, respuesta `{items: PublicProfile[], nextOffset: number|null}`. Los campos privados no participan en el filtro ni en la proyección. Las consultas inválidas devuelven `query_invalid`; el perfil inexistente conserva `profile_unavailable`.

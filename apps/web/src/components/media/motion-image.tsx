@@ -7,6 +7,7 @@ export function MotionImage({
   height,
   className,
   fill = false,
+  eager = false,
 }: {
   src: string;
   alt: string;
@@ -14,6 +15,7 @@ export function MotionImage({
   height?: number;
   className?: string;
   fill?: boolean;
+  eager?: boolean;
 }) {
   const animated = src.includes("animated=1"),
     poster = src.split("?")[0] + "/poster";
@@ -40,6 +42,7 @@ export function MotionImage({
         height={fill ? undefined : height}
         fill={fill}
         className={className}
+        loading={eager ? "eager" : "lazy"}
         unoptimized
       />
     </picture>

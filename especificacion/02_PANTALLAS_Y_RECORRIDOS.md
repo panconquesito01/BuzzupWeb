@@ -108,3 +108,7 @@ Apelación se asigna a otra persona; falta de personal se comunica como pendient
 Todos los mensajes usan claves ES/EN con pluralización; no concatenar frases traducidas. Correos, errores, help, normas, moderación y facturación están incluidos. Interfaz y contenido son idiomas independientes. El contenido no se traduce automáticamente sin indicación; traducción futura muestra original y etiqueta.
 
 Formato de fechas, números y monedas por locale; almacenar instantes UTC y zona IANA cuando sea una intención local. No inferir nacionalidad por idioma ni género por nombre. Revisar pseudolocalización, textos un 40 % más largos, nombres con Unicode y mensajes de izquierda a derecha con fragmentos de otras escrituras.
+
+### Perfil público: organización y conexiones implementadas
+
+Cabecera con portada 3:1, avatar, identidad pública, acciones, biografía y metadatos separados; intereses en su propia línea. Contadores de seguidores/seguidos abren listas con búsqueda persistente sobre todos los resultados de esa dirección, paginación y enlaces a perfiles. Limpiar restablece primera página y foco; búsqueda sin coincidencias y lista vacía son estados distintos. Esc/cerrar conserva la restauración de foco de Sheet. Pestañas Todo/Fotos/Vídeos/Republicaciones filtran las publicaciones sin modificar audiencia.

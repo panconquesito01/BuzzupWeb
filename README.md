@@ -149,3 +149,7 @@ La edición de publicaciones desde feed, perfil y visor permite cambiar texto, G
 El título de las publicaciones es opcional y aparece en negrita. Las fotos admiten recorte/giro/ajustes antes de publicar; comentarios y respuestas distinguen acciones y contexto. Consulta [el alcance y los límites](docs/tecnica/COMENTARIOS_Y_EDICION_DE_FOTOS.md). OptionalPostTitles se aplica al reiniciar la API con la inicialización de desarrollo.
 
 La retirada de publicaciones usa una confirmación accesible de BuzzUp con errores y reintento. No se permiten alert/confirm/prompt nativos en la UI: npm run lint lo comprueba y npm run test:ui-dialogs valida la regla.
+
+### Perfil y conexiones
+
+Cabecera reorganizada con portada 3:1, avatar, acciones, datos públicos e intereses separados y contadores interactivos. Las listas de seguidores/seguidos permiten buscar por username o nombre público en todas sus páginas, con limpieza, estados vacíos y reintento. Ver [guía de uso](docs/usuario/GUIA_DE_USO.md) y [contrato de perfiles](docs/tecnica/PERFILES_Y_SEGURIDAD.md).

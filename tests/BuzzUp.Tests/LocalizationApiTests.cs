@@ -21,7 +21,10 @@ public sealed partial class ApiTests
         using var confirm=JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(mail,registered.Account.Id+".json")));
         var letter=confirm.RootElement;Assert.Equal(locale,letter.GetProperty("locale").GetString());
         var html=letter.GetProperty("htmlBody").GetString()!;var plain=letter.GetProperty("textBody").GetString()!;
-        Assert.Contains("lang=\""+locale+"\"",html);Assert.DoesNotContain(registered.Registration.Password,html);Assert.DoesNotContain("ZXQ",html);
+        Assert.Contains("lang=\""+locale+"\"",html);Assert.DoesNotContain(registered.Registration.Password,html);
+        // Check translation markers in template text, excluding opaque random URL tokens.
+        var confirmationUrl=letter.GetProperty("verificationUrl").GetString()!;
+        Assert.DoesNotContain("ZXQ",html.Replace(System.Net.WebUtility.HtmlEncode(confirmationUrl), "").Replace(confirmationUrl, ""));
         Assert.False(string.IsNullOrWhiteSpace(plain));
         // The translated action is read from the public catalog; the transport must render that exact selected-language resource.
         using var stream=typeof(BuzzUpDbContext).Assembly.GetManifestResourceStream("BuzzUp.Email.Catalog.json")!;using var catalog=JsonDocument.Parse(stream);var expected=catalog.RootElement.GetProperty(locale);

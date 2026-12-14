@@ -238,3 +238,9 @@ En los comentarios, **Me gusta**, **Responder** y **Compartir** son acciones dis
 En los tres puntos de una publicación tuya, pulsa **Retirar publicación**. BuzzUp abre su propia confirmación: **Cancelar** conserva la publicación; **Retirar publicación** ejecuta la retirada. También puedes cancelar con Escape o cerrando el diálogo antes de confirmar.
 
 Mientras se procesa, los botones quedan bloqueados. Si la petición falla, la publicación permanece visible y puedes reintentar desde el mismo diálogo. Al completarse desaparece de la lista; si la abriste en el visor, este se cierra. La retirada no usa ventanas de confirmación del navegador.
+
+## Perfil y búsqueda de conexiones
+
+La cabecera reúne portada, avatar, nombre público, biografía y los datos que la persona haya decidido compartir. Los intereses aparecen separados de los enlaces y la ubicación. **Compartir** copia o comparte el enlace del perfil; **Editar perfil** aparece en tu cuenta, y **Seguir / Siguiendo** en otras cuentas. Las pestañas **Todo, Fotos, Vídeos y Republicaciones** filtran el contenido conservando sus permisos.
+
+Pulsa el contador de **seguidores** o **seguidos** para abrir la lista. Escribe un username (con o sin @) o un nombre público en la barra superior; busca en toda esa lista, aunque aún no hayas pulsado **Cargar más**. Limpiar búsqueda recupera la lista completa desde su primera página. Un nombre real oculto no se utiliza para encontrar personas. Si no hay coincidencias, prueba otro nombre; si falla la conexión, pulsa **Reintentar**. La lista se desplaza sin ocultar el buscador. Abre cualquier persona para visitar su perfil.
