@@ -218,6 +218,16 @@ export default function HelpPage() {
           )}
         </p>
       </section>
+      <section>
+        <h2>{message(locale, "Explore a profile", "Explora un perfil")}</h2>
+        <p>
+          {message(
+            locale,
+            "Open Followers or Following on a profile to search by username or public name. Clear the search to see the full list again. Only names people chose to make public can be found.",
+            "Abre Seguidores o Seguidos en un perfil para buscar por nombre de usuario o nombre público. Limpia la búsqueda para volver a la lista completa. Solo se pueden encontrar los nombres que cada persona decidió hacer públicos.",
+          )}
+        </p>
+      </section>
       <div className="help-actions">
         <Link className="button button-coral" href="/">
           {message(locale, "Back to BuzzUp", "Volver a BuzzUp")}

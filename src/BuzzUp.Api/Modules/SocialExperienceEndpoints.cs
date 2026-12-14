@@ -11,7 +11,7 @@ internal static class SocialExperienceEndpoints
  {
   var api=app.MapGroup("/api/v1");
   api.MapPut("/me/privacy",async(Privacy r,ClaimsPrincipal u,ProfileUseCases profiles,CancellationToken ct)=>{await profiles.PrivacyAsync(Actor(u),r.ShowRealName,ct);return Results.NoContent();}).RequireAuthorization();
-  api.MapGet("/profiles/{username}/people",async(string username,string kind,int? offset,ClaimsPrincipal u,IProfileReader reader,CancellationToken ct)=>Results.Ok(await reader.PeopleAsync(username,kind,Viewer(u),offset??0,ct)));
+  api.MapGet("/profiles/{username}/people",async(string username,string kind,int? offset,string? query,ClaimsPrincipal u,IProfileReader reader,CancellationToken ct)=>Results.Ok(await reader.PeopleAsync(username,kind,Viewer(u),offset??0,query,ct)));
   api.MapGet("/profiles/{username}/posts",async(string username,string? tab,string? cursor,ClaimsPrincipal u,IProfileReader reader,CancellationToken ct)=>Results.Ok(await reader.PostsAsync(username,tab??"all",Viewer(u),cursor,ct)));
   api.MapGet("/posts/{id:guid}/comments",async(Guid id,string? cursor,ClaimsPrincipal u,PostUseCases posts,IConversationStore comments,CancellationToken ct)=>{await posts.RequireAccessAsync(id,Viewer(u),ct);return Results.Ok(await comments.ReadAsync(id,Viewer(u),cursor,ct));});
   api.MapPost("/posts/{id:guid}/comments",async(Guid id,CreateComment request,ClaimsPrincipal u,ConversationUseCases comments,CancellationToken ct)=>{await comments.AddAsync(id,Actor(u),request,ct);return Results.NoContent();}).RequireAuthorization().AddEndpointFilter<LegalAgreementFilter>();

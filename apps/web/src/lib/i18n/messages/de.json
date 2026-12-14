@@ -645,5 +645,13 @@
   "Withdrawing post…": "Beitrag wird zurückgezogen…",
   "Post withdrawn": "Beitrag zurückgezogen",
   "Withdraw a post": "Einen Beitrag zurückziehen",
-  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "Öffne das Menü deines Beitrags und wähle Beitrag zurückziehen. Prüfe die BuzzUp-Bestätigung und bestätige oder brich ab. Schlägt die Anfrage fehl, bleibt der Beitrag sichtbar und du kannst es erneut versuchen."
+  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "Öffne das Menü deines Beitrags und wähle Beitrag zurückziehen. Prüfe die BuzzUp-Bestätigung und bestätige oder brich ab. Schlägt die Anfrage fehl, bleibt der Beitrag sichtbar und du kannst es erneut versuchen.",
+  "Search followers": "Follower suchen",
+  "Search following": "Gefolgten Konten suchen",
+  "Search by username or public name.": "Suche nach Benutzername oder öffentlichem Namen.",
+  "No matching people": "Keine passenden Personen gefunden",
+  "Try another name or username.": "Versuche einen anderen Namen oder Benutzernamen.",
+  "Explore a profile": "Ein Profil erkunden",
+  "Open Followers or Following on a profile to search by username or public name. Clear the search to see the full list again. Only names people chose to make public can be found.": "Öffne Follower oder Gefolgt in einem Profil, um nach Benutzername oder öffentlichem Namen zu suchen. Lösche die Suche, um wieder die ganze Liste zu sehen. Nur Namen, die Personen öffentlich machen, sind auffindbar.",
+  "Load more people": "Mehr Personen anzeigen"
 }

@@ -264,6 +264,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "profiles", "profiles", "{0A
 		apps\web\src\components\profiles\profile-editor.tsx = apps\web\src\components\profiles\profile-editor.tsx
 		apps\web\src\components\profiles\profile-image-cropper.tsx = apps\web\src\components\profiles\profile-image-cropper.tsx
 		apps\web\src\components\profiles\profile-media-editor.tsx = apps\web\src\components\profiles\profile-media-editor.tsx
+		apps\web\src\components\profiles\profile-header.tsx = apps\web\src\components\profiles\profile-header.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "settings", "settings", "{316B545A-5119-5891-BEB0-AB9F2814D45C}"

@@ -1,14 +1,20 @@
 "use client";
-import { message, formatMessage } from "@/lib/i18n/messages";
+import { message } from "@/lib/i18n/messages";
 
 import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useState } from "react";
 import { useRouter } from "@/components/navigation/use-localized-router";
 import Link from "@/components/navigation/localized-link";
-import { MotionImage } from "@/components/media/motion-image";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
-import { Settings, ArrowLeft, CalendarDays } from "lucide-react";
+import {
+  Settings,
+  ArrowLeft,
+  LayoutGrid,
+  ImageIcon,
+  Film,
+  Repeat2,
+} from "lucide-react";
 import {
   api,
   currentAccount,
@@ -17,13 +23,13 @@ import {
   type FeedPage,
 } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
-import { Avatar, Brand, Sheet } from "@/components/ui";
+import { Brand, Sheet } from "@/components/ui";
 import { SocialPost } from "@/components/posts/social-post";
 import { SettingsForm } from "@/components/profile-settings";
 import { Conversation } from "@/components/conversation";
 import { AgreementReview } from "@/components/legal/agreement-review";
 import { PeopleList } from "./people-list";
-import { ShareMenu } from "@/components/sharing/share-menu";
+import { ProfileHeader } from "./profile-header";
 type Pane = {
   kind: "followers" | "following" | "edit" | "post" | "legal";
   id?: string;
@@ -184,104 +190,15 @@ export function ProfilePage({
         )}
         {p && (
           <>
-            <section className="profile-header">
-              <div className="profile-cover">
-                {p.coverUrl ? (
-                  <MotionImage
-                    src={p.coverUrl}
-                    alt={formatMessage(
-                      locale,
-                      "Cover for {0}",
-                      "Portada de {0}",
-                      [p.displayName],
-                    )}
-                    fill
-                  />
-                ) : (
-                  <span aria-hidden="true">↗</span>
-                )}
-              </div>
-              <div className="profile-heading-row">
-                <Avatar name={p.username} src={p.avatarUrl} size="large" />
-                <div className="profile-heading-actions">
-                  <ShareMenu
-                    profileUsername={p.username}
-                    locale={locale}
-                    labeled
-                  />
-                  {me?.id === p.id ? (
-                    <button
-                      className="button button-outline"
-                      onClick={() => show({ kind: "edit" })}
-                    >
-                      {message(locale, "Edit profile", "Editar perfil")}
-                    </button>
-                  ) : (
-                    <button
-                      className="button button-ink"
-                      onClick={() => void follow()}
-                      disabled={pending}
-                      aria-pressed={p.isFollowing}
-                    >
-                      {p.isFollowing ? t.following : t.follow}
-                    </button>
-                  )}
-                </div>
-              </div>
-              <h1>{p.displayName}</h1>
-              <p className="profile-username">@{p.username}</p>
-              {p.bio && <p className="profile-bio">{p.bio}</p>}
-              {p.details && (
-                <div className="profile-public-details">
-                  {p.details.pronouns && <span>{p.details.pronouns}</span>}
-                  {p.details.gender && <span>{p.details.gender}</span>}
-                  {(p.details.country || p.details.city) && (
-                    <span>
-                      {[p.details.city, p.details.country]
-                        .filter(Boolean)
-                        .join(", ")}
-                    </span>
-                  )}
-                  {p.details.website && (
-                    <a
-                      href={p.details.website}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow ugc"
-                    >
-                      {p.details.website.replace(/^https?:\/\//, "")}
-                    </a>
-                  )}
-                  {p.details.interests?.map((interest) => (
-                    <span className="profile-interest" key={interest}>
-                      {interest}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {p.joinedAt && (
-                <p className="profile-joined">
-                  <CalendarDays size={15} />
-                  {message(locale, "Joined ", "Se unió en ")}
-                  {new Intl.DateTimeFormat(locale, {
-                    month: "long",
-                    year: "numeric",
-                  }).format(new Date(p.joinedAt))}
-                </p>
-              )}
-              <div className="profile-stats">
-                <button onClick={() => show({ kind: "followers" })}>
-                  <strong>{p.followers}</strong>{" "}
-                  {message(locale, "followers", "seguidores")}
-                </button>
-                <button onClick={() => show({ kind: "following" })}>
-                  <strong>{p.following}</strong>{" "}
-                  {message(locale, "following", "seguidos")}
-                </button>
-                <span>
-                  <strong>{p.posts}</strong>{" "}
-                  {message(locale, "posts", "publicaciones")}
-                </span>
-              </div>
+            <ProfileHeader
+              profile={p}
+              locale={locale}
+              own={me?.id === p.id}
+              pending={pending}
+              onEdit={() => show({ kind: "edit" })}
+              onFollow={() => void follow()}
+              onPeople={(kind) => show({ kind })}
+            >
               {actionError && (
                 <p className="form-error" role="alert">
                   {actionError}
@@ -304,7 +221,7 @@ export function ProfilePage({
                   </button>
                 </div>
               )}
-            </section>
+            </ProfileHeader>
             <nav
               className="profile-tabs"
               aria-label={message(
@@ -314,21 +231,43 @@ export function ProfilePage({
               )}
             >
               {[
-                ["all", message(locale, "All", "Todo")],
-                ["photos", message(locale, "Photos", "Fotos")],
-                ["videos", message(locale, "Videos", "Vídeos")],
-                ["reposts", message(locale, "Reposts", "Republicaciones")],
-              ].map(([key, label]) => (
+                {
+                  key: "all",
+                  label: message(locale, "All", "Todo"),
+                  Icon: LayoutGrid,
+                },
+                {
+                  key: "photos",
+                  label: message(locale, "Photos", "Fotos"),
+                  Icon: ImageIcon,
+                },
+                {
+                  key: "videos",
+                  label: message(locale, "Videos", "Vídeos"),
+                  Icon: Film,
+                },
+                {
+                  key: "reposts",
+                  label: message(locale, "Reposts", "Republicaciones"),
+                  Icon: Repeat2,
+                },
+              ].map(({ key, label, Icon }) => (
                 <button
                   key={key}
                   aria-pressed={tab === key}
+                  aria-controls="profile-posts"
                   onClick={() => setTab(key)}
                 >
+                  <Icon size={17} aria-hidden="true" />
                   {label}
                 </button>
               ))}
             </nav>
-            <section className="profile-posts" aria-busy={feedLoading}>
+            <section
+              id="profile-posts"
+              className="profile-posts"
+              aria-busy={feedLoading}
+            >
               {feedLoading && <p role="status">{t.loading}…</p>}
               {feedError && (
                 <div className="empty-state">
@@ -415,12 +354,14 @@ export function ProfilePage({
       >
         {(pane.kind === "followers" || pane.kind === "following") && (
           <PeopleList
+            key={`${username}:${pane.kind}:${viewer}`}
             username={username}
             kind={pane.kind}
             me={me ?? null}
             locale={locale}
             onChanged={refresh}
             onAuth={auth}
+            onNavigate={() => setDialog((d) => ({ ...d, open: false }))}
           />
         )}{" "}
         {pane.kind === "post" && pane.id && (

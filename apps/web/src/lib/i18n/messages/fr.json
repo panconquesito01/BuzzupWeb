@@ -645,5 +645,13 @@
   "Withdrawing post…": "Retrait en cours…",
   "Post withdrawn": "Publication retirée",
   "Withdraw a post": "Retirer une publication",
-  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "Ouvrez le menu de votre publication et choisissez Retirer la publication. Lisez la confirmation BuzzUp, puis confirmez ou annulez. Si la demande échoue, la publication reste visible et vous pouvez réessayer."
+  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "Ouvrez le menu de votre publication et choisissez Retirer la publication. Lisez la confirmation BuzzUp, puis confirmez ou annulez. Si la demande échoue, la publication reste visible et vous pouvez réessayer.",
+  "Search followers": "Rechercher des abonnés",
+  "Search following": "Rechercher des abonnements",
+  "Search by username or public name.": "Recherchez par nom d’utilisateur ou nom public.",
+  "No matching people": "Aucune personne trouvée",
+  "Try another name or username.": "Essayez un autre nom ou nom d’utilisateur.",
+  "Explore a profile": "Explorer un profil",
+  "Open Followers or Following on a profile to search by username or public name. Clear the search to see the full list again. Only names people chose to make public can be found.": "Ouvrez Abonnés ou Abonnements sur un profil pour rechercher un nom d’utilisateur ou un nom public. Effacez la recherche pour revoir toute la liste. Seuls les noms que les personnes ont choisi de rendre publics sont recherchés.",
+  "Load more people": "Voir plus de personnes"
 }

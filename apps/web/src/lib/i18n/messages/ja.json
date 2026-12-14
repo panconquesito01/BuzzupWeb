@@ -645,5 +645,13 @@
   "Withdrawing post…": "投稿を取り下げています…",
   "Post withdrawn": "投稿を取り下げました",
   "Withdraw a post": "投稿を取り下げる",
-  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "自分の投稿のメニューで「投稿を取り下げる」を選びます。BuzzUpの確認画面を読み、確定またはキャンセルしてください。リクエストに失敗した場合、投稿は表示されたままになり、再試行できます。"
+  "Open your post menu and choose Withdraw post. Review the BuzzUp confirmation and confirm or cancel. If the request fails, the post stays visible and you can retry.": "自分の投稿のメニューで「投稿を取り下げる」を選びます。BuzzUpの確認画面を読み、確定またはキャンセルしてください。リクエストに失敗した場合、投稿は表示されたままになり、再試行できます。",
+  "Search followers": "フォロワーを検索",
+  "Search following": "フォロー中を検索",
+  "Search by username or public name.": "ユーザー名または公開名で検索できます。",
+  "No matching people": "一致するユーザーがいません",
+  "Try another name or username.": "別の名前またはユーザー名を試してください。",
+  "Explore a profile": "プロフィールを見る",
+  "Open Followers or Following on a profile to search by username or public name. Clear the search to see the full list again. Only names people chose to make public can be found.": "プロフィールのフォロワーまたはフォロー中を開くと、ユーザー名や公開名で検索できます。検索をクリアすると一覧に戻ります。本人が公開した名前のみ検索できます。",
+  "Load more people": "もっと見る"
 }
