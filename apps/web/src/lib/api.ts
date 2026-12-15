@@ -16,6 +16,8 @@ export type Account = {
   updatedAt?: string | null;
   lastLoginAt?: string | null;
   emailVerified?: boolean;
+  inAppNotifications?: boolean;
+  emailNotifications?: boolean;
   status?: string;
   role?: string;
 };

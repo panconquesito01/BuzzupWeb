@@ -11,7 +11,7 @@ using Npgsql;
 
 namespace BuzzUp.Infrastructure.Persistence;
 
-public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
+public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifications.SocialNotificationWriter notifications, IClock clock) : ISocialStore
 {
     public Task<MemberProfile?> FindProfileAsync(Guid id, CancellationToken ct) => db.Profiles.SingleOrDefaultAsync(x => x.Id == id, ct);
     public Task<Post?> FindPostAsync(Guid id, CancellationToken ct) => db.Posts.SingleOrDefaultAsync(x => x.Id == id, ct);
@@ -110,19 +110,20 @@ public sealed class SocialStore(BuzzUpDbContext db) : ISocialStore
                where r.PostId == id && !r.Removed orderby r.CreatedAt, r.Id
                select new ReplyView(r.Id, p.Username, p.ShowRealName ? p.FirstName + " " + p.LastName : p.Username,
                    p.Accent, r.Body, r.CreatedAt)).Take(50).ToListAsync(ct);
-    public async Task AddReplyAsync(Reply reply, CancellationToken ct) { db.Replies.Add(reply); await db.SaveChangesAsync(ct); }
+    public async Task AddReplyAsync(Reply reply, CancellationToken ct) { db.Replies.Add(reply); await notifications.CommentAsync(reply,ct); await db.SaveChangesAsync(ct); }
 
     public Task SetFollowAsync(Follow follow, bool value, CancellationToken ct) => SetRelationAsync(
-        db.Follows, x => x.FollowerId == follow.FollowerId && x.FolloweeId == follow.FolloweeId, follow, value, ct);
+        db.Follows, x => x.FollowerId == follow.FollowerId && x.FolloweeId == follow.FolloweeId, follow, value, ct, () => notifications.StageAsync(BuzzUp.Domain.Notifications.NotificationKind.Follow,follow.FolloweeId,follow.FollowerId,follow.FolloweeId,null,null,clock.UtcNow,ct));
     public Task SetLikeAsync(Guid postId, Guid accountId, bool value, CancellationToken ct) => SetRelationAsync(
-        db.Likes, x => x.PostId == postId && x.AccountId == accountId, new PostLike(postId, accountId), value, ct);
+        db.Likes, x => x.PostId == postId && x.AccountId == accountId, new PostLike(postId, accountId), value, ct, () => notifications.PostAsync(BuzzUp.Domain.Notifications.NotificationKind.PostLike,postId,accountId,clock.UtcNow,ct));
     public Task SetSavedAsync(Guid postId, Guid accountId, bool value, CancellationToken ct) => SetRelationAsync(
         db.Saves, x => x.PostId == postId && x.AccountId == accountId, new SavedPost(postId, accountId), value, ct);
-    private async Task SetRelationAsync<T>(DbSet<T> set, System.Linq.Expressions.Expression<Func<T, bool>> predicate, T entry, bool value, CancellationToken ct) where T : class
+    private async Task SetRelationAsync<T>(DbSet<T> set, System.Linq.Expressions.Expression<Func<T, bool>> predicate, T entry, bool value, CancellationToken ct, Func<Task>? stage = null) where T : class
     {
         if (!value) { await set.Where(predicate).ExecuteDeleteAsync(ct); return; }
         if (await set.AnyAsync(predicate, ct)) return;
         set.Add(entry);
+        if(stage is not null)await stage();
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException e) when (e.InnerException is PostgresException { SqlState: "23505" }) { db.ChangeTracker.Clear(); }
     }

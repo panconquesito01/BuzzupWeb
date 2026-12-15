@@ -153,3 +153,11 @@ La retirada de publicaciones usa una confirmación accesible de BuzzUp con error
 ### Perfil y conexiones
 
 Cabecera reorganizada con portada 3:1, avatar, acciones, datos públicos e intereses separados y contadores interactivos. Las listas de seguidores/seguidos permiten buscar por username o nombre público en todas sus páginas, con limpieza, estados vacíos y reintento. Ver [guía de uso](docs/usuario/GUIA_DE_USO.md) y [contrato de perfiles](docs/tecnica/PERFILES_Y_SEGURIDAD.md).
+
+### Configuración organizada y archivos proporcionales
+
+Configuración ofrece búsqueda por opciones, navegación con historial y cinco secciones con ayudas de guardado. El feed ajusta fotos/vídeos/GIF individuales a sus proporciones y muestra completas las imágenes de galerías. Detalles en [guía de uso](docs/usuario/GUIA_DE_USO.md) y [sistema visual](docs/tecnica/SISTEMA_VISUAL.md).
+
+### Galerías y notificaciones
+
+Las publicaciones con varias fotos usan carrusel con fondo difuminado, flechas, puntos y gesto. El avatar superior abre el menú de cuenta. La campana incluye actividad social persistente, filtros y lectura sincronizada; preferencias en Configuración → Notificaciones. Reiniciar la API de desarrollo aplica la migración SocialActivityNotifications antes de usar estos endpoints. Ver [documentación técnica](docs/tecnica/NOTIFICACIONES_Y_NAVEGACION.md).

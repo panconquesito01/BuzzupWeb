@@ -203,6 +203,8 @@ export function VideoPlayer({
         ref={video}
         src={media.url}
         poster={media.posterUrl ?? undefined}
+        width={media.width > 0 ? media.width : undefined}
+        height={media.height > 0 ? media.height : undefined}
         controls={false}
         controlsList="nodownload"
         playsInline

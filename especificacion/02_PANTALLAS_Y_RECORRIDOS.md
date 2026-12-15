@@ -112,3 +112,11 @@ Formato de fechas, números y monedas por locale; almacenar instantes UTC y zona
 ### Perfil público: organización y conexiones implementadas
 
 Cabecera con portada 3:1, avatar, identidad pública, acciones, biografía y metadatos separados; intereses en su propia línea. Contadores de seguidores/seguidos abren listas con búsqueda persistente sobre todos los resultados de esa dirección, paginación y enlaces a perfiles. Limpiar restablece primera página y foco; búsqueda sin coincidencias y lista vacía son estados distintos. Esc/cerrar conserva la restauración de foco de Sheet. Pestañas Todo/Fotos/Vídeos/Republicaciones filtran las publicaciones sin modificar audiencia.
+
+### Configuración implementada: navegación y claridad
+
+Cinco secciones con descripción, buscador local y URL persistente: Perfil, Privacidad, Apariencia, Seguridad y acceso, Acuerdos. Búsqueda por título/opciones, vacío y limpieza, sin datos de cuenta en el índice. Guardado explícito en perfil y automático con confirmación/error en visibilidad del nombre. Preferencias sujetas al almacenamiento funcional existente. Seguridad conserva limpieza de secretos al desmontarse. Historial legal con reintento y comprobante expandible. Adaptación a dos columnas en escritorio y navegación compacta en móvil.
+
+### Galería y actividad incorporadas
+
+Varias fotos usan carrusel de una imagen visible, fondo decorativo difuminado, teclado, gesto y acceso al visor en el índice seleccionado. El avatar superior abre un menú de cuenta. La campana abre el centro de actividad con contador, Todo/Sin leer, lectura individual/conjunta y acceso a la preferencia en Configuración → Notificaciones. Avisos generados por actividad posterior a la incorporación de la función; sin backfill ficticio.

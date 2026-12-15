@@ -541,87 +541,6 @@
     transition: none;
   }
 }
-.settings-page main > h1 {
-  font-family: "Sora Variable", sans-serif;
-  font-size: 30px;
-  letter-spacing: -1px;
-  margin: 40px 0 28px;
-}
-.settings-layout {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 32px;
-}
-.settings-layout > nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.settings-layout > nav button {
-  text-align: left;
-  padding: 12px 14px;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.settings-layout > nav button[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--blue);
-  font-weight: 650;
-}
-.settings-content {
-  padding: 28px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  min-width: 0;
-}
-.settings-content h2 {
-  font-family: "Sora Variable", sans-serif;
-  font-size: 21px;
-  margin: 0 0 24px;
-  letter-spacing: -0.6px;
-}
-.settings-content > p {
-  line-height: 1.7;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 16px 0;
-}
-.settings-content > a,
-.settings-content > .cookie-settings-link {
-  display: block;
-  color: var(--blue);
-  font-size: 14px;
-  margin: 18px 0;
-}
-.setting-choice {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.setting-choice input {
-  margin-top: 4px;
-}
-.settings-identity {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-}
-.settings-identity p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 4px;
-  overflow-wrap: anywhere;
-}
-.settings-notice {
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--blue) !important;
-}
 .agreement-receipt {
   display: flex;
   flex-direction: column;
@@ -688,25 +607,6 @@
   .social-page-top nav {
     gap: 14px;
     font-size: 13px;
-  }
-  .settings-layout {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .settings-layout > nav {
-    flex-direction: row;
-    overflow: auto;
-  }
-  .settings-layout > nav button {
-    white-space: nowrap;
-    padding: 10px 12px;
-  }
-  .settings-content {
-    padding: 20px;
-  }
-  .settings-page main > h1 {
-    font-size: 27px;
-    margin: 26px 0 20px;
   }
 }
 

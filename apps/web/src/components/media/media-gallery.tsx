@@ -8,6 +8,7 @@ import type { Media, Locale } from "@/lib/api";
 import { Sheet } from "@/components/ui";
 import { useMediaNavigation } from "./use-media-navigation";
 import { VideoPlayer } from "./video-player";
+import { InlinePhotoCarousel } from "./inline-photo-carousel";
 import { MediaOptions } from "./media-options";
 export function MediaGallery({
   media,
@@ -159,67 +160,95 @@ export function MediaGallery({
     );
   }
   if (presentation === "stage") return stage();
+  const single = media.length === 1 ? media[0] : null;
+  const ratio =
+    single && single.width > 0 && single.height > 0
+      ? single.width / single.height
+      : 16 / 9;
   return (
-    <div className="media-gallery">
-      <div className={`media-grid media-count-${media.length}`}>
-        {media.map((m, i) =>
-          m.kind === "image" ||
-          (m.kind === "gif" && m.url.includes("animated=1")) ? (
-            <button
-              type="button"
-              key={m.id}
-              onClick={() => {
-                if (onOpen) onOpen(i);
-                else {
-                  select(i);
-                  setLightbox(true);
-                }
-              }}
-              aria-label={formatMessage(
-                locale,
-                "Open image {0}",
-                "Abrir imagen {0}",
-                [i + 1],
-              )}
-            >
-              {image(m)}
-            </button>
-          ) : (
-            <div
-              className={`post-video ${m.kind === "gif" ? "comment-gif" : ""}`}
-              key={m.id}
-            >
-              <VideoPlayer
-                media={m}
-                locale={locale}
-                onOpen={
-                  m.kind === "gif" && onOpen ? () => onOpen(i) : undefined
-                }
-              />
-              <MediaOptions
-                media={m}
-                locale={locale}
-                download={download}
-                permalink={permalink}
-              />
-              {onOpen && (
-                <button
-                  type="button"
-                  className="video-discussion-link"
-                  onClick={() => onOpen?.(i)}
-                >
-                  <Play size={15} />
-                  {message(
-                    locale,
-                    "Open video and comments",
-                    "Abrir vídeo y comentarios",
-                  )}
-                </button>
-              )}
-            </div>
-          ),
-        )}
-      </div>
+    <div
+      className="media-gallery"
+      data-single={!!single}
+      style={
+        single
+          ? {
+              width: `min(100%, calc(var(--media-height-limit, min(70svh, 640px)) * ${ratio}))`,
+            }
+          : undefined
+      }
+    >
+      {media.length > 1 ? (
+        <InlinePhotoCarousel
+          media={media}
+          index={index}
+          onSelect={select}
+          locale={locale}
+          onOpen={() => {
+            if (onOpen) onOpen(index);
+            else setLightbox(true);
+          }}
+        />
+      ) : (
+        <div className={`media-grid media-count-${media.length}`}>
+          {media.map((m, i) =>
+            m.kind === "image" ||
+            (m.kind === "gif" && m.url.includes("animated=1")) ? (
+              <button
+                type="button"
+                key={m.id}
+                onClick={() => {
+                  if (onOpen) onOpen(i);
+                  else {
+                    select(i);
+                    setLightbox(true);
+                  }
+                }}
+                aria-label={formatMessage(
+                  locale,
+                  "Open image {0}",
+                  "Abrir imagen {0}",
+                  [i + 1],
+                )}
+              >
+                {image(m)}
+              </button>
+            ) : (
+              <div
+                className={`post-video ${m.kind === "gif" ? "comment-gif" : ""}`}
+                key={m.id}
+              >
+                <VideoPlayer
+                  media={m}
+                  locale={locale}
+                  onOpen={
+                    m.kind === "gif" && onOpen ? () => onOpen(i) : undefined
+                  }
+                />
+                <MediaOptions
+                  media={m}
+                  locale={locale}
+                  download={download}
+                  permalink={permalink}
+                />
+                {onOpen && (
+                  <button
+                    type="button"
+                    className="video-discussion-link"
+                    onClick={() => onOpen?.(i)}
+                  >
+                    <Play size={15} />
+                    {message(
+                      locale,
+                      "Open video and comments",
+                      "Abrir vídeo y comentarios",
+                    )}
+                  </button>
+                )}
+              </div>
+            ),
+          )}
+        </div>
+      )}
       <Sheet
         open={lightbox}
         onOpenChange={setLightbox}

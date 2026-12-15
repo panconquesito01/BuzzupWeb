@@ -7,7 +7,8 @@ import useSWR from "swr";
 import { Search, Moon, Sun, ArrowUpRight } from "lucide-react";
 import { currentAccount } from "@/lib/api";
 import { copy } from "@/lib/copy";
-import { Avatar, Brand } from "@/components/ui";
+import { Brand } from "@/components/ui";
+import { AccountControls } from "./account-controls";
 import { PrimaryNavigation } from "./primary-navigation";
 import { LanguageSelector } from "@/components/navigation/language-selector";
 import { useSitePreferences } from "./site-preferences";
@@ -43,13 +44,7 @@ export function RouteShell({ children }: { children: React.ReactNode }) {
               {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
             </button>
             {me ? (
-              <Link
-                href={`/u/${me.username}`}
-                className="account-button"
-                aria-label={t.profile}
-              >
-                <Avatar name={me.username} src={me.avatarUrl} size="small" />
-              </Link>
+              <AccountControls me={me} locale={locale} />
             ) : (
               <Link href="/sign-in" className="button button-small button-ink">
                 {t.signin}

@@ -141,3 +141,7 @@ Confirmado por el propietario: título general opcional, separado de la descripc
 ### Lectura implementada de seguidores/seguidos
 
 `GET /profiles/{username}/people` admite `kind=followers|following`, `offset` opcional (0..100000) y `query` opcional (máximo 100 caracteres). Busca literalmente dentro de las relaciones seleccionadas por username o nombre completo públicamente visible, sin distinguir mayúsculas; admite @ inicial. Filtro previo a páginas de 20, respuesta `{items: PublicProfile[], nextOffset: number|null}`. Los campos privados no participan en el filtro ni en la proyección. Las consultas inválidas devuelven `query_invalid`; el perfil inexistente conserva `profile_unavailable`.
+
+### Notificaciones implementadas
+
+Autenticación obligatoria en /me/notifications. GET admite unreadOnly y cursor, devuelve items/nextCursor/unreadCount/enabled. PUT /{id}/read y /read-all son idempotentes; PUT /preferences acepta {value:boolean} para nuevos avisos dentro de la web. CSRF y actor de sesión, sin recipientId proporcionado por cliente. Los elementos y el contador excluyen fuentes retiradas, relaciones deshechas y contenido no elegible; nombres ocultos no se proyectan. Ver [contrato y semántica](../docs/tecnica/NOTIFICACIONES_Y_NAVEGACION.md).

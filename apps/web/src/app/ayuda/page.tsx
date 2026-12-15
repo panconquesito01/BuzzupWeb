@@ -228,6 +228,26 @@ export default function HelpPage() {
           )}
         </p>
       </section>
+      <section>
+        <h2>{message(locale, "Settings", "Configuración")}</h2>
+        <p>
+          {message(
+            locale,
+            "Use Search settings to find a section by its options. Profile changes need Save changes; public-name visibility saves automatically. Appearance explains when functional cookies remember your choices. Security contains passwords, 2FA and passkeys; Agreements shows your acceptance history.",
+            "Usa Buscar en configuración para encontrar una sección por sus opciones. El perfil requiere Guardar cambios; la visibilidad del nombre se guarda automáticamente. Apariencia explica cuándo las cookies funcionales recuerdan tus preferencias. Seguridad reúne contraseña, 2FA y passkeys; Acuerdos muestra tu historial de aceptaciones.",
+          )}
+        </p>
+      </section>
+      <section>
+        <h2>{message(locale, "Notifications", "Notificaciones")}</h2>
+        <p>
+          {message(
+            locale,
+            "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.",
+            "Usa la foto de cuenta de la barra superior para abrir tu perfil, configuración, guardados o cerrar sesión. La campana muestra likes, comentarios, respuestas, republicaciones y nuevos seguidores. Filtra la actividad sin leer o márcala como leída. Gestiona nuevos avisos en Configuración → Notificaciones. Varias fotos se muestran en un carrusel con fondo difuminado: usa flechas, puntos o desliza, y abre la foto seleccionada para ver sus comentarios.",
+          )}
+        </p>
+      </section>
       <div className="help-actions">
         <Link className="button button-coral" href="/">
           {message(locale, "Back to BuzzUp", "Volver a BuzzUp")}

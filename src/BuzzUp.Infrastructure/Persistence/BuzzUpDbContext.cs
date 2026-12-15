@@ -27,6 +27,7 @@ public sealed class OutboxEntry
 public sealed class BuzzUpDbContext(DbContextOptions<BuzzUpDbContext> options)
     : IdentityDbContext<Account, IdentityRole<Guid>, Guid>(options)
 {
+    public DbSet<BuzzUp.Domain.Notifications.SocialNotification> Notifications => Set<BuzzUp.Domain.Notifications.SocialNotification>();
     public DbSet<MemberProfile> Profiles => Set<MemberProfile>();
     public DbSet<BuzzUp.Domain.Discovery.PostTag> PostTags => Set<BuzzUp.Domain.Discovery.PostTag>();
     public DbSet<Post> Posts => Set<Post>();
@@ -45,6 +46,13 @@ public sealed class BuzzUpDbContext(DbContextOptions<BuzzUpDbContext> options)
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+        b.Entity<BuzzUp.Domain.Notifications.SocialNotification>(e=>{
+            e.HasKey(n=>n.Id);e.Property(n=>n.Kind).HasConversion<string>().HasMaxLength(32);
+            e.HasIndex(n=>new{n.RecipientId,n.ActorId,n.Kind,n.EntityId}).IsUnique();
+            e.HasIndex(n=>new{n.RecipientId,n.CreatedAt,n.Id});
+            e.HasOne<MemberProfile>().WithMany().HasForeignKey(n=>n.RecipientId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<MemberProfile>().WithMany().HasForeignKey(n=>n.ActorId).OnDelete(DeleteBehavior.Cascade);
+        });
         b.Entity<BuzzUp.Domain.Discovery.PostTag>(e=>{e.HasKey(x=>new{x.PostId,x.Tag});e.Property(x=>x.Tag).HasMaxLength(50);e.HasIndex(x=>x.Tag);e.HasOne<Post>().WithMany().HasForeignKey(x=>x.PostId).OnDelete(DeleteBehavior.Cascade);});
         b.Entity<Post>().Property(x=>x.GifId).HasMaxLength(100);
         b.Entity<IdentityUserToken<Guid>>().Property(x=>x.Name).HasColumnType("text").Metadata.SetMaxLength(null);

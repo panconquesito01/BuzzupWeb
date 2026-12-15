@@ -1,0 +1,59 @@
+/* Inline files keep their own ratio. Immersive viewers/Reels retain their existing layout. */
+.post-card .post-media-frame:has(.media-gallery),
+.post-card .post-media-frame:has(.post-catalog-gif) {
+  background: transparent;
+  border: 0;
+}
+.post-media-frame .media-gallery {
+  max-width: 100%;
+  margin-inline: auto;
+}
+.media-gallery[data-single="true"] {
+  max-width: 100%;
+  margin-inline: auto;
+}
+.media-gallery[data-single="true"] .media-grid {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+}
+.media-gallery[data-single="true"] .media-grid > button {
+  display: block;
+  line-height: 0;
+}
+.media-gallery[data-single="true"] .media-grid > button > picture {
+  display: block;
+}
+.media-gallery[data-single="true"] .media-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.media-gallery[data-single="true"] .post-video .video-player > video {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.media-grid:not(.media-count-1) > button {
+  aspect-ratio: 1;
+}
+.media-grid:not(.media-count-1) > button > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.media-grid:not(.media-count-1) > button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.post-catalog-gif .catalog-gif-post .video-player {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.comment-content .media-gallery {
+  --media-height-limit: min(40svh, 300px);
+}

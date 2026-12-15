@@ -34,6 +34,7 @@ builder.Services.AddAntiforgery(o => { o.HeaderName = "X-CSRF-TOKEN"; o.Cookie.N
 builder.Services.AddRateLimiter(o => {
     o.RejectionStatusCode = 429;
     o.AddPolicy("account-security", c => RateLimitPartition.GetFixedWindowLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit=60, Window=TimeSpan.FromMinutes(1), QueueLimit=0 }));
+    o.AddPolicy("activity", c => RateLimitPartition.GetFixedWindowLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit=240, Window=TimeSpan.FromMinutes(1), QueueLimit=0 }));
     o.AddPolicy("uploads", c => RateLimitPartition.GetFixedWindowLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit=12, Window=TimeSpan.FromMinutes(1), QueueLimit=0 }));
     o.AddPolicy("auth", c => RateLimitPartition.GetFixedWindowLimiter(c.Connection.RemoteIpAddress?.ToString() ?? "local",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
@@ -42,7 +43,7 @@ var app = builder.Build();
 app.UseExceptionHandler(handler => handler.Run(async context => {
     var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
     var code = exception is RuleViolation rule ? rule.Code : "service_unavailable";
-    var status = code is "post_unavailable" or "profile_unavailable" or "media_unavailable" or "comment_unavailable" ? 404 : code == "not_owner" ? 403 : code is "idempotency_conflict" or "comment_changed" or "profile_changed" or "post_changed" ? 409 : code == "media_too_large" ? 413 : code is "gif_not_configured" or "gif_service_unavailable" or "gif_rate_limited" or "media_processor_unavailable" or "media_processing_timeout" ? 503 : exception is RuleViolation ? 400 : 503;
+    var status = code is "post_unavailable" or "profile_unavailable" or "media_unavailable" or "comment_unavailable" or "notification_unavailable" ? 404 : code == "not_owner" ? 403 : code is "idempotency_conflict" or "comment_changed" or "profile_changed" or "post_changed" ? 409 : code == "media_too_large" ? 413 : code is "gif_not_configured" or "gif_service_unavailable" or "gif_rate_limited" or "media_processor_unavailable" or "media_processing_timeout" ? 503 : exception is RuleViolation ? 400 : 503;
     await Results.Problem(statusCode: status, title: "The request could not be completed.",
         extensions: new Dictionary<string, object?> { ["code"] = code, ["traceId"] = context.TraceIdentifier }).ExecuteAsync(context);
 }));
@@ -71,6 +72,7 @@ app.MapBuzzUp();
 app.MapAccountSecurity();
 app.MapSocialExperience();
 app.MapDiscovery();
+app.MapNotifications();
 app.MapLegal();
 app.MapGifs();
 if (app.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Development:InitializeDatabase")) {

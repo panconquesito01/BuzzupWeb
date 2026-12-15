@@ -65,6 +65,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E68
 		apps\web\src\app\gif-picker.css = apps\web\src\app\gif-picker.css
 		apps\web\src\app\post-experience.css = apps\web\src\app\post-experience.css
 		apps\web\src\app\comment-photo-experience.css = apps\web\src\app\comment-photo-experience.css
+		apps\web\src\app\media-sizing.css = apps\web\src\app\media-sizing.css
+		apps\web\src\app\settings-experience.css = apps\web\src\app\settings-experience.css
+		apps\web\src\app\account-activity.css = apps\web\src\app\account-activity.css
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
@@ -225,6 +228,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "media", "media", "{A0DEBFEA
 		apps\web\src\components\media\media-viewer-context.tsx = apps\web\src\components\media\media-viewer-context.tsx
 		apps\web\src\components\media\photo-editor.tsx = apps\web\src\components\media\photo-editor.tsx
 		apps\web\src\components\media\use-photo-editor.ts = apps\web\src\components\media\use-photo-editor.ts
+		apps\web\src\components\media\inline-photo-carousel.tsx = apps\web\src\components\media\inline-photo-carousel.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", "{FDC5D428-2329-5A6E-BCE9-9FF798C010B1}"
@@ -237,6 +241,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "navigation", "navigation", 
 		apps\web\src\components\navigation\localized-loading.tsx = apps\web\src\components\navigation\localized-loading.tsx
 		apps\web\src\components\navigation\skip-link.tsx = apps\web\src\components\navigation\skip-link.tsx
 		apps\web\src\components\navigation\use-localized-router.ts = apps\web\src\components\navigation\use-localized-router.ts
+		apps\web\src\components\navigation\account-controls.tsx = apps\web\src\components\navigation\account-controls.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "posts", "posts", "{47A0C9C2-E820-53D1-932D-847780C98366}"
@@ -270,6 +275,13 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "settings", "settings", "{316B545A-5119-5891-BEB0-AB9F2814D45C}"
 	ProjectSection(SolutionItems) = preProject
 		apps\web\src\components\settings\settings-page.tsx = apps\web\src\components\settings\settings-page.tsx
+		apps\web\src\components\settings\settings-account.tsx = apps\web\src\components\settings\settings-account.tsx
+		apps\web\src\components\settings\settings-agreements.tsx = apps\web\src\components\settings\settings-agreements.tsx
+		apps\web\src\components\settings\settings-appearance.tsx = apps\web\src\components\settings\settings-appearance.tsx
+		apps\web\src\components\settings\settings-navigation.tsx = apps\web\src\components\settings\settings-navigation.tsx
+		apps\web\src\components\settings\settings-privacy.tsx = apps\web\src\components\settings\settings-privacy.tsx
+		apps\web\src\components\settings\settings-profile.tsx = apps\web\src\components\settings\settings-profile.tsx
+		apps\web\src\components\settings\settings-notifications.tsx = apps\web\src\components\settings\settings-notifications.tsx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sharing", "sharing", "{EDF52271-0617-57AF-945E-6C7955777A35}"
@@ -334,6 +346,13 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "legal", "legal", "{BBA4743C-7D68-52F0-B04D-833D2933F578}"
 	ProjectSection(SolutionItems) = preProject
 		content\legal\catalog.json = content\legal\catalog.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "notifications", "notifications", "{6D4002B7-5E63-5854-9F57-6741F3CF7419}"
+	ProjectSection(SolutionItems) = preProject
+		apps\web\src\components\notifications\activity.ts = apps\web\src\components\notifications\activity.ts
+		apps\web\src\components\notifications\notification-bell.tsx = apps\web\src\components\notifications\notification-bell.tsx
+		apps\web\src\components\notifications\notification-center.tsx = apps\web\src\components\notifications\notification-center.tsx
 	EndProjectSection
 EndProject
 Global
@@ -460,5 +479,6 @@ Global
 		{67CE528B-3855-51F0-B75F-56A1588FFE4C} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
 		{9CA578C0-342E-59C1-816B-0A03911D347E} = {DB07EBE3-2AEC-55CC-8448-32CA8565B4B5}
 		{BBA4743C-7D68-52F0-B04D-833D2933F578} = {DB07EBE3-2AEC-55CC-8448-32CA8565B4B5}
+		{6D4002B7-5E63-5854-9F57-6741F3CF7419} = {80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}
 	EndGlobalSection
 EndGlobal

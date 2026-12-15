@@ -244,3 +244,25 @@ Mientras se procesa, los botones quedan bloqueados. Si la petición falla, la pu
 La cabecera reúne portada, avatar, nombre público, biografía y los datos que la persona haya decidido compartir. Los intereses aparecen separados de los enlaces y la ubicación. **Compartir** copia o comparte el enlace del perfil; **Editar perfil** aparece en tu cuenta, y **Seguir / Siguiendo** en otras cuentas. Las pestañas **Todo, Fotos, Vídeos y Republicaciones** filtran el contenido conservando sus permisos.
 
 Pulsa el contador de **seguidores** o **seguidos** para abrir la lista. Escribe un username (con o sin @) o un nombre público en la barra superior; busca en toda esa lista, aunque aún no hayas pulsado **Cargar más**. Limpiar búsqueda recupera la lista completa desde su primera página. Un nombre real oculto no se utiliza para encontrar personas. Si no hay coincidencias, prueba otro nombre; si falla la conexión, pulsa **Reintentar**. La lista se desplaza sin ocultar el buscador. Abre cualquier persona para visitar su perfil.
+
+## Encontrar y cambiar tu configuración
+
+Configuración organiza las opciones en **Perfil**, **Privacidad**, **Apariencia**, **Seguridad y acceso**, **Notificaciones** y **Acuerdos**. **Buscar en configuración** filtra los títulos y las descripciones: escribe, por ejemplo, «contraseña», «idioma» o «cookies». No busca personas ni el contenido privado de la cuenta. Puedes limpiar la búsqueda para recuperar todas las secciones. Cada sección tiene su propia dirección y funciona con Atrás/Adelante del navegador.
+
+En Perfil, usa **Guardar cambios** antes de cambiar de sección. En Privacidad, la visibilidad del nombre se guarda automáticamente: verás si está guardando, si terminó o si ocurrió un error. Si falla, se conserva el valor anterior; vuelve a cambiar el interruptor para reintentar. Apariencia permite previsualizar tema claro/oscuro, elegir idioma y vista del feed. Las cookies funcionales permiten recordar esas preferencias; la vista del feed se guarda para próximas cargas cuando están permitidas.
+
+Seguridad y acceso reúne contraseña, autenticador, recuperación, passkeys y cierre de sesión. Las contraseñas introducidas en esa sección se descartan al salir. La solicitud de eliminación sigue requiriendo revisión del responsable. En Acuerdos puedes consultar documentos aceptados, fechas e idioma; **Detalles del comprobante** permite ver la referencia completa. Si no se carga el historial, pulsa Reintentar.
+
+Las fotos, vídeos y GIF individuales del feed ajustan su marco a la proporción del archivo, con un máximo de altura adecuado a la pantalla. Las galerías con varias fotos muestran un archivo completo por vez en un carrusel con fondo difuminado. Abre un archivo para verlo en grande y recorrer los demás; los reels conservan su visor vertical.
+
+## Galerías, menú de cuenta y notificaciones
+
+Con varias fotos, la publicación muestra una foto por vez y el espacio sobrante se rellena con un difuminado de esa misma imagen. Cambia con las flechas, los puntos inferiores, ←/→ al enfocar la galería o un gesto horizontal en el móvil. La imagen se muestra completa; el difuminado es decorativo. Pulsa la foto para abrir el visor directamente en ese archivo y ver sus comentarios. No hay reproducción automática del carrusel.
+
+Pulsa tu foto de la barra superior para abrir **Mi perfil**, **Configuración**, **Guardados** o **Cerrar sesión**. El menú funciona con teclado: Tab/flechas, Inicio/Fin y Escape para cerrarlo y volver al botón. Si cerrar sesión falla, puedes reintentarlo desde el mismo menú.
+
+La **campana** muestra avisos por likes en tus publicaciones/comentarios, nuevos comentarios, respuestas a tus comentarios, republicaciones y nuevos seguidores. El contador corresponde a avisos sin leer que todavía puedes consultar. Abre **Todo** o **Sin leer**, marca uno como leído con el botón de verificación o utiliza **Marcar todas como leídas**. Al abrir un aviso sin leer, primero se confirma su lectura y después se abre el perfil o la conversación. La lectura se conserva al recargar. Una acción fallida conserva el aviso y permite reintentar.
+
+En **Configuración → Notificaciones** puedes desactivar nuevos avisos dentro de BuzzUp; el historial anterior sigue disponible. Estas notificaciones se generan a partir de la incorporación de esta función, sin reconstruir actividad anterior. No se generan avisos por tus propias interacciones ni por guardar publicaciones. Deshacer una interacción o perder acceso al contenido hace que el aviso deje de aparecer. Repetir un like/seguimiento no crea avisos duplicados para la misma persona y recurso.
+
+Mientras la página está visible, se comprueba actividad cada 30 segundos y al recuperar el foco. Marcar leído sincroniza las demás pestañas de esa misma cuenta cuando el navegador admite BroadcastChannel. No son avisos push del sistema operativo.

@@ -3,6 +3,7 @@ import { navigationHref } from "@/lib/i18n/navigation";
 import { message } from "@/lib/i18n/messages";
 
 import { useRouter } from "@/components/navigation/use-localized-router";
+import { AccountControls } from "./navigation/account-controls";
 import { PrimaryNavigation } from "./navigation/primary-navigation";
 import { LanguageSelector } from "@/components/navigation/language-selector";
 import { useSitePreferences } from "./navigation/site-preferences";
@@ -485,13 +486,7 @@ export function SocialApp({
               {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
             </button>
             {me ? (
-              <button
-                className="account-button"
-                aria-label={t.profile}
-                onClick={openOwnProfile}
-              >
-                <Avatar name={me.username} src={me.avatarUrl} size="small" />
-              </button>
+              <AccountControls me={me} locale={locale} />
             ) : (
               <button
                 className="button button-small button-ink"

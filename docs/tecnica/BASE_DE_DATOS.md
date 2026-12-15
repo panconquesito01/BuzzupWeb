@@ -74,3 +74,9 @@ FROM "Outbox"
 WHERE "Type" = 'identity.email-confirmation.v1'
 ORDER BY "CreatedAt" DESC;
 ```
+
+## Conexión rechazada en 127.0.0.1:54329
+
+El 15 de diciembre de 2026 se encontró detenida la instancia portable del proyecto. Se inició con `powershell -NoProfile -File scripts/local-db.ps1 -Action start`; pg_isready confirmó conexiones y una consulta autenticada `SELECT 1` en buzzup terminó correctamente. No se cambiaron puertos, contraseñas ni datos para resolver el incidente.
+
+Un servicio PostgreSQL instalado en Windows puede estar activo en otro puerto y coexistir con esta instancia. Para el perfil local que apunta a 54329 debe estar iniciada la instancia de BuzzUp antes de F5. Comprobar primero `-Action status`, iniciar con `-Action start` si está detenida y volver a ejecutar la API. Si se usa otra instalación, configurar conscientemente su conexión y migraciones; no sobrescribir la conexión solo por encontrar otro servicio.
