@@ -306,7 +306,7 @@
   "Protect your account": "Защитите свою учетную запись",
   "Public": "Общественный",
   "Publish as a reel (up to 90 seconds)": "Публикация в виде ролика (до 90 секунд)",
-  "Read": "Читать",
+  "Read": "Прочитано",
   "Read less": "Читать меньше",
   "Read more": "Читать далее",
   "Read privacy policy": "Прочтите политику конфиденциальности.",
@@ -696,5 +696,10 @@
   "replied to your comment.": "ответил(а) на ваш комментарий.",
   "reposted your post.": "поделился(-ась) вашей публикацией.",
   "started following you.": "теперь следит за вами.",
-  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Нажмите на фото аккаунта в верхней панели, чтобы открыть профиль, настройки, сохранённые публикации или выйти. Колокольчик показывает отметки «Нравится», комментарии, ответы, репосты и новых подписчиков. Отфильтруйте непрочитанную активность или отметьте её как прочитанную. Новые уведомления настраиваются в разделе Настройки → Уведомления. Несколько фото показываются в карусели с размытым фоном: используйте стрелки, точки или свайп и откройте выбранное фото для просмотра комментариев."
+  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Нажмите на фото аккаунта в верхней панели, чтобы открыть профиль, настройки, сохранённые публикации или выйти. Колокольчик показывает отметки «Нравится», комментарии, ответы, репосты и новых подписчиков. Отфильтруйте непрочитанную активность или отметьте её как прочитанную. Новые уведомления настраиваются в разделе Настройки → Уведомления. Несколько фото показываются в карусели с размытым фоном: используйте стрелки, точки или свайп и откройте выбранное фото для просмотра комментариев.",
+  "Live updates": "В реальном времени",
+  "Connecting…": "Подключение…",
+  "Offline. Reconnect to receive updates.": "Нет соединения. Подключитесь снова, чтобы получать обновления.",
+  "Reconnecting. Your notifications are saved.": "Переподключение. Ваши уведомления сохранены.",
+  "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.": "Уведомления обновляются в реальном времени без перезагрузки страницы. При обрыве связи BuzzUp переподключается и загружает сохранённые события. Выберите «Все» или «Непрочитанные»; прокручивается только список. В меню языков используйте полосу прокрутки, колесо мыши, сенсорный жест или стрелки; Escape закрывает список."
 }

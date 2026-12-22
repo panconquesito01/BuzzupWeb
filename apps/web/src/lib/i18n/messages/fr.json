@@ -306,7 +306,7 @@
   "Protect your account": "Protégez votre compte",
   "Public": "Publique",
   "Publish as a reel (up to 90 seconds)": "Publier sous forme de bobine (jusqu'à 90 secondes)",
-  "Read": "Lire",
+  "Read": "Lue",
   "Read less": "Lire moins",
   "Read more": "Lire la suite",
   "Read privacy policy": "Lire la politique de confidentialité",
@@ -696,5 +696,10 @@
   "replied to your comment.": "a répondu à votre commentaire.",
   "reposted your post.": "a republié votre publication.",
   "started following you.": "a commencé à vous suivre.",
-  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Utilisez la photo du compte dans la barre supérieure pour ouvrir votre profil, les réglages, les publications enregistrées ou vous déconnecter. La cloche affiche les mentions J’aime, commentaires, réponses, republications et nouveaux abonnés. Filtrez les activités non lues ou marquez-les comme lues. Gérez les nouvelles alertes dans Réglages → Notifications. Plusieurs photos s’affichent dans un carrousel sur fond flouté : utilisez les flèches, les points ou balayez, puis ouvrez la photo sélectionnée pour voir les commentaires."
+  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Utilisez la photo du compte dans la barre supérieure pour ouvrir votre profil, les réglages, les publications enregistrées ou vous déconnecter. La cloche affiche les mentions J’aime, commentaires, réponses, republications et nouveaux abonnés. Filtrez les activités non lues ou marquez-les comme lues. Gérez les nouvelles alertes dans Réglages → Notifications. Plusieurs photos s’affichent dans un carrousel sur fond flouté : utilisez les flèches, les points ou balayez, puis ouvrez la photo sélectionnée pour voir les commentaires.",
+  "Live updates": "En temps réel",
+  "Connecting…": "Connexion…",
+  "Offline. Reconnect to receive updates.": "Hors connexion. Reconnectez-vous pour recevoir les nouveautés.",
+  "Reconnecting. Your notifications are saved.": "Reconnexion en cours. Vos notifications sont enregistrées.",
+  "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.": "Les notifications sont mises à jour en temps réel sans recharger la page. En cas de coupure, BuzzUp se reconnecte et récupère l’activité enregistrée. Choisissez Tout ou Non lues ; seule la liste défile. Dans les menus de langues, utilisez la barre de défilement, la molette, le geste tactile ou les flèches ; Échap ferme la liste."
 }

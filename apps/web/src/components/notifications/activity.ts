@@ -64,8 +64,13 @@ export function activityText(kind: string, locale: Locale) {
       );
   }
 }
+export function dispatchActivity(accountId: string) {
+  window.dispatchEvent(
+    new CustomEvent("buzzup-activity", { detail: { accountId } }),
+  );
+}
 export function signalActivity(accountId: string) {
-  window.dispatchEvent(new Event("buzzup-activity"));
+  dispatchActivity(accountId);
   if (typeof BroadcastChannel !== "undefined") {
     const channel = new BroadcastChannel("buzzup-activity");
     channel.postMessage({ accountId });

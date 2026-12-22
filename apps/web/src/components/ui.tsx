@@ -60,7 +60,8 @@ export function Sheet({
   closeDisabled = false,
 }: {
   wide?: boolean;
-  layout?: "default" | "media" | "profile" | "compose" | "photo";
+  layout?:
+    "default" | "media" | "profile" | "compose" | "photo" | "notifications";
   onClosed?: () => void;
   layer?: 0 | 1 | 2;
   role?: "dialog" | "alertdialog";
@@ -115,7 +116,7 @@ export function Sheet({
           ref={content}
           style={layer ? { zIndex: 41 + layer * 20 } : undefined}
           data-media-modal
-          className={`dialog-content ${wide ? "dialog-wide" : ""} ${layout === "media" ? "dialog-media" : layout === "profile" ? "dialog-profile" : layout === "compose" ? "dialog-compose" : layout === "photo" ? "dialog-photo" : ""}`}
+          className={`dialog-content ${wide ? "dialog-wide" : ""} ${layout === "media" ? "dialog-media" : layout === "profile" ? "dialog-profile" : layout === "compose" ? "dialog-compose" : layout === "photo" ? "dialog-photo" : layout === "notifications" ? "dialog-notifications" : ""}`}
           onEscapeKeyDown={(event) => {
             if (
               content.current?.querySelector(

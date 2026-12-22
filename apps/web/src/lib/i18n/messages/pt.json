@@ -306,7 +306,7 @@
   "Protect your account": "Proteja sua conta",
   "Public": "Público",
   "Publish as a reel (up to 90 seconds)": "Publicar como rolo (até 90 segundos)",
-  "Read": "Leia",
+  "Read": "Lida",
   "Read less": "Leia menos",
   "Read more": "Leia mais",
   "Read privacy policy": "Leia a política de privacidade",
@@ -696,5 +696,10 @@
   "replied to your comment.": "respondeu ao seu comentário.",
   "reposted your post.": "republicou sua publicação.",
   "started following you.": "começou a seguir você.",
-  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Use a foto da conta na barra superior para abrir seu perfil, configurações, itens salvos ou sair. O sino mostra curtidas, comentários, respostas, republicações e novos seguidores. Filtre a atividade não lida ou marque como lida. Gerencie novos avisos em Configurações → Notificações. Várias fotos usam um carrossel com fundo desfocado: use setas, pontos ou deslize, e abra a foto selecionada para ver os comentários."
+  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Use a foto da conta na barra superior para abrir seu perfil, configurações, itens salvos ou sair. O sino mostra curtidas, comentários, respostas, republicações e novos seguidores. Filtre a atividade não lida ou marque como lida. Gerencie novos avisos em Configurações → Notificações. Várias fotos usam um carrossel com fundo desfocado: use setas, pontos ou deslize, e abra a foto selecionada para ver os comentários.",
+  "Live updates": "Em tempo real",
+  "Connecting…": "Conectando…",
+  "Offline. Reconnect to receive updates.": "Sem conexão. Reconecte-se para receber novidades.",
+  "Reconnecting. Your notifications are saved.": "Reconectando. Suas notificações estão salvas.",
+  "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.": "As notificações são atualizadas em tempo real sem recarregar. Se a conexão cair, o BuzzUp se reconecta e recupera a atividade salva. Use Todas ou Não lidas; apenas a lista rola. Nos menus de idiomas, use a barra de rolagem, a roda do mouse, o toque ou as setas; Escape fecha a lista."
 }

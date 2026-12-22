@@ -243,6 +243,13 @@ export default function HelpPage() {
         <p>
           {message(
             locale,
+            "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.",
+            "Las notificaciones se actualizan en tiempo real sin recargar. Si se pierde la conexión, BuzzUp se reconecta y recupera la actividad guardada. Usa Todo o Sin leer; solo se desplaza la lista. En los menús de idiomas usa la barra, la rueda del ratón, el gesto táctil o las flechas; Escape cierra la lista.",
+          )}
+        </p>
+        <p>
+          {message(
+            locale,
             "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.",
             "Usa la foto de cuenta de la barra superior para abrir tu perfil, configuración, guardados o cerrar sesión. La campana muestra likes, comentarios, respuestas, republicaciones y nuevos seguidores. Filtra la actividad sin leer o márcala como leída. Gestiona nuevos avisos en Configuración → Notificaciones. Varias fotos se muestran en un carrusel con fondo difuminado: usa flechas, puntos o desliza, y abre la foto seleccionada para ver sus comentarios.",
           )}

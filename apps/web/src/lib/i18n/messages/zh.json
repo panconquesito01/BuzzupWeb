@@ -306,7 +306,7 @@
   "Protect your account": "保护您的帐户",
   "Public": "公共",
   "Publish as a reel (up to 90 seconds)": "以卷轴形式发布（最多 90 秒）",
-  "Read": "阅读",
+  "Read": "已读",
   "Read less": "少读",
   "Read more": "了解更多",
   "Read privacy policy": "阅读隐私政策",
@@ -696,5 +696,10 @@
   "replied to your comment.": "回复了你的评论。",
   "reposted your post.": "转发了你的帖子。",
   "started following you.": "开始关注你。",
-  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "点击顶部栏的账号照片，可打开个人主页、设置、已收藏帖子或退出登录。通知铃铛显示点赞、评论、回复、转发和新关注者。可筛选未读动态或标为已读。在设置 → 通知中管理新提醒。多张照片以模糊背景轮播展示：使用箭头、圆点或滑动，打开选中的照片即可查看评论。"
+  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "点击顶部栏的账号照片，可打开个人主页、设置、已收藏帖子或退出登录。通知铃铛显示点赞、评论、回复、转发和新关注者。可筛选未读动态或标为已读。在设置 → 通知中管理新提醒。多张照片以模糊背景轮播展示：使用箭头、圆点或滑动，打开选中的照片即可查看评论。",
+  "Live updates": "实时更新",
+  "Connecting…": "正在连接…",
+  "Offline. Reconnect to receive updates.": "当前离线。请重新连接以接收更新。",
+  "Reconnecting. Your notifications are saved.": "正在重新连接。你的通知已保存。",
+  "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.": "通知会实时更新，无需刷新页面。连接中断后，BuzzUp 会重新连接并获取已保存的动态。可选择全部或未读，只有列表会滚动。语言菜单支持滚动条、鼠标滚轮、触摸滑动和方向键；按 Escape 可关闭列表。"
 }

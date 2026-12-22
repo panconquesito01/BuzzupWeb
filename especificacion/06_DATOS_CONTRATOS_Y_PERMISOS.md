@@ -145,3 +145,8 @@ Confirmado por el propietario: título general opcional, separado de la descripc
 ### Notificaciones implementadas
 
 Autenticación obligatoria en /me/notifications. GET admite unreadOnly y cursor, devuelve items/nextCursor/unreadCount/enabled. PUT /{id}/read y /read-all son idempotentes; PUT /preferences acepta {value:boolean} para nuevos avisos dentro de la web. CSRF y actor de sesión, sin recipientId proporcionado por cliente. Los elementos y el contador excluyen fuentes retiradas, relaciones deshechas y contenido no elegible; nombres ocultos no se proyectan. Ver [contrato y semántica](../docs/tecnica/NOTIFICACIONES_Y_NAVEGACION.md).
+
+
+### Notificaciones en tiempo real y desplazamiento (2026-12-15)
+
+GET /api/v1/me/notifications/events implementa SSE autenticado con invalidaciones sin datos personales, derivadas de commit PostgreSQL. El navegador reconsulta la API autorizada al recibir ready/changed y al reconectar. Sin recipientId del cliente; origen permitido cuando se envía Origin, límite16 conexiones/cuenta, heartbeat10s y revalidación de sesión. Ver NOTIFICACIONES_Y_NAVEGACION.md para semántica y límites.

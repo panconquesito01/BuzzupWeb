@@ -306,7 +306,7 @@
   "Protect your account": "Schützen Sie Ihr Konto",
   "Public": "Öffentlich",
   "Publish as a reel (up to 90 seconds)": "Als Reel veröffentlichen (bis zu 90 Sekunden)",
-  "Read": "Lesen",
+  "Read": "Gelesen",
   "Read less": "Weniger lesen",
   "Read more": "Lesen Sie mehr",
   "Read privacy policy": "Lesen Sie die Datenschutzbestimmungen",
@@ -696,5 +696,10 @@
   "replied to your comment.": "hat auf deinen Kommentar geantwortet.",
   "reposted your post.": "hat deinen Beitrag erneut geteilt.",
   "started following you.": "folgt dir jetzt.",
-  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Über das Kontofoto oben öffnest du dein Profil, die Einstellungen, gespeicherte Beiträge oder die Abmeldung. Die Glocke zeigt Likes, Kommentare, Antworten, Reposts und neue Follower. Filtere ungelesene Aktivitäten oder markiere sie als gelesen. Neue Hinweise verwaltest du unter Einstellungen → Benachrichtigungen. Mehrere Fotos erscheinen im Karussell mit unscharfem Hintergrund: Nutze Pfeile, Punkte oder Wischgesten und öffne das ausgewählte Foto für Kommentare."
+  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "Über das Kontofoto oben öffnest du dein Profil, die Einstellungen, gespeicherte Beiträge oder die Abmeldung. Die Glocke zeigt Likes, Kommentare, Antworten, Reposts und neue Follower. Filtere ungelesene Aktivitäten oder markiere sie als gelesen. Neue Hinweise verwaltest du unter Einstellungen → Benachrichtigungen. Mehrere Fotos erscheinen im Karussell mit unscharfem Hintergrund: Nutze Pfeile, Punkte oder Wischgesten und öffne das ausgewählte Foto für Kommentare.",
+  "Live updates": "In Echtzeit",
+  "Connecting…": "Verbindung wird hergestellt…",
+  "Offline. Reconnect to receive updates.": "Offline. Verbinde dich erneut, um Neuigkeiten zu erhalten.",
+  "Reconnecting. Your notifications are saved.": "Verbindung wird wiederhergestellt. Deine Benachrichtigungen sind gespeichert.",
+  "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.": "Benachrichtigungen werden ohne Neuladen in Echtzeit aktualisiert. Bei einer Unterbrechung verbindet sich BuzzUp erneut und lädt gespeicherte Aktivitäten. Wähle Alle oder Ungelesen; nur die Liste scrollt. In Sprachmenüs funktionieren Scrollleiste, Mausrad, Touch-Geste und Pfeiltasten; Escape schließt die Liste."
 }

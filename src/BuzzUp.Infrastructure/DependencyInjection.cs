@@ -42,6 +42,10 @@ public static class DependencyInjection
         services.AddScoped<IDiscoveryReader,BuzzUp.Infrastructure.Discovery.DiscoveryReader>();
         services.AddScoped<IPostEditor, BuzzUp.Infrastructure.Publishing.PostEditor>();
         services.AddScoped<BuzzUp.Infrastructure.Notifications.SocialNotificationWriter>();
+        services.AddSingleton<BuzzUp.Infrastructure.Notifications.NotificationEventBroker>();
+        services.AddSingleton<INotificationEvents>(sp=>sp.GetRequiredService<BuzzUp.Infrastructure.Notifications.NotificationEventBroker>());
+        services.AddScoped<INotificationStreamSession,BuzzUp.Infrastructure.Notifications.NotificationStreamSession>();
+        services.AddHostedService<BuzzUp.Infrastructure.Notifications.PostgresNotificationListener>();
         services.AddScoped<INotificationStore,BuzzUp.Infrastructure.Notifications.NotificationStore>();
         services.AddScoped<EditPostUseCase>();
         services.AddScoped<PostUseCases>(); services.AddScoped<ProfileUseCases>(); services.AddSingleton<IClock, SystemClock>();

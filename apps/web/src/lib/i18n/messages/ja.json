@@ -306,7 +306,7 @@
   "Protect your account": "アカウントを保護する",
   "Public": "公開",
   "Publish as a reel (up to 90 seconds)": "リールとして公開 (最大 90 秒)",
-  "Read": "読む",
+  "Read": "既読",
   "Read less": "続きを読む",
   "Read more": "続きを読む",
   "Read privacy policy": "プライバシーポリシーを読む",
@@ -696,5 +696,10 @@
   "replied to your comment.": "があなたのコメントに返信しました。",
   "reposted your post.": "があなたの投稿を再投稿しました。",
   "started following you.": "があなたをフォローしました。",
-  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "上部バーのアカウント写真から、プロフィール、設定、保存した投稿、ログアウトを選べます。通知ベルには、いいね、コメント、返信、再投稿、新しいフォロワーが表示されます。未読の絞り込みや既読への変更ができます。新しい通知は設定 → 通知で管理します。複数の写真は背景をぼかしたカルーセルに表示されます。矢印、ドット、スワイプで切り替え、選んだ写真を開くとコメントを確認できます。"
+  "Use the account photo in the top bar to open your profile, settings, saved posts or sign out. The notification bell shows likes, comments, replies, reposts and new followers. Filter unread activity or mark it as read. Manage new alerts in Settings → Notifications. Multiple photos use a carousel with a blurred background; use arrows, dots or swipe, and open the selected photo to see comments.": "上部バーのアカウント写真から、プロフィール、設定、保存した投稿、ログアウトを選べます。通知ベルには、いいね、コメント、返信、再投稿、新しいフォロワーが表示されます。未読の絞り込みや既読への変更ができます。新しい通知は設定 → 通知で管理します。複数の写真は背景をぼかしたカルーセルに表示されます。矢印、ドット、スワイプで切り替え、選んだ写真を開くとコメントを確認できます。",
+  "Live updates": "リアルタイム更新",
+  "Connecting…": "接続中…",
+  "Offline. Reconnect to receive updates.": "オフラインです。更新を受け取るには再接続してください。",
+  "Reconnecting. Your notifications are saved.": "再接続中です。通知は保存されています。",
+  "Notifications update live without reloading. If the connection drops, BuzzUp reconnects and retrieves saved activity. Use All or Unread; only the list scrolls. In language menus, use the scrollbar, mouse wheel, touch or arrow keys; Escape closes the list.": "通知はページを再読み込みせずにリアルタイムで更新されます。接続が切れると、BuzzUp が再接続して保存されたアクティビティを取得します。すべて・未読で絞り込みでき、スクロールするのは一覧だけです。言語メニューではスクロールバー、マウスホイール、タッチ操作、矢印キーを使えます。Escape で一覧を閉じます。"
 }

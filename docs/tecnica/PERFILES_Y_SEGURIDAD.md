@@ -1,4 +1,4 @@
-# Perfiles y seguridad de cuenta
+ # Perfiles y seguridad de cuenta
 
 Implementado el 12 de diciembre de 2026; entorno local, sin habilitar despliegue público.
 

@@ -14,6 +14,7 @@ import { message } from "@/lib/i18n/messages";
 import Link from "@/components/navigation/localized-link";
 import { useRouter } from "./use-localized-router";
 import { Avatar } from "@/components/ui";
+import { signalActivity } from "@/components/notifications/activity";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 export function AccountControls({
   me,
@@ -75,6 +76,7 @@ function AccountMenu({ me, locale }: { me: Account; locale: Locale }) {
     setError("");
     try {
       await api("/auth/logout", { method: "POST" });
+      signalActivity(me.id);
       await mutate("account", null, { revalidate: false });
       await mutate(
         (key) =>

@@ -82,3 +82,8 @@ Acuerdos carga receipts al entrar y presenta carga/error/reintento/vacío. La fe
 MediaGallery usa las dimensiones validadas del archivo para calcular el ancho de un adjunto individual: min(100%, límite de altura × ancho/alto), con límite min(70svh,640px). Comentarios usan min(40svh,300px). El marco de la publicación es transparente alrededor del archivo; el borde sigue el adjunto y desaparecen las bandas laterales artificiales. Las galerías múltiples usan ahora InlinePhotoCarousel, según NOTIFICACIONES_Y_NAVEGACION.md. VideoPlayer declara width/height para reservar proporción antes de cargar metadatos. Las reglas quedan fuera de media-stage/reels y no modifican reproducción, controles, acceso o descargas. GIF de catálogo mantiene su tamaño natural y el límite previo; puede ocupar menos ancho que un adjunto escalado.
 
 Verificación en Chromium con API/GIPHY sintéticos interceptados: búsquedas, escritura fallida/correcta y recarga, historial, perfil, tema/idioma, seguridad y móvil 320/390. Nueve combinaciones de foto/vídeo/GIF en vertical/cuadrado/horizontal conservaron proporciones; galería mixta y visor comprobados. Backend sin cambios; no se reejecutó la suite de PostgreSQL por cambios de UI.
+
+
+### Notificaciones en tiempo real y desplazamiento (2026-12-15)
+
+El panel de notificaciones usa layout notifications y notifications.css: cabecera y filtros fijos, estado de conexión localizado, lectura pendiente y botones de anchura estable, una sola zona de scroll. SelectField mantiene viewport de altura estable y scrollbar visible; se eliminan flechas automáticas que alteraban su altura al desplazarse.

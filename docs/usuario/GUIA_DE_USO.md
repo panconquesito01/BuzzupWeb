@@ -265,4 +265,8 @@ La **campana** muestra avisos por likes en tus publicaciones/comentarios, nuevos
 
 En **Configuración → Notificaciones** puedes desactivar nuevos avisos dentro de BuzzUp; el historial anterior sigue disponible. Estas notificaciones se generan a partir de la incorporación de esta función, sin reconstruir actividad anterior. No se generan avisos por tus propias interacciones ni por guardar publicaciones. Deshacer una interacción o perder acceso al contenido hace que el aviso deje de aparecer. Repetir un like/seguimiento no crea avisos duplicados para la misma persona y recurso.
 
-Mientras la página está visible, se comprueba actividad cada 30 segundos y al recuperar el foco. Marcar leído sincroniza las demás pestañas de esa misma cuenta cuando el navegador admite BroadcastChannel. No son avisos push del sistema operativo.
+La campana y la lista abierta se actualizan en tiempo real: no tienes que recargar ni esperar un ciclo de 30 segundos. El panel indica **En tiempo real**, **Conectando**, **Reconectando** o **Sin conexión**. Si se corta la conexión, los avisos siguen guardados y se recuperan al reconectar; también puedes usar **Reintentar**. Marcar como leído se refleja en las otras pestañas de esa cuenta. No son avisos push del sistema operativo y necesitas tener BuzzUp abierto.
+
+El encabezado y los filtros permanecen visibles mientras desplazas la lista, con una sola barra de desplazamiento. La marca de lectura conserva su espacio para que el texto no salte. Los botones de lectura se bloquean mientras se confirma la acción; si falla, el mensaje permite reintentar.
+
+En el selector de idiomas, usa la rueda del ratón, el gesto táctil o la barra de desplazamiento. La lista conserva su tamaño al subir y bajar. Con teclado puedes usar las flechas, Inicio/Fin, Enter y Escape.

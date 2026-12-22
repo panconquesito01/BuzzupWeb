@@ -120,3 +120,8 @@ Cinco secciones con descripción, buscador local y URL persistente: Perfil, Priv
 ### Galería y actividad incorporadas
 
 Varias fotos usan carrusel de una imagen visible, fondo decorativo difuminado, teclado, gesto y acceso al visor en el índice seleccionado. El avatar superior abre un menú de cuenta. La campana abre el centro de actividad con contador, Todo/Sin leer, lectura individual/conjunta y acceso a la preferencia en Configuración → Notificaciones. Avisos generados por actividad posterior a la incorporación de la función; sin backfill ficticio.
+
+
+### Notificaciones en tiempo real y desplazamiento (2026-12-15)
+
+La campana y el panel abierto reciben actividad por SSE sin recargar ni sondeo30s, con estado de conexión y recuperación del historial al volver. El panel conserva filtros y controles mientras se desplaza una sola lista. Los selectores compartidos, incluido idiomas, mantienen altura al subir/bajar y admiten rueda, barra, toque y teclado.

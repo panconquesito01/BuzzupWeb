@@ -34,6 +34,7 @@ builder.Services.AddAntiforgery(o => { o.HeaderName = "X-CSRF-TOKEN"; o.Cookie.N
 builder.Services.AddRateLimiter(o => {
     o.RejectionStatusCode = 429;
     o.AddPolicy("account-security", c => RateLimitPartition.GetFixedWindowLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit=60, Window=TimeSpan.FromMinutes(1), QueueLimit=0 }));
+    o.AddPolicy("notification-streams", c => RateLimitPartition.GetConcurrencyLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new ConcurrencyLimiterOptions { PermitLimit=16,QueueLimit=0 }));
     o.AddPolicy("activity", c => RateLimitPartition.GetFixedWindowLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit=240, Window=TimeSpan.FromMinutes(1), QueueLimit=0 }));
     o.AddPolicy("uploads", c => RateLimitPartition.GetFixedWindowLimiter(c.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? c.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit=12, Window=TimeSpan.FromMinutes(1), QueueLimit=0 }));
     o.AddPolicy("auth", c => RateLimitPartition.GetFixedWindowLimiter(c.Connection.RemoteIpAddress?.ToString() ?? "local",
@@ -48,6 +49,13 @@ app.UseExceptionHandler(handler => handler.Run(async context => {
         extensions: new Dictionary<string, object?> { ["code"] = code, ["traceId"] = context.TraceIdentifier }).ExecuteAsync(context);
 }));
 app.Use(async (context, next) => {
+    // Cookie authentication can replace cache headers at response start. Restore
+    // no-transform last so the web proxy does not buffer compressed SSE frames.
+    context.Response.OnStarting(() => {
+        if (context.Response.ContentType?.StartsWith("text/event-stream", StringComparison.OrdinalIgnoreCase) == true)
+            context.Response.Headers.CacheControl = "no-cache, no-store, no-transform";
+        return Task.CompletedTask;
+    });
     context.Response.Headers.CacheControl = "no-cache, no-store";
     context.Response.Headers.Pragma = "no-cache";
     context.Response.Headers.XContentTypeOptions = "nosniff";
@@ -73,6 +81,7 @@ app.MapAccountSecurity();
 app.MapSocialExperience();
 app.MapDiscovery();
 app.MapNotifications();
+app.MapNotificationStream();
 app.MapLegal();
 app.MapGifs();
 if (app.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Development:InitializeDatabase")) {

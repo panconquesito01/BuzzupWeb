@@ -68,6 +68,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{86188B35-E68
 		apps\web\src\app\media-sizing.css = apps\web\src\app\media-sizing.css
 		apps\web\src\app\settings-experience.css = apps\web\src\app\settings-experience.css
 		apps\web\src\app\account-activity.css = apps\web\src\app\account-activity.css
+		apps\web\src\app\notifications.css = apps\web\src\app\notifications.css
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{80E55B78-6AF9-53FE-AE50-DD8F2C77A8CC}"
@@ -353,6 +354,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "notifications", "notificati
 		apps\web\src\components\notifications\activity.ts = apps\web\src\components\notifications\activity.ts
 		apps\web\src\components\notifications\notification-bell.tsx = apps\web\src\components\notifications\notification-bell.tsx
 		apps\web\src\components\notifications\notification-center.tsx = apps\web\src\components\notifications\notification-center.tsx
+		apps\web\src\components\notifications\use-activity-refresh.ts = apps\web\src\components\notifications\use-activity-refresh.ts
+		apps\web\src\components\notifications\use-notification-stream.ts = apps\web\src\components\notifications\use-notification-stream.ts
 	EndProjectSection
 EndProject
 Global

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { Bell } from "lucide-react";
 import type { Locale } from "@/lib/api";
@@ -7,6 +7,8 @@ import { message } from "@/lib/i18n/messages";
 import { Sheet } from "@/components/ui";
 import { NotificationCenter } from "./notification-center";
 import { activityPage } from "./activity";
+import { useActivityRefresh } from "./use-activity-refresh";
+import { useNotificationStream } from "./use-notification-stream";
 export function NotificationBell({
   accountId,
   locale,
@@ -19,32 +21,14 @@ export function NotificationBell({
   const { data, mutate } = useSWR(
     ["notification-summary", accountId],
     () => activityPage(),
-    { shouldRetryOnError: false, refreshInterval: 30000 },
+    { shouldRetryOnError: false },
   );
-  useEffect(() => {
-    const refresh = () => {
-      void mutate().catch(() => {});
-      void globalMutate(
-        (key) =>
-          Array.isArray(key) &&
-          key[0] === "notification-list" &&
-          key[1] === accountId,
-      ).catch(() => {});
-    };
-    const channel =
-      typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("buzzup-activity")
-        : null;
-    if (channel)
-      channel.onmessage = (e) => {
-        if (e.data?.accountId === accountId) refresh();
-      };
-    window.addEventListener("buzzup-activity", refresh);
-    return () => {
-      channel?.close();
-      window.removeEventListener("buzzup-activity", refresh);
-    };
-  }, [accountId, mutate, globalMutate]);
+  const { state, retry } = useNotificationStream(accountId);
+  const refresh = useCallback(
+    () => Promise.allSettled([mutate(), globalMutate("account")]),
+    [mutate, globalMutate],
+  );
+  useActivityRefresh(accountId, refresh);
   const count = data?.unreadCount ?? 0;
   return (
     <>
@@ -53,6 +37,7 @@ export function NotificationBell({
         onClick={() => setOpen(true)}
         aria-label={`${message(locale, "Notifications", "Notificaciones")}${count ? ` (${count})` : ""}`}
         aria-haspopup="dialog"
+        aria-expanded={open}
       >
         <Bell size={20} />
         {count > 0 && (
@@ -62,6 +47,7 @@ export function NotificationBell({
         )}
       </button>
       <Sheet
+        layout="notifications"
         open={open}
         onOpenChange={setOpen}
         title={message(locale, "Notifications", "Notificaciones")}
@@ -74,6 +60,8 @@ export function NotificationBell({
       >
         <NotificationCenter
           accountId={accountId}
+          connection={state}
+          onReconnect={retry}
           locale={locale}
           onClose={() => setOpen(false)}
         />

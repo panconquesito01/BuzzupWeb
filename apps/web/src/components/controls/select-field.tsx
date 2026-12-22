@@ -1,7 +1,7 @@
 "use client";
 import * as Select from "@radix-ui/react-select";
 import { Children, isValidElement, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 type OptionProps = {
   value: string;
   children: ReactNode;
@@ -66,9 +66,6 @@ export function SelectField({
           collisionPadding={12}
           onEscapeKeyDown={(e) => e.stopPropagation()}
         >
-          <Select.ScrollUpButton className="select-scroll">
-            <ChevronUp size={16} />
-          </Select.ScrollUpButton>
           <Select.Viewport className="select-viewport">
             {options.map((option) => (
               <Select.Item
@@ -90,9 +87,6 @@ export function SelectField({
               </Select.Item>
             ))}
           </Select.Viewport>
-          <Select.ScrollDownButton className="select-scroll">
-            <ChevronDown size={16} />
-          </Select.ScrollDownButton>
         </Select.Content>
       </Select.Portal>
     </Select.Root>
