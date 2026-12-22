@@ -18,9 +18,9 @@ Primera base funcional de la red social. Código en **Next.js 16 / React 19 / Ty
 - Comentarios con acciones diferenciadas, enlaces directos que resuelven páginas posteriores y opciones de autor agrupadas.
 - Publicaciones/comentarios con GIF de GIPHY; búsqueda explícita y selector de los más usados públicamente en BuzzUp, sin consultar tendencias externas. Imágenes de usuarios reutilizables siguen pendientes.
 - Centro legal con 18 borradores bilingües, acuerdos separados y preferencias de cookies; documentos pendientes de revisión antes de una operación pública.
-- Muestras sintéticas identificadas, generadas solo en desarrollo; esas cuentas no tienen contraseña de acceso.
+- Las bases nuevas arrancan sin cuentas ni publicaciones ficticias. Las pruebas deben usar bases aisladas.
 
-Las ilustraciones del feed son composiciones CSS de muestra, no archivos subidos por usuarios. El incremento admite archivos locales procesados con FFmpeg; perfiles privados/solicitudes, bloques, mensajes, clubs, cobros, verificación real de edad/identidad y operación de moderación siguen pendientes. La entrega local de medios no equivale a un servicio público con CDN, antivirus, retención automatizada o almacenamiento contratado.
+Las ilustraciones CSS históricas eran composiciones de muestra, no archivos subidos por usuarios. No se generan cuentas ni publicaciones para mostrarlas. El incremento admite archivos locales procesados con FFmpeg; perfiles privados/solicitudes, bloques, mensajes, clubs, cobros, verificación real de edad/identidad y operación de moderación siguen pendientes. La entrega local de medios no equivale a un servicio público con CDN, antivirus, retención automatizada o almacenamiento contratado.
 
 La API **no inicia en Production** hasta incorporar correo, configuración de despliegue y controles pendientes. Las categorías sensibles/explicitas no se habilitan por cambiar una etiqueta. Este incremento no acredita identidad ni edad: la fecha registrada es una declaración.
 
@@ -47,7 +47,7 @@ npm run db:up
 npm run dev
 ```
 
-Web: **http://localhost:3000**. API: **http://127.0.0.1:5124**. Readiness: `/health/ready` en la API. Las migraciones y muestras se aplican automáticamente al iniciar en Development cuando `Development:InitializeDatabase` está activo.
+Web: **http://localhost:3000**. API: **http://127.0.0.1:5124**. Readiness: `/health/ready` en la API. Las migraciones se aplican automáticamente al iniciar en Development cuando `Development:InitializeDatabase` está activo. No se insertan cuentas ni publicaciones de muestra. La limpieza de fixtures antiguos está documentada en [base de datos](docs/tecnica/BASE_DE_DATOS.md#limpieza-de-cuentas-ficticias).
 
 `npm run db:up` usa Docker Compose con PostgreSQL, volumen propio y puerto ligado a loopback. `npm run db:down` detiene ese contenedor sin borrar datos.
 

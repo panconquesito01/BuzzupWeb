@@ -18,7 +18,7 @@ Si ya confirmaste el correo, Reenviar confirmación no genera otro mensaje. La p
 
 Si continúa sin llegar, el responsable debe revisar la cola y la configuración SMTP. En Brevo, el error 525 requiere autorizar la IP de salida del servidor que envía el correo; no las IP de quienes visitan BuzzUp. Que el registro se acepte no garantiza que el proveedor haya entregado el mensaje. Un error de correo no elimina la cuenta creada.
 
-Las cuentas identificadas como muestras son ficticias y no tienen una contraseña para iniciar sesión. No son cuentas de demostración que debas usar.
+BuzzUp no crea perfiles ni publicaciones ficticias al iniciar. Crea tu propia cuenta para participar; si todavía no hay publicaciones de otros usuarios, el feed puede estar vacío. Las cuentas y el contenido antiguos usados para comprobar el desarrollo se retiraron de la base local.
 
 ## Confirmar y recuperar el acceso
 
@@ -68,7 +68,7 @@ El icono de luna/sol cambia el tema y el selector superior permite elegir entre 
 
 Una publicación para seguidores no aparece en el feed público. Su autor puede verla mediante su enlace mientras esté disponible. El borrador se guarda solo en este navegador: no se sincroniza entre dispositivos ni debe considerarse una copia de seguridad.
 
-Puedes adjuntar hasta cuatro imágenes JPEG/PNG/WebP (8 MB cada una) o un vídeo MP4/WebM (50 MB, hasta 3 minutos). Un vídeo de hasta 90 segundos puede publicarse como Reel. Elige si permites descargar los archivos; al desactivar esta opción se bloquea la descarga ofrecida por BuzzUp, pero no las capturas o copias realizadas fuera de ese control. Las ilustraciones antiguas siguen siendo muestras identificadas.
+Puedes adjuntar hasta cuatro imágenes JPEG/PNG/WebP (8 MB cada una) o un vídeo MP4/WebM (50 MB, hasta 3 minutos). Un vídeo de hasta 90 segundos puede publicarse como Reel. Elige si permites descargar los archivos; al desactivar esta opción se bloquea la descarga ofrecida por BuzzUp, pero no las capturas o copias realizadas fuera de ese control. No se añaden publicaciones de ejemplo automáticamente.
 
 ## Interactuar
 

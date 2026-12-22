@@ -88,7 +88,6 @@ if (app.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Dev
     await using var scope = app.Services.CreateAsyncScope();
     var db = scope.ServiceProvider.GetRequiredService<BuzzUpDbContext>();
     await db.Database.MigrateAsync();
-    await DevelopmentSeed.RunAsync(scope.ServiceProvider);
 }
 app.Run();
 public partial class Program { }
