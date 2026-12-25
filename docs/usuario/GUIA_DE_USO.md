@@ -285,3 +285,5 @@ Para correos, una solicitud aceptada no confirma entrega. Después de activar Br
 ### Actualizaciones de la plataforma
 
 Durante una actualización puede aparecer brevemente una página de mantenimiento. Espera y vuelve a cargar la página; no necesitas crear otra cuenta. El administrador conserva los archivos de los usuarios y las claves de sesión del servidor al publicar nuevas versiones.
+
+Si el mantenimiento continúa después de una actualización fallida, el administrador debe revisar el despliegue y retirar el archivo de mantenimiento del sitio afectado. No necesitas volver a registrarte ni cambiar tu contraseña por ese motivo.

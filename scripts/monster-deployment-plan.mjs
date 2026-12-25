@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 
 export function selectMonsterTargets(files) {
   const shared = (file) =>
-    /^(?:\.github\/workflows\/monster-deploy\.yml|scripts\/(?:build-monster-ci|monster-deployment-plan)\.mjs|scripts\/(?:publish-monster\.ps1|install-monster-webdeploy\.ps1|monster-webdeploy\.psm1))$/.test(
+    /^(?:\.github\/workflows\/monster-deploy\.yml|scripts\/(?:build-monster-ci|monster-deployment-plan)\.mjs|scripts\/(?:publish-monster\.ps1|install-monster-webdeploy\.ps1|test-monster-webdeploy\.ps1|monster-webdeploy\.psm1))$/.test(
       file,
     );
   return {

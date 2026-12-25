@@ -160,6 +160,9 @@ jobs:
       - name: Preparar Web Deploy de Microsoft
         shell: powershell
         run: ./scripts/install-monster-webdeploy.ps1
+      - name: Verificar mantenimiento y sincronización WebDeploy
+        shell: powershell
+        run: ./scripts/test-monster-webdeploy.ps1
       - name: Compilar API para Windows x86
         if: needs.changes.outputs.api == 'true'
         run: node scripts/build-monster-ci.mjs api
@@ -171,6 +174,7 @@ jobs:
         run: node scripts/build-monster-ci.mjs web
       # Both builds finish before the first remote mutation. No private package is uploaded.
       - name: Publicar API y verificar readiness
+        id: publish_api
         if: needs.changes.outputs.api == 'true'
         shell: powershell
         env:
@@ -179,7 +183,18 @@ jobs:
           MONSTER_USERNAME: ${{ secrets.MONSTER_API_USERNAME }}
           MONSTER_PASSWORD: ${{ secrets.MONSTER_API_PASSWORD }}
         run: ./scripts/publish-monster.ps1 -Target api
+      - name: Recuperar API tras un fallo o cancelación
+        if: always() && (steps.publish_api.outcome == 'failure' || steps.publish_api.outcome == 'cancelled')
+        timeout-minutes: 3
+        shell: powershell
+        env:
+          MONSTER_SERVER: ${{ secrets.MONSTER_API_SERVER }}
+          MONSTER_SITE: ${{ secrets.MONSTER_API_SITE }}
+          MONSTER_USERNAME: ${{ secrets.MONSTER_API_USERNAME }}
+          MONSTER_PASSWORD: ${{ secrets.MONSTER_API_PASSWORD }}
+        run: ./scripts/publish-monster.ps1 -Target api -ResumeOnly
       - name: Publicar web y verificar página
+        id: publish_web
         if: needs.changes.outputs.web == 'true'
         shell: powershell
         env:
@@ -188,3 +203,13 @@ jobs:
           MONSTER_USERNAME: ${{ secrets.MONSTER_WEB_USERNAME }}
           MONSTER_PASSWORD: ${{ secrets.MONSTER_WEB_PASSWORD }}
         run: ./scripts/publish-monster.ps1 -Target web
+      - name: Recuperar web tras un fallo o cancelación
+        if: always() && (steps.publish_web.outcome == 'failure' || steps.publish_web.outcome == 'cancelled')
+        timeout-minutes: 3
+        shell: powershell
+        env:
+          MONSTER_SERVER: ${{ secrets.MONSTER_WEB_SERVER }}
+          MONSTER_SITE: ${{ secrets.MONSTER_WEB_SITE }}
+          MONSTER_USERNAME: ${{ secrets.MONSTER_WEB_USERNAME }}
+          MONSTER_PASSWORD: ${{ secrets.MONSTER_WEB_PASSWORD }}
+        run: ./scripts/publish-monster.ps1 -Target web -ResumeOnly

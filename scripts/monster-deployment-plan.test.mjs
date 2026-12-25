@@ -31,6 +31,12 @@ test("installer changes update both sites", () => {
     { api: true, web: true },
   );
 });
+test("WebDeploy regression changes select both sites", () => {
+  assert.deepEqual(
+    selectMonsterTargets(["scripts/test-monster-webdeploy.ps1"]),
+    { api: true, web: true },
+  );
+});
 test("an unacknowledged schema blocks the API until the repository variable is updated", () => {
   assert.throws(
     () => assertSchema(process.cwd(), ""),
