@@ -18,7 +18,8 @@ internal static class NotificationStreamEndpoint
         var actor=Guid.Parse(context.User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var stamp=context.User.FindFirstValue(identity.Value.ClaimsIdentity.SecurityStampClaimType);
         var auth=await context.AuthenticateAsync(IdentityConstants.ApplicationScheme);
-        if(!await session.IsValidAsync(actor,stamp,context.RequestAborted)){context.Response.StatusCode=401;return;}
+        var sessionId=BuzzUp.Infrastructure.Identity.AccountSessions.IdOf(auth.Properties);
+        if(!await session.IsValidAsync(actor,stamp,sessionId,context.RequestAborted)){context.Response.StatusCode=401;return;}
         context.Features.Get<IHttpResponseBodyFeature>()?.DisableBuffering();
         context.Response.ContentType="text/event-stream; charset=utf-8";
         context.Response.Headers.CacheControl="no-cache, no-store, no-transform";
@@ -35,7 +36,7 @@ internal static class NotificationStreamEndpoint
                 if(next==pending){if(!await pending)break;var signal=reader.Current;kind=signal==NotificationSignal.Ready?"ready":signal==NotificationSignal.Changed?"changed":"reconnecting";pending=reader.MoveNextAsync().AsTask();}
                 else heartbeat=Task.Delay(TimeSpan.FromSeconds(10),ct);
                 bool valid;
-                try{valid=!(auth.Properties?.ExpiresUtc is DateTimeOffset expires&&expires<=DateTimeOffset.UtcNow)&&await session.IsValidAsync(actor,stamp,ct);}
+                try{valid=!(auth.Properties?.ExpiresUtc is DateTimeOffset expires&&expires<=DateTimeOffset.UtcNow)&&await session.IsValidAsync(actor,stamp,sessionId,ct);}
                 catch(DbException){await Send(context,"reconnecting",ct);continue;}
                 if(!valid){await Send(context,"session-ended",ct);break;}
                 if(kind is not null)await Send(context,kind,ct);

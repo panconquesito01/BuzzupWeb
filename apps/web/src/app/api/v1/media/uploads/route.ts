@@ -1,4 +1,5 @@
 // Forward multipart bytes unchanged. Never parse/rebuild files or expose the API origin to clients.
+import { forwardVisitor } from "@/lib/forwarding";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   const limit = 55 * 1024 * 1024;
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
   for (const name of ["content-type", "cookie", "x-csrf-token"])
     if (request.headers.has(name))
       headers.set(name, request.headers.get(name)!);
+  forwardVisitor(request.headers, headers);
   let bytes = 0;
   let tooLarge = false;
   const body = request.body.pipeThrough(

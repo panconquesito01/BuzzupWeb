@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Trash2 } from "lucide-react";
 import type { Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
@@ -13,6 +13,8 @@ export function ConfirmActionDialog({
   pendingLabel,
   onConfirm,
   onClose,
+  icon,
+  children,
 }: {
   locale: Locale;
   title: string;
@@ -21,6 +23,8 @@ export function ConfirmActionDialog({
   pendingLabel: string;
   onConfirm: () => Promise<void>;
   onClose: () => void;
+  icon?: ReactNode;
+  children?: ReactNode;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -56,6 +60,7 @@ export function ConfirmActionDialog({
       description={description}
       closeLabel={copy(locale).close}
     >
+      {children}
       {error && (
         <p className="form-error" role="alert">
           {error}
@@ -77,7 +82,7 @@ export function ConfirmActionDialog({
           aria-busy={busy}
           onClick={() => void submit()}
         >
-          <Trash2 size={17} />
+          {icon ?? <Trash2 size={17} />}
           {busy ? pendingLabel : confirmLabel}
         </button>
       </div>

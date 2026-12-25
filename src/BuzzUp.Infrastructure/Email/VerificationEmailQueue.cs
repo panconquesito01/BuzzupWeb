@@ -20,4 +20,13 @@ public sealed class VerificationEmailQueue(UserManager<Account> users, BuzzUpDbC
         db.Outbox.Add(entry);
         return entry.Id;
     }
+    public Guid EnqueueRegistrationAttempt(Account user, string locale)
+    {
+        var entry = new OutboxEntry { Type = VerificationEmailDispatcher.RegistrationAttemptEventType, SubjectId = user.Id,
+            CreatedAt = clock.UtcNow, AvailableAt = clock.UtcNow,
+            Payload = JsonSerializer.Serialize(new VerificationEmail(user.Id, user.Email!, AccountActionLinks.Page(config, "/sign-in", locale),
+                BuzzUp.Domain.Common.SupportedLocales.Normalize(locale), AccountEmailAction.RegistrationAttempt)) };
+        db.Outbox.Add(entry);
+        return entry.Id;
+    }
 }

@@ -15,6 +15,7 @@ public sealed class AccountUseCases(IAccounts accounts, IClock clock,ILegalPolic
             throw new RuleViolation("email_invalid");
         if (request.Password is null || request.Password.Length is < 15 or > 128)
             throw new RuleViolation("password_length");
+        if (ReservedUsernames.Contains(request.Username)) throw new RuleViolation("username_reserved");
         var profile = MemberProfile.Create(Guid.CreateVersion7(), request.Username, request.FirstName,
             request.LastName, request.BirthDate, clock.UtcNow);
         profile.SetDetails(new ProfileDetails(Locale:request.Locale));

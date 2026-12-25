@@ -5,6 +5,7 @@ type Storage = {
   read: (key: string) => string | null;
   write: (key: string, value: string) => void;
   remove: (key: string) => void;
+  list: (accountId: string) => string[];
 };
 const Context = createContext<Storage | null>(null);
 export function DraftStorageProvider({
@@ -34,6 +35,15 @@ export function DraftStorageProvider({
         try {
           localStorage.removeItem(key);
         } catch {}
+      },
+      list: (accountId) => {
+        const keys = Object.keys(memory.current);
+        try {
+          keys.push(...Object.keys(localStorage));
+        } catch {}
+        return [...new Set(keys)].filter(
+          (key) => key.startsWith("buzzup:draft:") && key.includes(accountId),
+        );
       },
     }),
     [],

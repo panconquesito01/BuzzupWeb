@@ -22,7 +22,7 @@ public sealed partial class ApiTests
             {
                 var id = Guid.CreateVersion7(); ids.Add(id);
                 var username = i < 22 ? $"member{i:D2}" : i == 22 ? "zz_visible" : i == 23 ? "zz_hidden" : "zz_outside";
-                db.Users.Add(new Account { Id = id, UserName = username, NormalizedUserName = username.ToUpperInvariant(), Email = username + "@example.invalid" });
+                db.Users.Add(new Account { Id = id, UserName = username, NormalizedUserName = username.ToUpperInvariant(), Email = username + "@example.invalid", EmailConfirmed = true });
                 var p = MemberProfile.Create(id, username, i == 22 ? "Lucía" : "Secreto", i == 22 ? "Estelar" : "Violeta", new(1992, 1, 1), DateTimeOffset.UtcNow);
                 p.Update("Synthetic public bio", i == 22); db.Profiles.Add(p);
                 if (i < 24) db.Follows.Add(Follow.Create(id, owner.Id));

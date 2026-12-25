@@ -1,0 +1,90 @@
+.blocked-list,
+.moderation-log {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+.blocked-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.blocked-list small,
+.moderation-log span,
+.moderation-card header span,
+.moderation-card blockquote span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.form-warning {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.moderation-page {
+  display: grid;
+  gap: 40px;
+  padding: 24px 0 64px;
+}
+.moderation-page h1 {
+  font:
+    700 30px/1.2 "Sora Variable",
+    sans-serif;
+  letter-spacing: -1px;
+}
+.moderation-page h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.moderation-card {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.moderation-card header,
+.moderation-card blockquote,
+.moderation-log > li {
+  display: grid;
+  gap: 4px;
+}
+.moderation-card blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--line);
+}
+.moderation-card p,
+.moderation-log p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.moderation-content {
+  display: grid;
+  gap: 12px;
+  max-height: 420px;
+  overflow: auto;
+}
+.moderation-content > .button {
+  justify-self: start;
+}
+.moderation-card footer,
+.moderation-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.moderation-pages {
+  margin-top: 16px;
+}

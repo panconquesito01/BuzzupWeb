@@ -118,3 +118,15 @@ Los seis idiomas nuevos son catálogos iniciales pendientes de revisión lingü�
 ### D28 — Idioma integral y controles cómodos (confirmado, 2026-12-13)
 
 Interfaz, 18 borradores legales y correos de confirmación/reenvío/recuperación deben respetar el idioma elegido. El usuario autorizó expresamente enviar solo textos públicos de borradores legales y plantillas de correo a Google Translate para obtener traducciones estáticas; no datos de cuentas ni secretos. Se conserva el idioma en enlaces y recibos. Los documentos no se consideran aprobados jurídicamente ni revisados por hablantes nativos. Desplegables coherentes en todas las pantallas y editor de publicación más amplio, responsive y con acción accesible.
+
+### D29 — Seguridad previa a la apertura (confirmado, 2026-12-24)
+
+El propietario autorizó aplicar todo el plan de la auditoría en local, sin desplegar. Decidió mantener el registro abierto y permitir imágenes, GIF y vídeo a todas las cuentas confirmadas.
+
+Valores propuestos en la implementación, revisables: límites por acción, 30 archivos y 300 MB al día, sesión máxima de 30 días, 14 días para recuperar una cuenta eliminada y limpieza a los 7 o 30 días. Detalle: docs/tecnica/SEGURIDAD_Y_MODERACION.md.
+
+Sin decidir: alojamiento y presupuesto, quién modera y en qué horario, y cuenta de Cloudflare para Turnstile.
+
+### D30 — Migraciones al desplegar (confirmado, 2026-12-25)
+
+El propietario pide que la base de Monster se actualice automáticamente en cada despliegue. La API aplica las migraciones pendientes antes de atender peticiones y no arranca si fallan. Sustituye al control manual con `MONSTER_SCHEMA_VERSION`. La copia de seguridad previa sigue siendo manual.

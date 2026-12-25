@@ -25,6 +25,19 @@
       "footer": "Por tu seguridad, BuzzUp nunca te pedirá responder con tu contraseña.",
       "accountLabel": "Tu cuenta. Tu espacio.",
       "tagline": "Lo que te mueve, nos conecta."
+    },
+    "attempt": {
+      "subject": "Ya tienes una cuenta en BuzzUp",
+      "preheader": "Alguien intentó registrarse con tu correo.",
+      "title": "Tu cuenta ya existe.",
+      "intro": "Alguien intentó crear una cuenta de BuzzUp con este correo, que ya está registrado. Si fuiste tú, entra con tu contraseña o recupérala desde la misma página.",
+      "action": "Entrar en BuzzUp",
+      "expiry": "No se creó otra cuenta",
+      "notice": "¿No fuiste tú? No tienes que hacer nada. Tu cuenta y tu contraseña no cambiaron.",
+      "fallback": "¿El botón no funciona? Copia este enlace en tu navegador:",
+      "footer": "Por tu seguridad, BuzzUp nunca te pedirá responder con tu contraseña.",
+      "accountLabel": "Tu cuenta. Tu espacio.",
+      "tagline": "Lo que te mueve, nos conecta."
     }
   },
   "en": {
@@ -49,6 +62,19 @@
       "action": "Choose a new password",
       "expiry": "Valid for 1 hour · one use only",
       "notice": "Didn't request this? Ignore this email. Your current password will stay the same.",
+      "fallback": "Button not working? Copy this link into your browser:",
+      "footer": "For your security, BuzzUp will never ask you to reply with your password.",
+      "accountLabel": "Your account. Your space.",
+      "tagline": "What moves you brings us together."
+    },
+    "attempt": {
+      "subject": "You already have a BuzzUp account",
+      "preheader": "Someone tried to register with your email.",
+      "title": "Your account already exists.",
+      "intro": "Someone tried to create a BuzzUp account with this email, which is already registered. If it was you, sign in with your password or reset it from the same page.",
+      "action": "Sign in to BuzzUp",
+      "expiry": "No other account was created",
+      "notice": "Wasn't you? You don't need to do anything. Your account and password have not changed.",
       "fallback": "Button not working? Copy this link into your browser:",
       "footer": "For your security, BuzzUp will never ask you to reply with your password.",
       "accountLabel": "Your account. Your space.",
@@ -81,6 +107,19 @@
       "footer": "Para sua segurança, BuzzUp nunca solicitará que você responda com sua senha.",
       "accountLabel": "Sua conta. Seu espaço.",
       "tagline": "O que te move nos une."
+    },
+    "attempt": {
+      "subject": "Você já tem uma conta no BuzzUp",
+      "preheader": "Alguém tentou se cadastrar com seu e-mail.",
+      "title": "Sua conta já existe.",
+      "intro": "Alguém tentou criar uma conta do BuzzUp com este e-mail, que já está cadastrado. Se foi você, entre com sua senha ou recupere-a na mesma página.",
+      "action": "Entrar no BuzzUp",
+      "expiry": "Nenhuma outra conta foi criada",
+      "notice": "Não foi você? Não precisa fazer nada. Sua conta e sua senha não mudaram.",
+      "fallback": "O botão não funciona? Copie este link em seu navegador:",
+      "footer": "Para sua segurança, BuzzUp nunca solicitará que você responda com sua senha.",
+      "accountLabel": "Sua conta. Seu espaço.",
+      "tagline": "O que te move nos une."
     }
   },
   "fr": {
@@ -105,6 +144,19 @@
       "action": "Choisir un nouveau mot de passe",
       "expiry": "Valable 1 heure · une seule utilisation",
       "notice": "Vous n'avez pas demandé cela ? Ignorez cet e-mail. Votre mot de passe actuel restera le même.",
+      "fallback": "Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :",
+      "footer": "Pour votre sécurité, BuzzUp ne vous demandera jamais de répondre avec votre mot de passe.",
+      "accountLabel": "Votre compte. Votre espace.",
+      "tagline": "Ce qui vous émeut nous rassemble."
+    },
+    "attempt": {
+      "subject": "Vous avez déjà un compte BuzzUp",
+      "preheader": "Quelqu'un a essayé de s'inscrire avec votre adresse.",
+      "title": "Votre compte existe déjà.",
+      "intro": "Quelqu'un a essayé de créer un compte BuzzUp avec cette adresse, déjà enregistrée. Si c'était vous, connectez-vous avec votre mot de passe ou réinitialisez-le depuis la même page.",
+      "action": "Se connecter à BuzzUp",
+      "expiry": "Aucun autre compte n'a été créé",
+      "notice": "Ce n'était pas vous ? Vous n'avez rien à faire. Votre compte et votre mot de passe n'ont pas changé.",
       "fallback": "Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :",
       "footer": "Pour votre sécurité, BuzzUp ne vous demandera jamais de répondre avec votre mot de passe.",
       "accountLabel": "Votre compte. Votre espace.",
@@ -137,6 +189,19 @@
       "footer": "Zu Ihrer Sicherheit wird BuzzUp Sie niemals auffordern, mit Ihrem Passwort zu antworten.",
       "accountLabel": "Ihr Konto. Dein Raum.",
       "tagline": "Was Sie bewegt, bringt uns zusammen."
+    },
+    "attempt": {
+      "subject": "Du hast bereits ein BuzzUp-Konto",
+      "preheader": "Jemand wollte sich mit deiner E-Mail-Adresse registrieren.",
+      "title": "Dein Konto gibt es schon.",
+      "intro": "Jemand wollte mit dieser bereits registrierten E-Mail-Adresse ein BuzzUp-Konto erstellen. Wenn du das warst, melde dich mit deinem Passwort an oder setze es auf derselben Seite zurück.",
+      "action": "Bei BuzzUp anmelden",
+      "expiry": "Es wurde kein weiteres Konto erstellt",
+      "notice": "Das warst du nicht? Du musst nichts tun. Dein Konto und dein Passwort sind unverändert.",
+      "fallback": "Schaltfläche funktioniert nicht? Kopieren Sie diesen Link in Ihren Browser:",
+      "footer": "Zu Ihrer Sicherheit wird BuzzUp Sie niemals auffordern, mit Ihrem Passwort zu antworten.",
+      "accountLabel": "Ihr Konto. Dein Raum.",
+      "tagline": "Was Sie bewegt, bringt uns zusammen."
     }
   },
   "ru": {
@@ -161,6 +226,19 @@
       "action": "Выбрать новый пароль",
       "expiry": "Действительно в течение 1 часа · только одно использование",
       "notice": "Не просили об этом? Проигнорируйте это письмо. Ваш текущий пароль останется прежним.",
+      "fallback": "Кнопка не работает? Скопируйте эту ссылку в свой браузер:",
+      "footer": "В целях вашей безопасности BuzzUp никогда не попросит вас указать пароль в ответ.",
+      "accountLabel": "Ваш аккаунт. Ваше пространство.",
+      "tagline": "То, что вы движете, объединяет нас."
+    },
+    "attempt": {
+      "subject": "У вас уже есть аккаунт BuzzUp",
+      "preheader": "Кто-то пытался зарегистрироваться с вашей почтой.",
+      "title": "Ваш аккаунт уже существует.",
+      "intro": "Кто-то пытался создать аккаунт BuzzUp с этим адресом, который уже зарегистрирован. Если это были вы, войдите с паролем или восстановите его на той же странице.",
+      "action": "Войти в BuzzUp",
+      "expiry": "Другой аккаунт не создан",
+      "notice": "Это были не вы? Ничего делать не нужно. Ваш аккаунт и пароль не изменились.",
       "fallback": "Кнопка не работает? Скопируйте эту ссылку в свой браузер:",
       "footer": "В целях вашей безопасности BuzzUp никогда не попросит вас указать пароль в ответ.",
       "accountLabel": "Ваш аккаунт. Ваше пространство.",
@@ -193,6 +271,19 @@
       "footer": "为了您的安全，BuzzUp 绝不会要求您回复密码。",
       "accountLabel": "您的帐户。你的空间。",
       "tagline": "你的感动让我们走到了一起。"
+    },
+    "attempt": {
+      "subject": "你已有 BuzzUp 账号",
+      "preheader": "有人尝试使用你的邮箱注册。",
+      "title": "你的账号已存在。",
+      "intro": "有人尝试使用此邮箱创建 BuzzUp 账号，但该邮箱已注册。如果是你本人，请使用密码登录，或在同一页面重置密码。",
+      "action": "登录 BuzzUp",
+      "expiry": "未创建其他账号",
+      "notice": "不是你本人操作？无需处理。你的账号和密码没有变化。",
+      "fallback": "按钮不起作用？将此链接复制到您的浏览器中：",
+      "footer": "为了您的安全，BuzzUp 绝不会要求您回复密码。",
+      "accountLabel": "您的帐户。你的空间。",
+      "tagline": "你的感动让我们走到了一起。"
     }
   },
   "ja": {
@@ -217,6 +308,19 @@
       "action": "新しいパスワードを設定",
       "expiry": "1時間有効・1回限り",
       "notice": "これをリクエストしませんでしたか?このメールは無視してください。現在のパスワードはそのまま残ります。",
+      "fallback": "ボタンが機能しませんか?このリンクをブラウザにコピーします。",
+      "footer": "セキュリティのため、BuzzUp がパスワードの返信を求めることはありません。",
+      "accountLabel": "あなたのアカウント。あなたのスペース。",
+      "tagline": "あなたが動かしたものは私たちを結び付けます。"
+    },
+    "attempt": {
+      "subject": "BuzzUpのアカウントはすでにあります",
+      "preheader": "あなたのメールアドレスで登録しようとした人がいます。",
+      "title": "アカウントはすでに存在します。",
+      "intro": "登録済みのこのメールアドレスで、BuzzUpのアカウントを作成しようとした人がいます。ご本人の場合は、パスワードでログインするか、同じページで再設定してください。",
+      "action": "BuzzUpにログイン",
+      "expiry": "別のアカウントは作成されていません",
+      "notice": "お心当たりがない場合、何もする必要はありません。アカウントとパスワードは変わっていません。",
       "fallback": "ボタンが機能しませんか?このリンクをブラウザにコピーします。",
       "footer": "セキュリティのため、BuzzUp がパスワードの返信を求めることはありません。",
       "accountLabel": "あなたのアカウント。あなたのスペース。",

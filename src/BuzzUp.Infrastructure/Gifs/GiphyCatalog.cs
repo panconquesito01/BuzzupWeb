@@ -2,13 +2,14 @@ using System.Net;
 using System.Text.Json;
 using BuzzUp.Application;
 using BuzzUp.Domain.Common;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 
 namespace BuzzUp.Infrastructure.Gifs;
 
 // Searches and playback go directly from the browser to GIPHY. This independent
 // metadata check authorizes publication; no provider media/URLs are stored.
-public sealed class GiphyCatalog(HttpClient http, IConfiguration config) : IGifCatalog
+public sealed class GiphyCatalog(HttpClient http, IConfiguration config, Microsoft.Extensions.Caching.Memory.IMemoryCache? cache = null) : IGifCatalog
 {
     public GifCatalogConfiguration Configuration => new(!string.IsNullOrWhiteSpace(Key), "giphy", string.IsNullOrWhiteSpace(Key) ? null : Key, "pg");
     private string? Key => config["Gifs:Giphy:WebApiKey"];
@@ -16,6 +17,8 @@ public sealed class GiphyCatalog(HttpClient http, IConfiguration config) : IGifC
     {
         if (!ValidId(id)) throw new RuleViolation("gif_invalid");
         if (!Configuration.Enabled) throw new RuleViolation("gif_not_configured");
+        // Popular GIFs are reused often; asking once an hour protects the shared quota.
+        if (cache?.Get("gif:" + id) is true) return;
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(8));var token=timeout.Token;
         try
         {
@@ -32,6 +35,7 @@ public sealed class GiphyCatalog(HttpClient http, IConfiguration config) : IGifC
                 !data.TryGetProperty("id", out var returned) || returned.GetString() != id ||
                 !data.TryGetProperty("type", out var type) || type.GetString() != "gif" ||
                 !data.TryGetProperty("rating", out var rating) || rating.GetString() is not ("g" or "pg")) throw new RuleViolation("gif_unavailable");
+            cache?.Set("gif:" + id, true, TimeSpan.FromHours(1));
         }
         catch (HttpRequestException) { throw new RuleViolation("gif_service_unavailable"); }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new RuleViolation("gif_service_unavailable"); }

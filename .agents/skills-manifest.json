@@ -138,6 +138,85 @@
       ]
     },
     {
+      "directory": "decepticon-audit",
+      "source": "https://github.com/BitterSecurity/Decepticon",
+      "ref": "main",
+      "upstream_commit": "7eeb6ff3137889e8a09a79074628f555cf758ae6",
+      "license_status": "Apache-2.0; LICENSE included. SKILL.md authored for this project; references/upstream copied unmodified",
+      "upstream_paths": {
+        "references/upstream/verifier.md": "packages/decepticon/decepticon/skills/plugins/verifier/SKILL.md",
+        "references/upstream/patcher.md": "packages/decepticon/decepticon/skills/plugins/patcher/SKILL.md",
+        "references/upstream/finding-protocol.md": "packages/decepticon/decepticon/skills/shared/finding-protocol/SKILL.md",
+        "references/upstream/pattern-exhaustion.md": "packages/decepticon/decepticon/skills/standard/analyst/pattern-exhaustion/SKILL.md",
+        "references/upstream/patch-diff.md": "packages/decepticon/decepticon/skills/standard/analyst/patch-diff/SKILL.md",
+        "references/upstream/idor.md": "packages/decepticon/decepticon/skills/standard/analyst/idor/SKILL.md",
+        "references/upstream/auth-bypass.md": "packages/decepticon/decepticon/skills/standard/analyst/auth-bypass/SKILL.md",
+        "references/upstream/path-traversal.md": "packages/decepticon/decepticon/skills/standard/analyst/path-traversal/SKILL.md",
+        "references/upstream/bfla.md": "packages/decepticon/decepticon/skills/standard/exploit/web/bfla/SKILL.md",
+        "references/upstream/account-takeover.md": "packages/decepticon/decepticon/skills/standard/exploit/web/ato-methodology/SKILL.md",
+        "references/upstream/mass-assignment.md": "packages/decepticon/decepticon/skills/standard/exploit/web/mass-assignment/SKILL.md",
+        "references/upstream/race-condition.md": "packages/decepticon/decepticon/skills/standard/exploit/web/race-condition/SKILL.md"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "74a1b4f3a7a3eaf7d284275c223cfc7d16a08a03e0775351daf0a246a6a4791d"
+        },
+        {
+          "path": "references/upstream/account-takeover.md",
+          "sha256": "4f11bfa0690db1d1438e4b0549017a179139180aa3f9724e62dad3d2073894ae"
+        },
+        {
+          "path": "references/upstream/auth-bypass.md",
+          "sha256": "cf3ce39f57a46fdb4dfd68696f6d2c3b9b7f199ce00c6da2a092050c65881073"
+        },
+        {
+          "path": "references/upstream/bfla.md",
+          "sha256": "f2fcba00450f5798fd0e171ff952684f20df07f0cd4d092b31ee09ddc7ee300f"
+        },
+        {
+          "path": "references/upstream/finding-protocol.md",
+          "sha256": "49590c2002f8778a76a43e006fa2c7151879ba54bcb3359ba18ae0e67353a710"
+        },
+        {
+          "path": "references/upstream/idor.md",
+          "sha256": "ef2a0a0fa2912734b03350cdb820e09ea160e60505a2f2d77d7f140bfba3be53"
+        },
+        {
+          "path": "references/upstream/mass-assignment.md",
+          "sha256": "6a4f734120204b2ad89472115e0ec83557dc5cf1ecca35a2e3fff2a654f9049a"
+        },
+        {
+          "path": "references/upstream/patch-diff.md",
+          "sha256": "89a02d8a17966d6f47f848c96d6858c751644097e7ea3f508c0d7bb9e919592d"
+        },
+        {
+          "path": "references/upstream/patcher.md",
+          "sha256": "b180f3baf0008c15662906562bcf7f9df9c452f402807bb4710b0ae08bdebf46"
+        },
+        {
+          "path": "references/upstream/path-traversal.md",
+          "sha256": "39f903969e5b92b2b39d38488e48a27c83ba7741e2ab499eee679463b39d6c68"
+        },
+        {
+          "path": "references/upstream/pattern-exhaustion.md",
+          "sha256": "91db216a20fa8b4a6ad7e6c2f835ab587ccc5c0f179ce0bb6c895d3537e980cf"
+        },
+        {
+          "path": "references/upstream/race-condition.md",
+          "sha256": "6173d6156796c4902bce38e7dcefea906a69db33bf1e4c73907fc968cef4e92c"
+        },
+        {
+          "path": "references/upstream/verifier.md",
+          "sha256": "02eee73fe03221abfb0124e6adfa2c941da583d9a90e0d141a1c0106d01f7911"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "06acc7b8c2a543cfe51cb630d5edfce647f395a8987e546024bfa553742f90e3"
+        }
+      ]
+    },
+    {
       "directory": "emil-design-eng",
       "source": "Existing user-local .agents/skills/emil-design-eng snapshot",
       "ref": null,

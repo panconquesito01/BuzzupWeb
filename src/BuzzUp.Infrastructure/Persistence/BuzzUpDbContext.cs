@@ -1,5 +1,6 @@
 using BuzzUp.Domain.Profiles;
 using BuzzUp.Domain.Media;
+using BuzzUp.Domain.Moderation;
 using BuzzUp.Domain.Legal;
 using BuzzUp.Domain.Publishing;
 using BuzzUp.Domain.Relationships;
@@ -11,7 +12,7 @@ namespace BuzzUp.Infrastructure.Persistence;
 
 public sealed class Account : IdentityUser<Guid> { public bool AcceptedTerms { get; set; }
  public DateTimeOffset? CreatedAt{get;set;} public DateTimeOffset? UpdatedAt{get;set;} public DateTimeOffset? LastLoginAt{get;set;}
- public string Status{get;set;}="active";public string Role{get;set;}="member";public bool EmailNotifications{get;set;}=true;public bool InAppNotifications{get;set;}=true; }
+ public string Status{get;set;}="active";public string Role{get;set;}="member";public bool EmailNotifications{get;set;}=true;public bool InAppNotifications{get;set;}=true;public DateTimeOffset? DeletionRequestedAt{get;set;} }
 public sealed class OutboxEntry
 {
     public Guid Id { get; set; } = Guid.CreateVersion7();
@@ -43,9 +44,17 @@ public sealed class BuzzUpDbContext(DbContextOptions<BuzzUpDbContext> options)
     public DbSet<PostAttachment> PostAttachments => Set<PostAttachment>();
     public DbSet<Repost> Reposts => Set<Repost>();
     public DbSet<CommentLike> CommentLikes => Set<CommentLike>();
+    public DbSet<AccountSession> Sessions => Set<AccountSession>();
+    public DbSet<UsedAuthenticatorCode> UsedAuthenticatorCodes => Set<UsedAuthenticatorCode>();
+    public DbSet<UsernameHold> UsernameHolds => Set<UsernameHold>();
+    public DbSet<Report> Reports => Set<Report>();
+    public DbSet<ModerationEntry> ModerationLog => Set<ModerationEntry>();
+    public DbSet<AccountBlock> Blocks => Set<AccountBlock>();
+    public DbSet<SiteSwitch> SiteSwitches => Set<SiteSwitch>();
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+        SecurityModel.Configure(b);
         b.Entity<BuzzUp.Domain.Notifications.SocialNotification>(e=>{
             e.HasKey(n=>n.Id);e.Property(n=>n.Kind).HasConversion<string>().HasMaxLength(32);
             e.HasIndex(n=>new{n.RecipientId,n.ActorId,n.Kind,n.EntityId}).IsUnique();

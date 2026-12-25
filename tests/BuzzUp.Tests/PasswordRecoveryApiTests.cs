@@ -19,7 +19,7 @@ public sealed partial class ApiTests
         using var file = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(mail, account.Id + ".password-reset.json")));
         var uri = new Uri(file.RootElement.GetProperty("verificationUrl").GetString()!);
         Assert.Equal("/reset-password", uri.AbsolutePath);
-        var query = QueryHelpers.ParseQuery(uri.Query);
+        var query = LinkValues(uri);
         return new(account.Id, query["code"]!, "Una contraseña íntima y segura 42");
     }
     [Fact] public async Task Password_recovery_changes_password_once_and_revokes_existing_session()
@@ -73,8 +73,8 @@ public sealed partial class ApiTests
         var (account, _) = await Register(client);
         using var guest = NewClient();
         HttpResponseMessage? failed = null;
-        for (var i = 0; i < 5; i++) failed = await Write(guest, HttpMethod.Post, "/auth/login", new LoginRequest(account.Email, "wrong password"));
-        Assert.Contains("account_locked", await failed!.Content.ReadAsStringAsync());
+        for (var i = 0; i < 11; i++) failed = await Write(guest, HttpMethod.Post, "/auth/login", new LoginRequest(account.Email, "wrong password"));
+        Assert.Contains("login_throttled", await failed!.Content.ReadAsStringAsync());
         var reset = await RecoveryLink(guest, account);
         Assert.Equal(HttpStatusCode.NoContent, (await Write(guest, HttpMethod.Post, "/auth/reset-password", reset)).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await Write(guest, HttpMethod.Post, "/auth/login", new LoginRequest(account.Email, reset.Password))).StatusCode);

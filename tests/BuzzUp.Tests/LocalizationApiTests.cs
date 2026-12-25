@@ -30,14 +30,14 @@ public sealed partial class ApiTests
         using var stream=typeof(BuzzUpDbContext).Assembly.GetManifestResourceStream("BuzzUp.Email.Catalog.json")!;using var catalog=JsonDocument.Parse(stream);var expected=catalog.RootElement.GetProperty(locale);
         Assert.Contains(expected.GetProperty("confirm").GetProperty("action").GetString()!,html);Assert.Equal(expected.GetProperty("confirm").GetProperty("subject").GetString(),letter.GetProperty("subject").GetString());
         Assert.Contains(action,html);
-        var query=QueryHelpers.ParseQuery(new Uri(letter.GetProperty("verificationUrl").GetString()!).Query);Assert.Equal(locale,query["lang"]);
-        Assert.Equal(HttpStatusCode.NoContent,(await Write(client,HttpMethod.Post,"/auth/confirm-email",new ConfirmEmailRequest(registered.Account.Id,query["code"]!))).StatusCode);
+        var query=LinkValues(new Uri(letter.GetProperty("verificationUrl").GetString()!));Assert.Equal(locale,query["lang"]);
+        Assert.Equal(HttpStatusCode.NoContent,(await Write(client,HttpMethod.Post,"/auth/confirm-email",new ConfirmEmailRequest(registered.Account.Id,query["code"]!,registered.Registration.Password))).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent,(await Write(client,HttpMethod.Post,"/auth/login",new LoginRequest(registered.Registration.Email,registered.Registration.Password))).StatusCode);
         var agreements=(await client.GetFromJsonAsync<IReadOnlyList<AgreementView>>("/api/v1/me/agreements"))!;Assert.Equal(locale,Assert.Single(agreements).Locale);
         Assert.Equal(HttpStatusCode.Accepted,(await Write(client,HttpMethod.Post,"/auth/recover-password",new {email=registered.Registration.Email,locale})).StatusCode);
         using var recovery=JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(mail,registered.Account.Id+".password-reset.json")));var reset=recovery.RootElement;
         Assert.Equal(locale,reset.GetProperty("locale").GetString());Assert.Contains("lang=\""+locale+"\"",reset.GetProperty("htmlBody").GetString());Assert.Equal(expected.GetProperty("reset").GetProperty("subject").GetString(),reset.GetProperty("subject").GetString());
-        Assert.Equal(locale,QueryHelpers.ParseQuery(new Uri(reset.GetProperty("verificationUrl").GetString()!).Query)["lang"]);
+        Assert.Equal(locale,LinkValues(new Uri(reset.GetProperty("verificationUrl").GetString()!))["lang"]);
     }
     [Fact] public async Task Resend_uses_the_current_selected_locale_instead_of_the_registration_locale()
     {

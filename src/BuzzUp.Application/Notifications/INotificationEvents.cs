@@ -6,5 +6,5 @@ public interface INotificationEvents
 }
 public interface INotificationStreamSession
 {
-    Task<bool> IsValidAsync(Guid accountId,string? securityStamp,CancellationToken ct);
+    Task<bool> IsValidAsync(Guid accountId,string? securityStamp,Guid? sessionId,CancellationToken ct);
 }

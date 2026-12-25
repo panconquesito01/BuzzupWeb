@@ -17,8 +17,8 @@ public sealed record CreatePostRequest(Guid RequestId, string Body, string Topic
     PostAudience Audience = PostAudience.Public, ContentCategory Category = ContentCategory.General, IReadOnlyList<Guid>? MediaIds = null, bool AllowDownloads = false, bool IsReel = false, string? GifId=null,string? Title=null);
 public sealed record RegisterRequest(string Email, string Password, string Username, string FirstName,
     string LastName, DateOnly BirthDate, bool AcceptTerms, string Locale = "es",RegistrationAgreements? Agreements=null);
-public sealed record LoginRequest(string Email, string Password, bool Remember = false);
-public sealed record ConfirmEmailRequest(Guid AccountId, string Code);
+public sealed record LoginRequest(string Email, string Password, bool Remember = false, bool CancelDeletion = false);
+public sealed record ConfirmEmailRequest(Guid AccountId, string Code, string? Password = null, bool ReplacePassword = false);
 public sealed record AuthOutcome(bool Success, string? Code = null, Guid? AccountId = null);
 
 public interface IClock { DateTimeOffset UtcNow { get; } }
@@ -41,6 +41,9 @@ public interface ISocialStore
     Task<Post?> FindRequestAsync(Guid authorId, Guid requestId, CancellationToken ct);
     Task<Post> AddPostAsync(Post post, CancellationToken ct,IReadOnlyList<Guid>? mediaIds=null);
     Task SaveAsync(CancellationToken ct);
+    Task<bool> CanAccessPostAsync(Guid id, Guid? viewer, CancellationToken ct);
+    Task<bool> CanSeeAccountAsync(Guid account, Guid? viewer, CancellationToken ct);
+    Task<int> CountPostsSinceAsync(Guid author, DateTimeOffset since, CancellationToken ct);
     Task<bool> FollowsAsync(Guid follower, Guid author, CancellationToken ct);
     Task SetFollowAsync(Follow follow, bool value, CancellationToken ct);
     Task<FeedPage> ReadFeedAsync(Guid? viewer, string kind, string? topic, string? query, string? cursor, CancellationToken ct);

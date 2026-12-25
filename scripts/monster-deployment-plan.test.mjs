@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  assertSchema,
   latestSchema,
   selectMonsterTargets,
 } from "./monster-deployment-plan.mjs";
@@ -37,16 +36,6 @@ test("WebDeploy regression changes select both sites", () => {
     { api: true, web: true },
   );
 });
-test("an unacknowledged schema blocks the API until the repository variable is updated", () => {
-  assert.throws(
-    () => assertSchema(process.cwd(), ""),
-    /MONSTER_SCHEMA_VERSION/,
-  );
-  assert.throws(
-    () => assertSchema(process.cwd(), "outdated"),
-    /MONSTER_SCHEMA_VERSION/,
-  );
-  assert.doesNotThrow(() =>
-    assertSchema(process.cwd(), latestSchema(process.cwd())),
-  );
+test("the build records the newest migration", () => {
+  assert.match(latestSchema(process.cwd()), /^\d{14}_\w+$/);
 });

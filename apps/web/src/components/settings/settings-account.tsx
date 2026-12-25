@@ -1,8 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
-import { LogOut, KeyRound, Trash2, Check } from "lucide-react";
+import { LogOut, KeyRound, Check } from "lucide-react";
 import Link from "@/components/navigation/localized-link";
 import { Avatar } from "@/components/ui";
+import { AccountLifecycle } from "./account-lifecycle";
 import { SecurityPanel } from "@/components/security/security-panel";
 import type { Account, Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
@@ -86,33 +87,7 @@ export function SettingsAccount({
           {error}
         </p>
       )}
-      <div className="settings-danger-zone">
-        <h3>
-          <Trash2 size={18} aria-hidden="true" />
-          {message(
-            locale,
-            "Request account deletion",
-            "Solicitar eliminación de cuenta",
-          )}
-        </h3>
-        <p>
-          {message(
-            locale,
-            "Deletion requests are reviewed by the operator; this link does not erase your account automatically.",
-            "El responsable revisa las solicitudes; este enlace no elimina automáticamente tu cuenta.",
-          )}
-        </p>
-        <a
-          className="settings-text-link"
-          href="mailto:davidrivera0712@gmail.com?subject=BuzzUp%20-%20Account%20deletion"
-        >
-          {message(
-            locale,
-            "Request account deletion",
-            "Solicitar eliminación de cuenta",
-          )}
-        </a>
-      </div>
+      <AccountLifecycle locale={locale} />
     </div>
   );
 }

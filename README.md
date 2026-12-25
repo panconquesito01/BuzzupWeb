@@ -170,3 +170,5 @@ La conexión alojada se configura en el servidor, en `../private/buzzup.settings
 ## Despliegue desde GitHub
 
 El workflow `.github/workflows/monster-deploy.yml` compila y publica API/web mediante WebDeploy. La configuración inicial, los ocho secretos, el control del esquema y el bloqueo de gasto adicional están explicados en [la guía paso a paso](docs/tecnica/DESPLIEGUE_AUTOMATICO.md). El primer despliegue es manual desde Actions; los pushes solo publican después de activar `MONSTER_AUTO_DEPLOY=true`. Los archivos privados del servidor se conservan y no se exportan desde User Secrets al pipeline.
+
+Seguridad, límites de uso, denuncias, bloqueos, moderación, eliminación de cuenta y limpieza automática: [guía técnica](docs/tecnica/SEGURIDAD_Y_MODERACION.md). Falta un desafío contra bots y confirmar el alojamiento antes de una apertura pública.

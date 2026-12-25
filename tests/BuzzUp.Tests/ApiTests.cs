@@ -54,16 +54,18 @@ public sealed partial class ApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Accepted, registered.StatusCode);
         var file = Directory.GetFiles(mail).Select(File.ReadAllText).Select(x => JsonDocument.Parse(x)).Single(x => x.RootElement.GetProperty("to").GetString() == r.Email);
         var uri = new Uri(file.RootElement.GetProperty("verificationUrl").GetString()!);
-        var qs = QueryHelpers.ParseQuery(uri.Query);
+        var qs = LinkValues(uri);
         var accountId = Guid.Parse(qs["accountId"]!);
         if (confirm)
         {
-            Assert.Equal(HttpStatusCode.NoContent, (await Write(c, HttpMethod.Post, "/auth/confirm-email", new ConfirmEmailRequest(accountId, qs["code"]!))).StatusCode);
+            Assert.Equal(HttpStatusCode.NoContent, (await Write(c, HttpMethod.Post, "/auth/confirm-email", new ConfirmEmailRequest(accountId, qs["code"]!, r.Password))).StatusCode);
             Assert.Equal(HttpStatusCode.NoContent, (await Write(c, HttpMethod.Post, "/auth/login", new LoginRequest(r.Email, r.Password))).StatusCode);
             return ((await c.GetFromJsonAsync<MyAccount>("/api/v1/me"))!, r);
         }
         return (new(accountId, r.Username, r.FirstName, r.LastName, r.BirthDate, r.Email, "", false), r);
     }
+    // Account links keep their secret in the fragment, which browsers never send to a server.
+    private static Dictionary<string, Microsoft.Extensions.Primitives.StringValues> LinkValues(Uri link) => QueryHelpers.ParseQuery(link.Query.TrimStart('?') + "&" + link.Fragment.TrimStart('#'));
     private static CreatePostRequest Post(string text, BuzzUp.Domain.Publishing.PostAudience audience = BuzzUp.Domain.Publishing.PostAudience.Public) => new(Guid.NewGuid(), text, "general", audience);
 
     [Fact] public async Task Public_projection_omits_private_identity_and_updates_when_visibility_changes()
@@ -136,8 +138,8 @@ public sealed partial class ApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Conflict, nameConflict.StatusCode);
         Assert.Contains("username_unavailable", await nameConflict.Content.ReadAsStringAsync());
         var emailConflict = await Write(client, HttpMethod.Post, "/auth/register", registration with { Username = registration.Username + "x" });
-        Assert.Equal(HttpStatusCode.Conflict, emailConflict.StatusCode);
-        Assert.Contains("registration_unavailable", await emailConflict.Content.ReadAsStringAsync());
+        // The public answer matches a new registration; only the inbox owner learns that the account exists.
+        Assert.Equal(HttpStatusCode.Accepted, emailConflict.StatusCode);
         await using var scope = factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<BuzzUpDbContext>();
         Assert.Equal(1, await db.Users.CountAsync(u => u.Email == registration.Email));
@@ -158,8 +160,8 @@ public sealed partial class ApiTests : IAsyncLifetime
         Assert.Equal(2, await db.Outbox.CountAsync(e => e.SubjectId == account.Id));
         using var message = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(mail, account.Id + ".json")));
         Assert.Equal("Confirm your BuzzUp account", message.RootElement.GetProperty("subject").GetString());
-        var query = QueryHelpers.ParseQuery(new Uri(message.RootElement.GetProperty("verificationUrl").GetString()!).Query);
-        Assert.Equal(HttpStatusCode.NoContent, (await Write(client, HttpMethod.Post, "/auth/confirm-email", new ConfirmEmailRequest(account.Id, query["code"]!))).StatusCode);
+        var query = LinkValues(new Uri(message.RootElement.GetProperty("verificationUrl").GetString()!));
+        Assert.Equal(HttpStatusCode.NoContent, (await Write(client, HttpMethod.Post, "/auth/confirm-email", new ConfirmEmailRequest(account.Id, query["code"]!, "a private test passphrase 42"))).StatusCode);
         await db.Outbox.Where(e => e.SubjectId == account.Id).ExecuteUpdateAsync(s => s.SetProperty(e => e.CreatedAt, DateTimeOffset.UtcNow.AddMinutes(-2)));
         await Write(client, HttpMethod.Post, "/auth/resend-confirmation", new ResendConfirmationRequest(registration.Email));
         Assert.Equal(2, await db.Outbox.CountAsync(e => e.SubjectId == account.Id));
@@ -219,6 +221,8 @@ public sealed partial class ApiTests : IAsyncLifetime
     {
         protected override void ConfigureWebHost(IWebHostBuilder b) => b.UseEnvironment("Testing")
             .UseSetting("ConnectionStrings:BuzzUp", connection).UseSetting("Development:MailOutbox", outbox)
-            .UseSetting("Development:InitializeDatabase", "false").UseSetting("Email:Provider", "Local").UseSetting("Media:Root",Path.Combine(outbox,"media"));
+            .UseSetting("Development:InitializeDatabase", "false").UseSetting("Email:Provider", "Local").UseSetting("Media:Root",Path.Combine(outbox,"media"))
+            // Limits have their own tests; the others share one address and need room.
+            .UseSetting("RateLimits:Factor", "100").UseSetting("Discovery:CacheSeconds", "0");
     }
 }

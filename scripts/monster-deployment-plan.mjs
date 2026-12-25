@@ -37,49 +37,38 @@ export function latestSchema(root) {
     .at(-1)
     ?.slice(0, -3);
 }
-export function assertSchema(root, approved) {
-  if (!approved || approved !== latestSchema(root))
-    throw new Error(
-      "La versión de esquema no está confirmada. Revisa/aplica las migraciones y actualiza MONSTER_SCHEMA_VERSION en GitHub Variables. No se restaurará ningún respaldo automáticamente.",
-    );
-}
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv.includes("--check-schema")) {
-    assertSchema(process.cwd(), process.env.MONSTER_SCHEMA_VERSION);
-    console.info("Versión de esquema confirmada:", latestSchema(process.cwd()));
+  const event = JSON.parse(
+    fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"),
+  );
+  let selected;
+  if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
+    const target = event.inputs?.target ?? "ambos";
+    if (!["ambos", "api", "web"].includes(target))
+      throw new Error("Destino desconocido.");
+    selected = { api: target !== "web", web: target !== "api" };
   } else {
-    const event = JSON.parse(
-      fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"),
-    );
-    let selected;
-    if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
-      const target = event.inputs?.target ?? "ambos";
-      if (!["ambos", "api", "web"].includes(target))
-        throw new Error("Destino desconocido.");
-      selected = { api: target !== "web", web: target !== "api" };
-    } else {
-      const before = event.before;
-      if (before && !/^[a-f0-9]{40}$/.test(before))
-        throw new Error("Referencia inicial inválida.");
-      const args =
-        !before || /^0+$/.test(before)
-          ? ["ls-files"]
-          : ["diff", "--name-only", "--no-renames", before, "HEAD"];
-      const files = execFileSync("git", args, {
-        encoding: "utf8",
-        windowsHide: true,
-      })
-        .trim()
-        .split(/\r?\n/);
-      selected = selectMonsterTargets(files);
-    }
-    fs.appendFileSync(
-      process.env.GITHUB_OUTPUT,
-      `api=${selected.api}\nweb=${selected.web}\n`,
-    );
-    console.info("Componentes seleccionados:", selected);
+    const before = event.before;
+    if (before && !/^[a-f0-9]{40}$/.test(before))
+      throw new Error("Referencia inicial inválida.");
+    const args =
+      !before || /^0+$/.test(before)
+        ? ["ls-files"]
+        : ["diff", "--name-only", "--no-renames", before, "HEAD"];
+    const files = execFileSync("git", args, {
+      encoding: "utf8",
+      windowsHide: true,
+    })
+      .trim()
+      .split(/\r?\n/);
+    selected = selectMonsterTargets(files);
   }
+  fs.appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `api=${selected.api}\nweb=${selected.web}\n`,
+  );
+  console.info("Componentes seleccionados:", selected);
 }

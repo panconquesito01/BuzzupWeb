@@ -1,15 +1,17 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   CalendarDays,
   ChevronRight,
   Link2,
   MapPin,
+  MoreHorizontal,
   Pencil,
   UserPlus,
   UserCheck,
 } from "lucide-react";
+import { SafetyActions } from "@/components/safety/safety-actions";
 import { Avatar } from "@/components/ui";
 import { MotionImage } from "@/components/media/motion-image";
 import { ShareMenu } from "@/components/sharing/share-menu";
@@ -21,6 +23,7 @@ export function ProfileHeader({
   profile: p,
   locale,
   own,
+  signedIn,
   pending,
   onEdit,
   onFollow,
@@ -30,6 +33,7 @@ export function ProfileHeader({
   profile: Profile;
   locale: Locale;
   own: boolean;
+  signedIn: boolean;
   pending: boolean;
   onEdit: () => void;
   onFollow: () => void;
@@ -37,6 +41,7 @@ export function ProfileHeader({
   children?: ReactNode;
 }) {
   const t = copy(locale);
+  const menu = useRef<HTMLDetailsElement>(null);
   const number = new Intl.NumberFormat(locale);
   const location = [p.details?.city, p.details?.country]
     .filter(Boolean)
@@ -82,6 +87,30 @@ export function ProfileHeader({
               )}
               {p.isFollowing ? t.following : t.follow}
             </button>
+          )}
+          {!own && signedIn && (
+            <details className="comment-more profile-more" ref={menu}>
+              <summary
+                aria-label={message(
+                  locale,
+                  "Profile options",
+                  "Opciones del perfil",
+                )}
+              >
+                <MoreHorizontal size={20} />
+              </summary>
+              <div className="comment-more-options">
+                <SafetyActions
+                  target={{ kind: "Profile", id: p.id }}
+                  author={p}
+                  locale={locale}
+                  onSelect={() => {
+                    if (menu.current) menu.current.open = false;
+                    menu.current?.querySelector("summary")?.focus();
+                  }}
+                />
+              </div>
+            </details>
           )}
         </div>
       </div>

@@ -10,9 +10,9 @@ internal sealed record EmailContent(string Subject,string Preheader,string Title
         using var stream=typeof(EmailContent).Assembly.GetManifestResourceStream("BuzzUp.Email.Catalog.json")??throw new InvalidOperationException("Email catalog missing.");
         var catalog=JsonSerializer.Deserialize<Dictionary<string,Dictionary<string,EmailContent>>>(stream,new JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new InvalidOperationException("Email catalog invalid.");
         foreach(var locale in new[]{"es","en","pt","fr","de","ru","zh","ja"})
-            foreach(var action in new[]{"confirm","reset"})
+            foreach(var action in new[]{"confirm","reset","attempt"})
                 if(!catalog.TryGetValue(locale,out var actions)||!actions.TryGetValue(action,out var content)||typeof(EmailContent).GetProperties().Where(p=>p.PropertyType==typeof(string)).Any(p=>string.IsNullOrWhiteSpace((string?)p.GetValue(content))))throw new InvalidOperationException("Email catalog incomplete.");
         return catalog;
     }
-    public static EmailContent For(VerificationEmail message)=>Catalog[SupportedLocales.Normalize(message.Locale)][message.Action==AccountEmailAction.ResetPassword?"reset":"confirm"];
+    public static EmailContent For(VerificationEmail message)=>Catalog[SupportedLocales.Normalize(message.Locale)][message.Action switch{AccountEmailAction.ResetPassword=>"reset",AccountEmailAction.RegistrationAttempt=>"attempt",_=>"confirm"}];
 }

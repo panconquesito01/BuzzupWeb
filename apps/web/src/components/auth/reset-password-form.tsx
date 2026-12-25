@@ -1,6 +1,7 @@
 "use client";
 import { useSitePreferences } from "@/components/navigation/site-preferences";
-import { useSearchParams } from "next/navigation";
+import { clearAccountLink, useAccountLink } from "@/lib/account-link";
+import { LocalizedLoading } from "@/components/navigation/localized-loading";
 import { useState, type FormEvent } from "react";
 import { useSWRConfig } from "swr";
 import Link from "@/components/navigation/localized-link";
@@ -12,21 +13,12 @@ import { PasswordField } from "./password-field";
 export function ResetPasswordForm() {
   const { locale } = useSitePreferences();
   const { mutate } = useSWRConfig();
-  const params = useSearchParams();
   const t = accountCopy(locale),
     common = copy(locale);
   const [busy, setBusy] = useState(false),
     [done, setDone] = useState(false),
     [error, setError] = useState("");
-  const id = params.get("accountId"),
-    code = params.get("code");
-  const valid =
-    !!id &&
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-      id,
-    ) &&
-    !!code &&
-    code.length <= 4096;
+  const { loading, id, code, valid } = useAccountLink();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy || !valid) return;
@@ -48,17 +40,14 @@ export function ResetPasswordForm() {
       });
       await mutate("account", null, { revalidate: false });
       setDone(true);
-      window.history.replaceState(
-        null,
-        "",
-        location.pathname + "?lang=" + locale,
-      );
+      clearAccountLink(locale);
     } catch (e) {
       setError(errorText(e, locale));
     } finally {
       setBusy(false);
     }
   }
+  if (loading) return <LocalizedLoading />;
   return (
     <>
       <span

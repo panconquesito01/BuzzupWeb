@@ -25,10 +25,16 @@ public sealed class Post
     public PostAudience Audience { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; }
     public bool Withdrawn { get; private set; }
+    public DateTimeOffset? WithdrawnAt { get; private set; }
+    /// <summary>Set only by moderation. The author cannot undo it.</summary>
+    public bool ModerationHidden { get; private set; }
+    public bool Unavailable => Withdrawn || ModerationHidden;
+    public void SetModerationHidden(bool value) { if (ModerationHidden != value) { ModerationHidden = value; Revision++; } }
+    public void MediaDescribed(Guid actor, DateTimeOffset now) { if (actor != AuthorId) throw new RuleViolation("not_owner"); UpdatedAt = now; Revision++; }
     public bool IsSample { get; private set; }
     public bool AllowDownloads { get; private set; }
     public bool IsReel { get; private set; }
-    public void ChangeDownloads(Guid actor,bool value){if(actor!=AuthorId)throw new RuleViolation("not_owner");if(Withdrawn)throw new RuleViolation("post_unavailable");if(AllowDownloads!=value){AllowDownloads=value;Revision++;}}
+    public void ChangeDownloads(Guid actor,bool value){if(actor!=AuthorId)throw new RuleViolation("not_owner");if(Unavailable)throw new RuleViolation("post_unavailable");if(AllowDownloads!=value){AllowDownloads=value;Revision++;}}
     public void ConfigureMedia(bool allowDownloads, bool isReel) { AllowDownloads = allowDownloads; IsReel = isReel; }
     public string? Illustration { get; private set; }
 
@@ -52,7 +58,7 @@ public sealed class Post
         PostAudience audience, bool hasMedia, string? gifId, bool allowDownloads, bool isReel, DateTimeOffset now, string? title=null)
     {
         if (actor != AuthorId) throw new RuleViolation("not_owner");
-        if (Withdrawn) throw new RuleViolation("post_unavailable");
+        if (Unavailable) throw new RuleViolation("post_unavailable");
         if (Revision != revision) throw new RuleViolation("post_changed");
         if (requestId == Guid.Empty) throw new RuleViolation("request_invalid");
         var valid = Create(actor, requestId, body, topic, audience, Category, now, hasMedia || gifId is not null, title);
@@ -63,10 +69,10 @@ public sealed class Post
     }
 
     public void MarkAsSample(string? illustration = null) { IsSample = true; Illustration = illustration; }
-    public void Withdraw(Guid actorId)
+    public void Withdraw(Guid actorId, DateTimeOffset now)
     {
         if (actorId != AuthorId) throw new RuleViolation("not_owner");
-        if (!Withdrawn) { Withdrawn = true; Revision++; }
+        if (!Withdrawn) { Withdrawn = true; WithdrawnAt = now; Revision++; }
     }
 }
 

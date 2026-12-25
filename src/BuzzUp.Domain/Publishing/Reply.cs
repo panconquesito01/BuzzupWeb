@@ -14,6 +14,9 @@ public sealed class Reply
  public DateTimeOffset? EditedAt { get; private set; }
  public int Revision { get; private set; } = 1;
  public bool Removed { get; private set; }
+ public DateTimeOffset? RemovedAt { get; private set; }
+ public bool ModerationHidden { get; private set; }
+ public void SetModerationHidden(bool value) { if (ModerationHidden != value) { ModerationHidden = value; Revision++; } }
  public string? GifId { get; private set; }
  public bool HasMedia { get; private set; }
  public bool AllowDownloads { get; private set; }
@@ -28,13 +31,13 @@ public sealed class Reply
  public void Edit(Guid actor, string body, int revision, DateTimeOffset now)
  {
   if (actor != AuthorId) throw new RuleViolation("not_owner");
-  if (Removed) throw new RuleViolation("comment_unavailable");
+  if (Removed || ModerationHidden) throw new RuleViolation("comment_unavailable");
   if (revision != Revision) throw new RuleViolation("comment_changed");
   Body=HasMedia&&string.IsNullOrWhiteSpace(body)?"":TextRules.Required(body,3000,"reply_body_invalid");EditedAt=now;Revision++;
  }
- public void Remove(Guid actor, Guid postOwner)
+ public void Remove(Guid actor, Guid postOwner, DateTimeOffset now)
  {
   if (actor != AuthorId && actor != postOwner) throw new RuleViolation("not_owner");
-  Body="";Removed=true;Revision++;
+  Body="";Removed=true;RemovedAt=now;Revision++;
  }
 }

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useSWRConfig } from "swr";
 import Link from "@/components/navigation/localized-link";
+import { BlockedAccounts } from "@/components/safety/blocked-accounts";
 import { CookieSettingsLink } from "@/components/privacy/cookie-preferences";
 import { api, type Account, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
@@ -135,6 +136,7 @@ export function SettingsPrivacy({
         </div>
         <CookieSettingsLink locale={locale} />
       </div>
+      <BlockedAccounts accountId={me.id} locale={locale} />
       <Link className="settings-text-link" href="/legal/privacidad">
         {message(locale, "Read privacy policy", "Leer política de privacidad")}
         <ArrowUpRight size={16} aria-hidden="true" />

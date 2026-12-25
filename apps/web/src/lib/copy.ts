@@ -260,6 +260,55 @@ export function copy(locale: Locale) {
 }
 const errors: Record<"es" | "en", Record<string, string>> = {
   es: {
+    login_throttled:
+      "Hubo demasiados intentos. Espera 15 minutos o recupera tu contraseña.",
+    account_suspended:
+      "Esta cuenta está suspendida por incumplir las normas. Escribe a soporte si crees que es un error.",
+    account_deletion_pending:
+      "Esta cuenta está pendiente de eliminarse. Entra con tu contraseña para conservarla.",
+    passkey_not_allowed:
+      "Esta cuenta no puede entrar ahora con una passkey. Usa tu correo y contraseña para ver el motivo.",
+    confirmation_password:
+      "Esa contraseña no es la del registro. Revísala o crea una nueva desde este enlace.",
+    confirmation_invalid:
+      "Este enlace ya se usó, no es válido o ha caducado. Solicita uno nuevo.",
+    registration_paused:
+      "Ahora mismo no se pueden crear cuentas. Inténtalo de nuevo más tarde.",
+    uploads_paused:
+      "La subida de archivos está en pausa. Puedes publicar solo texto o intentarlo más tarde.",
+    publishing_paused:
+      "Publicar y comentar está en pausa. Tu borrador sigue aquí; inténtalo más tarde.",
+    username_reserved:
+      "Ese nombre está reservado para el equipo de BuzzUp. Elige otro.",
+    daily_post_limit:
+      "Llegaste al límite de publicaciones de hoy. Podrás publicar de nuevo mañana.",
+    media_queue_full:
+      "Hay varios archivos preparándose. Espera un momento y vuelve a subirlo.",
+    media_daily_quota:
+      "Llegaste al límite de archivos de hoy. Podrás subir más mañana.",
+    media_account_quota:
+      "Tu cuenta llegó a su espacio máximo. Retira publicaciones con archivos para liberar espacio.",
+    media_storage_full:
+      "No queda espacio para archivos nuevos. Puedes publicar solo texto o intentarlo más tarde.",
+    request_invalid:
+      "Hay un dato que no podemos leer. Revisa lo que escribiste y vuelve a intentarlo.",
+    last_admin:
+      "Eres la única persona que administra BuzzUp. Asigna a otra antes de eliminar tu cuenta.",
+    report_target_unavailable: "Este contenido ya no está disponible.",
+    report_own_content: "No puedes denunciar tu propio contenido.",
+    report_details_invalid: "Los detalles admiten hasta 1000 caracteres.",
+    report_invalid: "Elige un motivo para continuar.",
+    cannot_block_self: "No puedes bloquear tu propia cuenta.",
+    profile_unavailable: "Este perfil no está disponible.",
+    moderator_required: "Esta sección es solo para el equipo de moderación.",
+    moderator_two_factor_required:
+      "Activa la verificación en dos pasos para poder moderar.",
+    moderator_protected:
+      "No puedes suspender tu cuenta ni la de alguien del equipo de moderación.",
+    moderation_note_required:
+      "Escribe el motivo de la decisión, con hasta 1000 caracteres.",
+    moderation_action_invalid:
+      "Esa acción no se puede aplicar ahora. Actualiza la página y revisa el estado.",
     topic_invalid:
       "Escribe una categoría de 2 a 40 caracteres: letras, números, espacios o guiones.",
     hashtags_limit:
@@ -369,6 +418,55 @@ const errors: Record<"es" | "en", Record<string, string>> = {
       "Esta categoría todavía no está habilitada.",
   },
   en: {
+    login_throttled:
+      "There were too many attempts. Wait 15 minutes or reset your password.",
+    account_suspended:
+      "This account is suspended for breaking the guidelines. Contact support if you think this is a mistake.",
+    account_deletion_pending:
+      "This account is scheduled for deletion. Sign in with your password to keep it.",
+    passkey_not_allowed:
+      "This account cannot sign in with a passkey right now. Use your email and password to see why.",
+    confirmation_password:
+      "That is not the password used to register. Check it or set a new one from this link.",
+    confirmation_invalid:
+      "This link has been used, is invalid or has expired. Request a new one.",
+    registration_paused:
+      "New accounts cannot be created right now. Try again later.",
+    uploads_paused:
+      "File uploads are paused. You can post text only or try again later.",
+    publishing_paused:
+      "Posting and commenting are paused. Your draft is still here; try again later.",
+    username_reserved:
+      "That name is reserved for the BuzzUp team. Choose another.",
+    daily_post_limit:
+      "You reached today's post limit. You can post again tomorrow.",
+    media_queue_full:
+      "Several files are being prepared. Wait a moment and upload it again.",
+    media_daily_quota:
+      "You reached today's file limit. You can upload more tomorrow.",
+    media_account_quota:
+      "Your account reached its maximum space. Withdraw posts with files to free some.",
+    media_storage_full:
+      "There is no space for new files. You can post text only or try again later.",
+    request_invalid:
+      "Something you entered cannot be read. Check it and try again.",
+    last_admin:
+      "You are the only BuzzUp administrator. Assign another before deleting your account.",
+    report_target_unavailable: "This content is no longer available.",
+    report_own_content: "You cannot report your own content.",
+    report_details_invalid: "Details can have up to 1,000 characters.",
+    report_invalid: "Choose a reason to continue.",
+    cannot_block_self: "You cannot block your own account.",
+    profile_unavailable: "This profile isn't available.",
+    moderator_required: "This section is only for the moderation team.",
+    moderator_two_factor_required:
+      "Turn on two-step verification to be able to moderate.",
+    moderator_protected:
+      "You cannot suspend your own account or a moderation team member's.",
+    moderation_note_required:
+      "Write the reason for the decision, up to 1,000 characters.",
+    moderation_action_invalid:
+      "That action cannot be applied now. Refresh the page and check the status.",
     topic_invalid:
       "Use a category of 2–40 characters: letters, numbers, spaces or hyphens.",
     hashtags_limit: "You can add up to 20 different hashtags to a post.",

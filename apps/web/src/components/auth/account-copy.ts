@@ -12,7 +12,7 @@ const messages = {
     confirmReady: "Ya casi estás dentro.",
     confirmSuccess: "Tu cuenta ya está lista.",
     confirmSuccessBody:
-      "Correo confirmado. Entra con la contraseña que elegiste al registrarte y empieza la conversación.",
+      "Correo confirmado. Entra con tu contraseña y empieza la conversación.",
     confirmNote:
       "Este paso confirma tu correo; no inicia sesión automáticamente.",
     confirmMissing: "A este enlace le falta información.",
@@ -57,7 +57,7 @@ const messages = {
     confirmReady: "You're almost in.",
     confirmSuccess: "Your account is ready.",
     confirmSuccessBody:
-      "Email confirmed. Sign in with the password you chose when registering and join the conversation.",
+      "Email confirmed. Sign in with your password and join the conversation.",
     confirmNote:
       "This step confirms your email; it does not sign you in automatically.",
     confirmMissing: "This link is missing some information.",

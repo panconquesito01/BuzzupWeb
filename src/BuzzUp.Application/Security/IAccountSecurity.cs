@@ -10,6 +10,8 @@ public interface IAccountSecurity{
  Task DisableAsync(Guid actor,SecurityProof proof,CancellationToken ct);
  Task<IReadOnlyList<string>> RecoveryCodesAsync(Guid actor,SecurityProof proof,CancellationToken ct);
  Task CancelLoginAsync();
+ Task CloseOtherSessionsAsync(Guid actor,CancellationToken ct);
+ Task RequestDeletionAsync(Guid actor,SecurityProof proof,CancellationToken ct);
  Task<AuthOutcome> CompleteLoginAsync(string code,bool recovery,CancellationToken ct);
 }
 public interface IPasskeyAccounts{

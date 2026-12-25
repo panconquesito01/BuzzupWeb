@@ -15,7 +15,7 @@ public sealed class LocalVerificationEmailSender(IConfiguration config, IHostEnv
         var folder = Path.GetFullPath(config["Email:LocalOutbox"] ?? config["Development:MailOutbox"] ?? "../../.data/mail");
         Directory.CreateDirectory(folder);
         using var preview=VerificationEmailTemplate.Create(message,new SmtpOptions{FromAddress="no-reply@buzzup.invalid",FromName="BuzzUp"});
-        await File.WriteAllTextAsync(Path.Combine(folder, $"{message.AccountId}{(message.Action == AccountEmailAction.ResetPassword ? ".password-reset" : "")}.json"),
+        await File.WriteAllTextAsync(Path.Combine(folder, $"{message.AccountId}{message.Action switch { AccountEmailAction.ResetPassword => ".password-reset", AccountEmailAction.RegistrationAttempt => ".registration-attempt", _ => "" }}.json"),
             JsonSerializer.Serialize(new { to = message.To, subject = EmailContent.For(message).Subject, verificationUrl = message.VerificationUrl,locale=BuzzUp.Domain.Common.SupportedLocales.Normalize(message.Locale),htmlBody=preview.HtmlBody,textBody=preview.TextBody }), ct);
     }
 }

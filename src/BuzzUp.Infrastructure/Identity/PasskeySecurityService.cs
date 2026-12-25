@@ -5,7 +5,7 @@ using BuzzUp.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 namespace BuzzUp.Infrastructure.Identity;
-public sealed class PasskeySecurityService(UserManager<Account> users,SignInManager<Account> signIn,IdentitySecurityService security,IClock clock):IPasskeyAccounts
+public sealed class PasskeySecurityService(UserManager<Account> users,SignInManager<Account> signIn,IdentitySecurityService security,SignInProtection protection,IClock clock):IPasskeyAccounts
 {
  private static void Validate(string credential){
   if(string.IsNullOrWhiteSpace(credential)||credential.Length>65536)throw new RuleViolation("passkey_invalid");
@@ -18,5 +18,5 @@ public sealed class PasskeySecurityService(UserManager<Account> users,SignInMana
  }
  public async Task RemoveAsync(Guid actor,string id,SecurityProof proof,CancellationToken ct){var u=await security.RequireAsync(actor,proof);byte[] key;try{key=WebEncoders.Base64UrlDecode(id);}catch(FormatException){throw new RuleViolation("passkey_invalid");}if((await users.GetPasskeysAsync(u)).All(k=>!k.CredentialId.SequenceEqual(key)))throw new RuleViolation("passkey_invalid");if(!(await users.RemovePasskeyAsync(u,key)).Succeeded)throw new RuleViolation("security_change_failed");}
  public Task<string> RequestOptionsAsync(CancellationToken ct)=>signIn.MakePasskeyRequestOptionsAsync(null);
- public async Task<AuthOutcome> SignInAsync(string credential,CancellationToken ct){Validate(credential);SignInResult result;try{result=await signIn.PasskeySignInAsync(credential);}catch(Exception ex)when(ex is InvalidOperationException or PasskeyException or JsonException){return new(false,"passkey_invalid");}if(result.Succeeded){var u=await users.GetUserAsync(signIn.Context.User);if(u is not null){u.LastLoginAt=clock.UtcNow;await users.UpdateAsync(u);}}return new(result.Succeeded,result.RequiresTwoFactor?"two_factor_required":result.IsLockedOut?"account_locked":result.Succeeded?null:"passkey_invalid");}
+ public async Task<AuthOutcome> SignInAsync(string credential,CancellationToken ct){Validate(credential);SignInResult result;try{result=await signIn.PasskeySignInAsync(credential);}catch(Exception ex)when(ex is InvalidOperationException or PasskeyException or JsonException){return new(false,"passkey_invalid");}if(result.Succeeded){var u=await users.GetUserAsync(signIn.Context.User);if(u is not null){u.LastLoginAt=clock.UtcNow;await users.UpdateAsync(u);protection.RememberDevice(u.Id);}}return new(result.Succeeded,result.RequiresTwoFactor?"two_factor_required":result.IsLockedOut?"login_throttled":result.IsNotAllowed?"passkey_not_allowed":result.Succeeded?null:"passkey_invalid");}
 }

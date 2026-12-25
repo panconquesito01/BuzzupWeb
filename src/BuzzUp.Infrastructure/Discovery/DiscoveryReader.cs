@@ -4,9 +4,9 @@ using BuzzUp.Domain.Publishing;
 using BuzzUp.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 namespace BuzzUp.Infrastructure.Discovery;
-public sealed class DiscoveryReader(BuzzUpDbContext db,SocialStore social,PostUseCases posts,IClock clock):IDiscoveryReader
+public sealed class DiscoveryReader(BuzzUpDbContext db,SocialStore social,PostUseCases posts,IClock clock,Visibility visible):IDiscoveryReader
 {
-    private IQueryable<Post> PublicPosts => db.Posts.AsNoTracking().Where(p=>!p.Withdrawn&&!p.IsSample&&p.Category==ContentCategory.General&&p.Audience==PostAudience.Public);
+    private IQueryable<Post> PublicPosts => visible.Posts(null).Where(p=>!p.IsSample&&p.Audience==PostAudience.Public);
     private IQueryable<TrendLabel> CategoryRanks(DateTimeOffset since)=>PublicPosts.Where(p=>p.CreatedAt>=since&&p.ProfileChange=="").GroupBy(p=>p.Topic).Select(g=>new TrendLabel{Name=g.Key,Posts=g.Count(),Authors=g.Select(p=>p.AuthorId).Distinct().Count()});
     public async Task<DiscoverySnapshot> TrendingAsync(CancellationToken ct)
     {
@@ -14,7 +14,7 @@ public sealed class DiscoveryReader(BuzzUpDbContext db,SocialStore social,PostUs
         var categories=await CategoryRanks(since).OrderByDescending(x=>x.Authors).ThenByDescending(x=>x.Posts).ThenBy(x=>x.Name).Take(10).ToListAsync(ct);
         var tags=await HashtagsAsync(null,ct);
         var gifUses=PublicPosts.Where(p=>p.GifId!=null&&p.CreatedAt>=since).Select(p=>new{Id=p.GifId!,Author=p.AuthorId,Use=p.Id})
-            .Concat(from r in db.Replies join p in PublicPosts on r.PostId equals p.Id where !r.Removed&&r.GifId!=null&&r.CreatedAt>=since select new{Id=r.GifId!,Author=r.AuthorId,Use=r.Id});
+            .Concat(from r in visible.Comments(null) join p in PublicPosts on r.PostId equals p.Id where r.GifId!=null&&r.CreatedAt>=since select new{Id=r.GifId!,Author=r.AuthorId,Use=r.Id});
         var gifs=await gifUses.GroupBy(x=>x.Id).Select(g=>new TrendGif{Id=g.Key,Uses=g.Count(),Authors=g.Select(x=>x.Author).Distinct().Count()}).OrderByDescending(x=>x.Authors).ThenByDescending(x=>x.Uses).ThenBy(x=>x.Id).Take(20).ToListAsync(ct);
         return new(categories,tags,gifs,since,until);
     }
@@ -34,13 +34,13 @@ public sealed class DiscoveryReader(BuzzUpDbContext db,SocialStore social,PostUs
     public async Task<IReadOnlyList<PublicProfile>> PeopleAsync(string query,Guid? viewer,CancellationToken ct)
     {
         if(query.Length>100)throw new RuleViolation("query_too_long");var term=query.Trim().TrimStart('@').ToLowerInvariant();if(term.Length==0)return [];
-        return await social.PublicProfiles(db.Profiles.Where(p=>p.Username.Contains(term)).OrderBy(p=>p.Username).Take(20),viewer).ToListAsync(ct);
+        return await social.PublicProfiles(visible.Profiles(viewer).Where(p=>p.Username.Contains(term)).OrderBy(p=>p.Username).Take(20),viewer).ToListAsync(ct);
     }
     public async Task<CommentView> CommentAsync(Guid id,Guid postId,Guid? viewer,CancellationToken ct)
     {
         var row=await db.Replies.AsNoTracking().SingleOrDefaultAsync(x=>x.Id==id,ct)??throw new RuleViolation("comment_unavailable");
         if(row.PostId!=postId)throw new RuleViolation("comment_unavailable");
         await posts.RequireAccessAsync(row.PostId,viewer,ct);
-        return await CommentProjection.Query(db,db.Replies.Where(x=>x.Id==id),viewer).SingleAsync(ct);
+        return await CommentProjection.Query(db,db.Replies.Where(x=>x.Id==id),visible.Comments(viewer),viewer).SingleAsync(ct);
     }
 }

@@ -61,9 +61,7 @@ public sealed class MemberProfile
     }
     public void Update(string bio, bool showRealName)
     {
-        if (new System.Globalization.StringInfo(bio.Trim()).LengthInTextElements > 280)
-            throw new RuleViolation("bio_too_long");
-        Bio = bio.Trim();
+        Bio = TextRules.Limited(bio, 280, "bio_too_long");
         ShowRealName = showRealName;
     }
 }

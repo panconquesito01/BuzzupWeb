@@ -22,7 +22,7 @@ BuzzUp no crea perfiles ni publicaciones ficticias al iniciar. Crea tu propia cu
 
 ## Confirmar y recuperar el acceso
 
-El correo muestra la marca BuzzUp y un botón para confirmar. También incluye un enlace de texto por si el lector no muestra imágenes o botones. En la pantalla, pulsa **Confirmar mi cuenta**; después elige **Entrar a BuzzUp**. Confirmar el correo no inicia sesión automáticamente: usa la contraseña que elegiste al registrar tu cuenta.
+El correo muestra la marca BuzzUp y un botón para confirmar. También incluye un enlace de texto por si el lector no muestra imágenes o botones. En la pantalla, escribe la contraseña con la que te registraste y pulsa **Confirmar mi cuenta**. Si no la recuerdas o no la elegiste tú, crea una nueva ahí mismo. Después elige **Entrar a BuzzUp**: confirmar no inicia sesión automáticamente.
 
 Un enlace incompleto o caducado ofrece solicitar otro desde el acceso. Un fallo de conexión permite reintentar la confirmación sin afirmar que el enlace está caducado.
 
@@ -114,7 +114,7 @@ Abre **Configuración → Cuenta → Seguridad y acceso**. Las operaciones sensi
 
 Registrar información real no equivale a comprobar identidad o edad. No hay insignias comprables, verificación documental ni verificación de edad operativa en esta versión.
 
-Para salir, abre Configuración → Cuenta y pulsa **Cerrar sesión**. Evita usar un navegador compartido para redactar información privada: los borradores locales permanecen hasta publicarlos o borrar los datos del sitio.
+Para salir, abre Configuración → Cuenta y pulsa **Cerrar sesión**. Evita usar un navegador compartido para redactar información privada: si tienes borradores guardados, al cerrar sesión puedes elegir entre conservarlos o eliminarlos.
 
 Si falla el cierre de sesión, el perfil muestra el error y permite reintentar; no confirma una salida que el servidor no ha realizado. Si falla la carga de respuestas, la conversación muestra **Reintentar** en lugar de afirmar que todavía no hay respuestas.
 
@@ -128,7 +128,7 @@ Si no cargan las publicaciones, pulsa Reintentar. Si una interacción muestra un
 
 ## Qué está pendiente
 
-Comunidades/clubs, suscripciones, mensajes privados, edición de publicaciones, bloqueo de usuarios, herramientas de moderación y controles reales de identidad/edad todavía no están disponibles. El contenido explícito/restringido permanece deshabilitado. Consulta las normas desde el enlace de la aplicación; no interpretes el plan futuro como una función activa.
+Comunidades/clubs, suscripciones, mensajes privados y controles reales de identidad/edad todavía no están disponibles. El contenido explícito/restringido permanece deshabilitado. Consulta las normas desde el enlace de la aplicación; no interpretes el plan futuro como una función activa.
 
 La base local conserva publicaciones e interacciones al reiniciar la web. Esta edición no está desplegada para uso público.
 
@@ -251,7 +251,7 @@ Configuración organiza las opciones en **Perfil**, **Privacidad**, **Apariencia
 
 En Perfil, usa **Guardar cambios** antes de cambiar de sección. En Privacidad, la visibilidad del nombre se guarda automáticamente: verás si está guardando, si terminó o si ocurrió un error. Si falla, se conserva el valor anterior; vuelve a cambiar el interruptor para reintentar. Apariencia permite previsualizar tema claro/oscuro, elegir idioma y vista del feed. Las cookies funcionales permiten recordar esas preferencias; la vista del feed se guarda para próximas cargas cuando están permitidas.
 
-Seguridad y acceso reúne contraseña, autenticador, recuperación, passkeys y cierre de sesión. Las contraseñas introducidas en esa sección se descartan al salir. La solicitud de eliminación sigue requiriendo revisión del responsable. En Acuerdos puedes consultar documentos aceptados, fechas e idioma; **Detalles del comprobante** permite ver la referencia completa. Si no se carga el historial, pulsa Reintentar.
+Seguridad y acceso reúne contraseña, autenticador, recuperación, passkeys y cierre de sesión. Las contraseñas introducidas en esa sección se descartan al salir. **Cerrar otras sesiones** desconecta los demás dispositivos. **Eliminar mi cuenta** pide tu contraseña y la oculta de inmediato; si entras antes de 14 días puedes conservarla. En Acuerdos puedes consultar documentos aceptados, fechas e idioma; **Detalles del comprobante** permite ver la referencia completa. Si no se carga el historial, pulsa Reintentar.
 
 Las fotos, vídeos y GIF individuales del feed ajustan su marco a la proporción del archivo, con un máximo de altura adecuado a la pantalla. Las galerías con varias fotos muestran un archivo completo por vez en un carrusel con fondo difuminado. Abre un archivo para verlo en grande y recorrer los demás; los reels conservan su visor vertical.
 
@@ -287,3 +287,14 @@ Para correos, una solicitud aceptada no confirma entrega. Después de activar Br
 Durante una actualización puede aparecer brevemente una página de mantenimiento. Espera y vuelve a cargar la página; no necesitas crear otra cuenta. El administrador conserva los archivos de los usuarios y las claves de sesión del servidor al publicar nuevas versiones.
 
 Si el mantenimiento continúa después de una actualización fallida, el administrador debe revisar el despliegue y retirar el archivo de mantenimiento del sitio afectado. No necesitas volver a registrarte ni cambiar tu contraseña por ese motivo.
+
+## Denunciar y bloquear
+
+Abre los tres puntos de una publicación, un comentario o un perfil.
+
+- **Denunciar** pide un motivo y guarda el caso para revisión. El autor no ve quién lo envió.
+- **Bloquear** oculta ambas cuentas entre sí y elimina el seguimiento. Puedes deshacerlo en **Configuración → Privacidad → Cuentas bloqueadas**.
+
+## Límites de uso
+
+Hay límites de publicaciones, comentarios, archivos e intentos de acceso. Al llegar a uno verás un mensaje que indica cuándo volver a intentarlo; tu borrador se conserva. Cada cuenta puede subir hasta 30 archivos al día.

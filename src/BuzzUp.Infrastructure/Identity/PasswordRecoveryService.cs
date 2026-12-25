@@ -13,20 +13,21 @@ using Microsoft.Extensions.Options;
 namespace BuzzUp.Infrastructure.Identity;
 
 public sealed class PasswordRecoveryService(UserManager<Account> users, BuzzUpDbContext db,
-    IConfiguration config, IClock clock, IOptions<EmailOptions> email, VerificationEmailDispatcher dispatcher) : IPasswordRecovery
+    IConfiguration config, IClock clock, IOptions<EmailOptions> email, VerificationEmailDispatcher dispatcher, MailQuota mail, AccountSessions sessions, SignInProtection protection) : IPasswordRecovery
 {
     public async Task RequestAsync(RecoverPasswordRequest request, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(request.Email) || request.Email.Length > 254) return;
         var candidate = await users.FindByEmailAsync(request.Email.Trim());
-        if (candidate is null || !candidate.EmailConfirmed) return;
+        if (candidate is null || !candidate.EmailConfirmed || candidate.Status != AccountStatus.Active) return;
         Guid eventId;
         await using (var transaction = await db.Database.BeginTransactionAsync(ct))
         {
             var user = (await db.Users.FromSqlInterpolated($"""SELECT * FROM "AspNetUsers" WHERE "Id" = {candidate.Id} FOR UPDATE""").AsNoTracking().ToListAsync(ct)).Single();
             if (!user.EmailConfirmed) return;
             var since = clock.UtcNow.AddMinutes(-1);
-            if (await db.Outbox.AnyAsync(e => e.SubjectId == user.Id && e.Type == VerificationEmailDispatcher.PasswordResetEventType && e.CreatedAt > since, ct)) return;
+            if (await db.Outbox.AnyAsync(e => e.SubjectId == user.Id && e.Type == VerificationEmailDispatcher.PasswordResetEventType && e.CreatedAt > since, ct)
+                || !await mail.AllowsAsync(user.Id, ct)) return;
             var token = await users.GeneratePasswordResetTokenAsync(user);
             var url = AccountActionLinks.Create(config, "/reset-password", user.Id, token,request.Locale);
             var entry = new OutboxEntry { Type = VerificationEmailDispatcher.PasswordResetEventType, SubjectId = user.Id,
@@ -45,12 +46,14 @@ public sealed class PasswordRecoveryService(UserManager<Account> users, BuzzUpDb
         catch (FormatException) { return new(false, "reset_invalid"); }
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var user = (await db.Users.FromSqlInterpolated($"""SELECT * FROM "AspNetUsers" WHERE "Id" = {request.AccountId} FOR UPDATE""").ToListAsync(ct)).SingleOrDefault();
-        if (user is null || !user.EmailConfirmed) return new(false, "reset_invalid");
+        if (user is null || !user.EmailConfirmed || user.Status != AccountStatus.Active) return new(false, "reset_invalid");
         var result = await users.ResetPasswordAsync(user, token, request.Password);
         if (!result.Succeeded) return new(false, "reset_invalid");
         await users.SetLockoutEndDateAsync(user, null);
         await users.ResetAccessFailedCountAsync(user);
+        await sessions.EndAllAsync(user.Id, null, ct);
         await transaction.CommitAsync(ct);
+        protection.PasswordAccepted(user.Email!, user.Id);
         return new(true);
     }
 }

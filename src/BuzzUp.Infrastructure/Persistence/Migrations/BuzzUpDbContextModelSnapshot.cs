@@ -118,6 +118,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<long>("Bytes")
+                        .HasColumnType("bigint");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -152,7 +155,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("OwnerId");
+                    b.HasIndex("StorageKey");
+
+                    b.HasIndex("OwnerId", "CreatedAt");
 
                     b.ToTable("MediaAssets");
                 });
@@ -174,6 +179,128 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("PostAttachments");
+                });
+
+            modelBuilder.Entity("BuzzUp.Domain.Moderation.AccountBlock", b =>
+                {
+                    b.Property<Guid>("BlockerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BlockedId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("BlockerId", "BlockedId");
+
+                    b.HasIndex("BlockedId");
+
+                    b.ToTable("AccountBlocks", (string)null);
+                });
+
+            modelBuilder.Entity("BuzzUp.Domain.Moderation.ModerationEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ModeratorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<Guid?>("TargetId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TargetKind")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.ToTable("ModerationLog", (string)null);
+                });
+
+            modelBuilder.Entity("BuzzUp.Domain.Moderation.Report", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<Guid>("ReporterId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("ResolvedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TargetKind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TargetKind", "TargetId");
+
+                    b.HasIndex("ReporterId", "TargetKind", "TargetId")
+                        .IsUnique()
+                        .HasFilter("\"Status\" = 'Open'");
+
+                    b.HasIndex("Status", "CreatedAt", "Id");
+
+                    b.ToTable("Reports");
+                });
+
+            modelBuilder.Entity("BuzzUp.Domain.Moderation.SiteSwitch", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<bool>("Paused")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Name");
+
+                    b.ToTable("SiteSwitches");
                 });
 
             modelBuilder.Entity("BuzzUp.Domain.Notifications.SocialNotification", b =>
@@ -401,6 +528,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("LastEditRequestId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("ModerationHidden")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("ProfileChange")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -429,7 +559,12 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.Property<bool>("Withdrawn")
                         .HasColumnType("boolean");
 
+                    b.Property<DateTimeOffset?>("WithdrawnAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AuthorId", "CreatedAt");
 
                     b.HasIndex("AuthorId", "RequestId")
                         .IsUnique();
@@ -486,6 +621,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.Property<bool>("HasMedia")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("ModerationHidden")
+                        .HasColumnType("boolean");
+
                     b.Property<Guid?>("ParentId")
                         .HasColumnType("uuid");
 
@@ -494,6 +632,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("Removed")
                         .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("RemovedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid>("RequestId")
                         .HasColumnType("uuid");
@@ -579,6 +720,9 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset?>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTimeOffset?>("DeletionRequestedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
@@ -662,6 +806,27 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("BuzzUp.Infrastructure.Persistence.AccountSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.ToTable("AccountSessions", (string)null);
+                });
+
             modelBuilder.Entity("BuzzUp.Infrastructure.Persistence.OutboxEntry", b =>
                 {
                     b.Property<Guid>("Id")
@@ -698,6 +863,37 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                     b.HasIndex("Type", "CompletedAt", "AvailableAt");
 
                     b.ToTable("Outbox");
+                });
+
+            modelBuilder.Entity("BuzzUp.Infrastructure.Persistence.UsedAuthenticatorCode", b =>
+                {
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)");
+
+                    b.Property<DateTimeOffset>("UsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("AccountId", "Code");
+
+                    b.ToTable("UsedAuthenticatorCodes");
+                });
+
+            modelBuilder.Entity("BuzzUp.Infrastructure.Persistence.UsernameHold", b =>
+                {
+                    b.Property<string>("Username")
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Username");
+
+                    b.ToTable("UsernameHolds");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", b =>
@@ -903,6 +1099,21 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("BuzzUp.Domain.Moderation.AccountBlock", b =>
+                {
+                    b.HasOne("BuzzUp.Infrastructure.Persistence.Account", null)
+                        .WithMany()
+                        .HasForeignKey("BlockedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BuzzUp.Infrastructure.Persistence.Account", null)
+                        .WithMany()
+                        .HasForeignKey("BlockerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("BuzzUp.Domain.Notifications.SocialNotification", b =>
                 {
                     b.HasOne("BuzzUp.Domain.Profiles.MemberProfile", null)
@@ -1023,6 +1234,24 @@ namespace BuzzUp.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("FollowerId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BuzzUp.Infrastructure.Persistence.AccountSession", b =>
+                {
+                    b.HasOne("BuzzUp.Infrastructure.Persistence.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BuzzUp.Infrastructure.Persistence.UsedAuthenticatorCode", b =>
+                {
+                    b.HasOne("BuzzUp.Infrastructure.Persistence.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 

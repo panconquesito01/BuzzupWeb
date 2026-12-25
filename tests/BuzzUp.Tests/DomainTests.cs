@@ -24,7 +24,7 @@ public sealed class DomainTests
     [Fact] public void A_non_owner_cannot_withdraw_a_post()
     {
         var p = Post.Create(Guid.NewGuid(), Guid.NewGuid(), "Test", "general", PostAudience.Public, ContentCategory.General, Now);
-        Assert.Throws<RuleViolation>(() => p.Withdraw(Guid.NewGuid())); Assert.False(p.Withdrawn);
+        Assert.Throws<RuleViolation>(() => p.Withdraw(Guid.NewGuid(), DateTimeOffset.UtcNow)); Assert.False(p.Withdrawn);
     }
     [Fact] public void Domain_has_no_framework_or_persistence_dependencies() =>
         Assert.DoesNotContain(typeof(Post).Assembly.GetReferencedAssemblies(), x => x.Name!.Contains("EntityFramework") || x.Name.Contains("AspNetCore") || x.Name.Contains("Npgsql"));

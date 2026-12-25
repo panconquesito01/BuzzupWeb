@@ -1,4 +1,5 @@
 "use client";
+import { useSignOut } from "@/components/privacy/sign-out";
 import { message } from "@/lib/i18n/messages";
 
 import { useSitePreferences } from "@/components/navigation/site-preferences";
@@ -41,6 +42,7 @@ export function ProfilePage({
   username: string;
   locale: Locale;
 }) {
+  const signOut = useSignOut();
   const router = useRouter();
   const { locale } = useSitePreferences();
   const t = copy(locale);
@@ -194,6 +196,7 @@ export function ProfilePage({
               profile={p}
               locale={locale}
               own={me?.id === p.id}
+              signedIn={!!me}
               pending={pending}
               onEdit={() => show({ kind: "edit" })}
               onFollow={() => void follow()}
@@ -400,7 +403,7 @@ export function ProfilePage({
               setDialog((d) => ({ ...d, open: false }));
             }}
             onLogout={async () => {
-              await api("/auth/logout", { method: "POST" });
+              if (!(await signOut(me.id))) return;
               await refreshMe(null, { revalidate: false });
               router.push("/");
             }}

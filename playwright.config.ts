@@ -5,7 +5,10 @@ export default defineConfig({
   workers: 1,
   timeout: 60000,
   expect: { timeout: 10000 },
-  use: { baseURL: "http://localhost:3000", trace: "retain-on-failure" },
+  use: {
+    baseURL: process.env.BUZZUP_BROWSER_URL ?? "http://localhost:3000",
+    trace: "retain-on-failure",
+  },
   reporter: "list",
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

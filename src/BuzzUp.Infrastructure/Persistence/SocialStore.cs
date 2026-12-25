@@ -11,7 +11,7 @@ using Npgsql;
 
 namespace BuzzUp.Infrastructure.Persistence;
 
-public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifications.SocialNotificationWriter notifications, IClock clock) : ISocialStore
+public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifications.SocialNotificationWriter notifications, IClock clock, Visibility visible) : ISocialStore
 {
     public Task<MemberProfile?> FindProfileAsync(Guid id, CancellationToken ct) => db.Profiles.SingleOrDefaultAsync(x => x.Id == id, ct);
     public Task<Post?> FindPostAsync(Guid id, CancellationToken ct) => db.Posts.SingleOrDefaultAsync(x => x.Id == id, ct);
@@ -28,13 +28,13 @@ public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifi
     internal IQueryable<PublicProfile> PublicProfiles(IQueryable<MemberProfile> profiles, Guid? viewer) => profiles.AsNoTracking().Select(p =>
         new PublicProfile(p.Id, p.Username, p.ShowRealName ? p.FirstName + " " + p.LastName : p.Username,
             p.Bio, p.Accent, db.Follows.Count(f => f.FolloweeId == p.Id), db.Follows.Count(f => f.FollowerId == p.Id),
-            db.Posts.Count(x => x.AuthorId == p.Id && !x.Withdrawn && x.Category == ContentCategory.General &&
+            db.Posts.Count(x => x.AuthorId == p.Id && !x.Withdrawn && !x.ModerationHidden && x.Category == ContentCategory.General &&
                 (x.Audience == PostAudience.Public || x.AuthorId == viewer || db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id))),
             db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id),p.AvatarId!=null?"/api/v1/media/"+p.AvatarId+(db.MediaAssets.Any(m=>m.Id==p.AvatarId&&m.Kind==MediaKind.Gif)?"?animated=1":""):null,p.CoverId!=null?"/api/v1/media/"+p.CoverId+(db.MediaAssets.Any(m=>m.Id==p.CoverId&&m.Kind==MediaKind.Gif)?"?animated=1":""):null,p.JoinedAt,new PublicProfileDetails(p.ShowGender?p.Gender:null,p.ShowPronouns?p.Pronouns:null,p.ShowLocation?p.Country:null,p.ShowLocation?p.City:null,p.ShowWebsite?p.Website:null,p.ShowInterests?p.Interests:Array.Empty<string>())));
     public Task<PublicProfile?> GetProfileAsync(string username, Guid? viewer, CancellationToken ct) =>
-        PublicProfiles(db.Profiles.Where(x => x.Username == username.ToLower()), viewer).SingleOrDefaultAsync(ct);
+        PublicProfiles(visible.Profiles(viewer).Where(x => x.Username == username.ToLower()), viewer).SingleOrDefaultAsync(ct);
     public async Task<IReadOnlyList<PublicProfile>> SuggestionsAsync(Guid? viewer, CancellationToken ct) =>
-        await PublicProfiles(db.Profiles.Where(x => x.Id != viewer && !db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == x.Id)).OrderBy(x => x.Username).Take(4), viewer).ToListAsync(ct);
+        await PublicProfiles(visible.Profiles(viewer).Where(x => x.Id != viewer && !db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == x.Id)).OrderBy(x => x.Username).Take(4), viewer).ToListAsync(ct);
 
     public async Task<Post> AddPostAsync(Post post, CancellationToken ct,IReadOnlyList<Guid>? mediaIds=null)
     {
@@ -54,21 +54,26 @@ public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifi
         }
     }
 
-    internal IQueryable<Post> Eligible(Guid? viewer) => db.Posts.AsNoTracking().Where(p => !p.Withdrawn &&
-        p.Category == ContentCategory.General && (p.Audience == PostAudience.Public || p.AuthorId == viewer ||
-            db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.AuthorId)));
+    internal IQueryable<Post> Eligible(Guid? viewer) => visible.Posts(viewer);
+    public Task<bool> CanAccessPostAsync(Guid id, Guid? viewer, CancellationToken ct) => visible.Posts(viewer).AnyAsync(p => p.Id == id, ct);
+    public Task<bool> CanSeeAccountAsync(Guid account, Guid? viewer, CancellationToken ct) => visible.CanSeeAccountAsync(account, viewer, ct);
+    public Task<int> CountPostsSinceAsync(Guid author, DateTimeOffset since, CancellationToken ct) =>
+        db.Posts.CountAsync(p => p.AuthorId == author && p.CreatedAt >= since && p.ProfileChange == "", ct);
 
-    internal async Task<List<PostView>> ProjectAsync(IQueryable<Post> query, Guid? viewer, CancellationToken ct) =>
-        await (from post in query
+    internal async Task<List<PostView>> ProjectAsync(IQueryable<Post> query, Guid? viewer, CancellationToken ct)
+    {
+        var comments = visible.Comments(viewer);
+        return await (from post in query
                join p in db.Profiles on post.AuthorId equals p.Id
                select new PostView(post.Id, p.Id, p.Username,
                    p.ShowRealName ? p.FirstName + " " + p.LastName : p.Username, p.Accent,
                    post.Body, post.Topic, post.Audience.ToString(), post.CreatedAt,
-                   db.Likes.Count(l => l.PostId == post.Id), db.Replies.Count(r => r.PostId == post.Id && !r.Removed),
+                   db.Likes.Count(l => l.PostId == post.Id), comments.Count(r => r.PostId == post.Id),
                    db.Likes.Any(l => l.PostId == post.Id && l.AccountId == viewer),
                    db.Saves.Any(s => s.PostId == post.Id && s.AccountId == viewer),
                    db.Follows.Any(f => f.FollowerId == viewer && f.FolloweeId == p.Id), post.IsSample, post.Illustration,
                    (from link in db.PostAttachments join asset in db.MediaAssets on link.MediaId equals asset.Id where link.PostId==post.Id orderby link.Position select new MediaView(asset.Id,asset.Kind==MediaKind.Image?"image":asset.Kind==MediaKind.Gif?"gif":"video","/api/v1/media/"+asset.Id+(asset.Kind==MediaKind.Gif&&asset.MimeType=="image/webp"?"?animated=1":""),asset.PosterKey!=null?"/api/v1/media/"+asset.Id+"/poster":null,asset.Width,asset.Height,asset.Duration,asset.Alt)).ToList(),post.AllowDownloads,post.IsReel,db.Reposts.Count(r=>r.PostId==post.Id),db.Reposts.Any(r=>r.PostId==post.Id&&r.AccountId==viewer),p.AvatarId!=null?"/api/v1/media/"+p.AvatarId+(db.MediaAssets.Any(m=>m.Id==p.AvatarId&&m.Kind==MediaKind.Gif)?"?animated=1":""):null,post.ProfileChange,post.GifId,post.Revision,post.UpdatedAt,post.Title)).ToListAsync(ct);
+    }
 
     public async Task<FeedPage> ReadFeedAsync(Guid? viewer, string kind, string? topic, string? query, string? cursor, CancellationToken ct)
     {
@@ -86,9 +91,7 @@ public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifi
         }
         if (!string.IsNullOrWhiteSpace(cursor))
         {
-            Cursor c;
-            try { c = JsonSerializer.Deserialize<Cursor>(Encoding.UTF8.GetString(Convert.FromBase64String(cursor))) ?? throw new FormatException(); }
-            catch (Exception e) when (e is FormatException or JsonException) { throw new RuleViolation("cursor_invalid"); }
+            var c = PageCursor.Read<Cursor>(cursor); PageCursor.Utc(c.At);
             if (c.Kind != kind || c.Topic != topic || c.Query != query) throw new RuleViolation("cursor_invalid");
             posts = posts.Where(p => p.CreatedAt < c.At || (p.CreatedAt == c.At && p.Id.CompareTo(c.Id) < 0));
         }
@@ -97,7 +100,7 @@ public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifi
         if (items.Count > 20)
         {
             items.RemoveAt(20); var last = items[^1];
-            next = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new Cursor(last.CreatedAt, last.Id, kind, topic, query))));
+            next = PageCursor.Write(new Cursor(last.CreatedAt, last.Id, kind, topic, query));
         }
         return new(items, next);
     }
@@ -106,8 +109,8 @@ public sealed class SocialStore(BuzzUpDbContext db, BuzzUp.Infrastructure.Notifi
     public async Task<PostView?> ReadPostAsync(Guid id, Guid? viewer, CancellationToken ct) =>
         (await ProjectAsync(Eligible(viewer).Where(p => p.Id == id), viewer, ct)).SingleOrDefault();
     public async Task<IReadOnlyList<ReplyView>> ReadRepliesAsync(Guid id, CancellationToken ct) =>
-        await (from r in db.Replies.AsNoTracking() join p in db.Profiles on r.AuthorId equals p.Id
-               where r.PostId == id && !r.Removed orderby r.CreatedAt, r.Id
+        await (from r in visible.Comments(null) join p in db.Profiles on r.AuthorId equals p.Id
+               where r.PostId == id orderby r.CreatedAt, r.Id
                select new ReplyView(r.Id, p.Username, p.ShowRealName ? p.FirstName + " " + p.LastName : p.Username,
                    p.Accent, r.Body, r.CreatedAt)).Take(50).ToListAsync(ct);
     public async Task AddReplyAsync(Reply reply, CancellationToken ct) { db.Replies.Add(reply); await notifications.CommentAsync(reply,ct); await db.SaveChangesAsync(ct); }

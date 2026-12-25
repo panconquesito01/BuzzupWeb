@@ -2,6 +2,7 @@
 import { message, formatMessage } from "@/lib/i18n/messages";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SafetyActions } from "@/components/safety/safety-actions";
 import Link from "@/components/navigation/localized-link";
 import { ShareMenu } from "@/components/sharing/share-menu";
 import {
@@ -134,7 +135,7 @@ export function CommentItem({
                   <small>{message(locale, "edited", "editado")}</small>
                 )}
               </div>
-              {me && (me.id === c.authorId || me.id === postOwner) && (
+              {me && (
                 <details className="comment-more" ref={menu}>
                   <summary
                     aria-label={message(
@@ -173,6 +174,17 @@ export function CommentItem({
                         <Trash2 size={15} />
                         {message(locale, "Delete", "Eliminar")}
                       </button>
+                    )}
+                    {me.id !== c.authorId && (
+                      <SafetyActions
+                        target={{ kind: "Comment", id: c.id }}
+                        author={{ id: c.authorId, username: c.username }}
+                        locale={locale}
+                        onSelect={() => {
+                          if (menu.current) menu.current.open = false;
+                          menu.current?.querySelector("summary")?.focus();
+                        }}
+                      />
                     )}
                   </div>
                 </details>

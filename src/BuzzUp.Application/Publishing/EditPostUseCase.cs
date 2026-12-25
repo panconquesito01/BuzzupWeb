@@ -10,7 +10,7 @@ public sealed class EditPostUseCase(ISocialStore social, IPostEditor editor, IMe
     {
         var post = await social.FindPostAsync(id, ct) ?? throw new RuleViolation("post_unavailable");
         if (post.AuthorId != actor) throw new RuleViolation("not_owner");
-        if (post.Withdrawn) throw new RuleViolation("post_unavailable");
+        if (post.Unavailable) throw new RuleViolation("post_unavailable");
         if (post.LastEditRequestId == request.RequestId) return await ReplayAsync(post, actor, request, ct);
         if (post.Revision != request.Revision) throw new RuleViolation("post_changed");
         var ids = request.MediaIds ?? [];
@@ -39,7 +39,7 @@ public sealed class EditPostUseCase(ISocialStore social, IPostEditor editor, IMe
         catch (RuleViolation e) when (e.Code is "post_changed" or "media_unavailable")
         {
             var latest = await social.FindPostAsync(id, ct);
-            if (latest is null || latest.Withdrawn) throw new RuleViolation("post_unavailable");
+            if (latest is null || latest.Unavailable) throw new RuleViolation("post_unavailable");
             if (latest.LastEditRequestId != request.RequestId) { if (latest.Revision != request.Revision) throw new RuleViolation("post_changed"); throw; }
             return await ReplayAsync(latest, actor, request, ct);
         }

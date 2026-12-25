@@ -8,7 +8,8 @@ public sealed class SocialNotificationWriter(BuzzUpDbContext db)
 {
     public async Task StageAsync(NotificationKind kind,Guid recipient,Guid actor,Guid entity,Guid? post,Guid? comment,DateTimeOffset at,CancellationToken ct)
     {
-        if(recipient==actor || !await db.Users.AnyAsync(u=>u.Id==recipient&&u.InAppNotifications&&u.Status=="active",ct))return;
+        if(recipient==actor || !await db.Users.AnyAsync(u=>u.Id==recipient&&u.InAppNotifications&&u.Status==AccountStatus.Active,ct)
+            || await db.Blocks.AnyAsync(b=>b.BlockerId==recipient&&b.BlockedId==actor||b.BlockerId==actor&&b.BlockedId==recipient,ct))return;
         if(db.Notifications.Local.Any(n=>n.RecipientId==recipient&&n.ActorId==actor&&n.Kind==kind&&n.EntityId==entity) ||
            await db.Notifications.AnyAsync(n=>n.RecipientId==recipient&&n.ActorId==actor&&n.Kind==kind&&n.EntityId==entity,ct))return;
         var item=SocialNotification.Create(recipient,actor,kind,entity,post,comment,at);

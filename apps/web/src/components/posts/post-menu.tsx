@@ -11,11 +11,13 @@ import {
 } from "lucide-react";
 import type { Post, Locale } from "@/lib/api";
 import { copy } from "@/lib/copy";
+import { SafetyActions } from "@/components/safety/safety-actions";
 import { message } from "@/lib/i18n/messages";
 export function PostMenu({
   post: p,
   locale,
   isOwner,
+  signedIn = false,
   onEdit,
   onOpen,
   onShare,
@@ -27,6 +29,7 @@ export function PostMenu({
   post: Post;
   locale: Locale;
   isOwner: boolean;
+  signedIn?: boolean;
   onEdit?: () => void;
   onOpen: () => void;
   onShare: () => void;
@@ -104,6 +107,14 @@ export function PostMenu({
               ? message(locale, "Disable downloads", "Desactivar descargas")
               : message(locale, "Allow downloads", "Permitir descargas")}
           </button>
+        )}
+        {!isOwner && signedIn && (
+          <SafetyActions
+            target={{ kind: "Post", id: p.id }}
+            author={{ id: p.authorId, username: p.username }}
+            locale={locale}
+            onSelect={() => menu.current?.querySelector("summary")?.focus()}
+          />
         )}
         {isOwner && (
           <button

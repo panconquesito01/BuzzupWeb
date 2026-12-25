@@ -73,12 +73,12 @@ Conserva los valores de `Hosting`, `Web` y `AllowedHosts` que generó el paquete
 5. Abre `https://buzzup-api.runasp.net/health/ready`. No debe aparecer un cuadro de autenticación del navegador.
 6. Debe responder `{"status":"ready"}`. Si responde 500/503, consulta **Logs**. Los endpoints de cuenta siguen respondiendo 401 sin sesión de BuzzUp, pero sin enviar un desafío Basic al navegador. La API rechaza arrancar con la contraseña de PostgreSQL sin configurar.
 
-La API no aplica migraciones ni crea cuentas automáticamente en Evaluation: se restaura primero el respaldo. Production continúa bloqueado.
+En Evaluation, la API aplica las migraciones pendientes al arrancar, pero no crea cuentas. Para conservar datos existentes, restaura primero el respaldo. Production continúa bloqueado.
 
 ## 4. Subir la web compilada
 
 1. En **Websites → buzzup-web.runasp.net → Files**, extrae `buzzup-web-private.zip` dentro de `/private`.
-2. Debe quedar `/private/buzzup-web.settings.json`. Contiene `API_ORIGIN=https://buzzup-api.runasp.net`. No lleva credenciales PostgreSQL.
+2. Debe quedar `/private/buzzup-web.settings.json`. Contiene `API_ORIGIN=https://buzzup-api.runasp.net`. No lleva credenciales PostgreSQL. Opcional: `API_PROXY_KEY` y `CLIENT_IP_HEADER`, explicados en [seguridad y moderación](SEGURIDAD_Y_MODERACION.md#dirección-del-visitante).
 3. En `/wwwroot`, sube y extrae `buzzup-web.zip`. Allí deben quedar `web.config`, `start.cjs`, `apps` y `node_modules`.
 4. El archivo de IIS inicia Node mediante HttpPlatform y usa el puerto dinámico asignado por Monster; no configurar localhost:3000 en el servidor. El proceso carga los ajustes privados y arranca el servidor standalone.
 5. Abre `https://buzzup-web.runasp.net`. La interfaz debe aparecer directamente y permitir usar el registro o inicio de sesión de la plataforma.

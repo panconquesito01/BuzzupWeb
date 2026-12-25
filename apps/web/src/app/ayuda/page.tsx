@@ -66,6 +66,18 @@ export default function HelpPage() {
           "Settings → Account includes an authenticator, ten single-use recovery codes and passkeys. Store recovery codes safely; a new list invalidates the previous one. Password sign-in requires your second factor when enabled. Passkeys provide an alternative using device verification, require a compatible browser and HTTPS or localhost, and do not send biometrics to BuzzUp. Your optional secondary phone has no SMS recovery yet.",
         ],
         [
+          "Report or block someone",
+          "Open the three dots on a post, comment or profile. Report sends it to the review queue; the author does not see who reported it. Block hides both accounts from each other and removes follows; undo it in Settings → Privacy.",
+        ],
+        [
+          "Close sessions or delete your account",
+          "Settings → Security and access closes every other session. Deleting hides your profile and posts immediately; sign in within 14 days to keep the account. After that, your personal data and content are erased.",
+        ],
+        [
+          "Limits that protect everyone",
+          "There are limits on posts, comments, files and sign-in attempts. When you reach one, BuzzUp tells you when to try again and keeps your draft.",
+        ],
+        [
           "Control your privacy",
           "Open My profile to edit your name, birth date, bio and optional details. Choose field visibility for gender, pronouns, location, website and interests; email, birth date and phone stay private. Your real name is hidden by default. The visibility setting makes it public on your profile and posts; email and birth date stay private. Declared information is not verified identity or proof of age.",
         ],
@@ -130,6 +142,18 @@ export default function HelpPage() {
         [
           "Protege tu cuenta",
           "Configuración → Cuenta incluye autenticador, diez códigos de recuperación de un uso y passkeys. Guarda los códigos; una nueva lista invalida la anterior. Entrar con contraseña requiere el segundo factor si está activo. Las passkeys son una alternativa con verificación del dispositivo, necesitan navegador compatible y HTTPS o localhost y no envían biometría a BuzzUp. El teléfono secundario opcional aún no permite recuperar por SMS.",
+        ],
+        [
+          "Denunciar o bloquear a alguien",
+          "Abre los tres puntos de una publicación, comentario o perfil. Denunciar lo envía a la lista de revisión; el autor no ve quién lo hizo. Bloquear oculta ambas cuentas entre sí y elimina el seguimiento; puedes deshacerlo en Configuración → Privacidad.",
+        ],
+        [
+          "Cerrar sesiones o eliminar tu cuenta",
+          "Configuración → Seguridad y acceso cierra todas las demás sesiones. Eliminar oculta de inmediato tu perfil y tus publicaciones; entra antes de 14 días para conservar la cuenta. Después se borran tus datos personales y tu contenido.",
+        ],
+        [
+          "Límites que protegen a todos",
+          "Hay límites de publicaciones, comentarios, archivos e intentos de acceso. Al llegar a uno, BuzzUp te dice cuándo volver a intentarlo y conserva tu borrador.",
         ],
         [
           "Decide qué compartes",

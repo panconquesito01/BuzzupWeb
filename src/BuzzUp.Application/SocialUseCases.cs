@@ -5,7 +5,7 @@ using BuzzUp.Domain.Relationships;
 
 namespace BuzzUp.Application;
 
-public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetStore media,IGifCatalog gifs)
+public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetStore media,IGifCatalog gifs,UsageLimits limits)
 {
     public async Task<PostView> PublishAsync(Guid actor, CreatePostRequest request, CancellationToken ct)
     {
@@ -24,6 +24,7 @@ public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetSto
             var priorView=await store.ReadPostAsync(prior.Id,actor,ct)??throw new RuleViolation("post_unavailable");
             if(!(priorView.Media??[]).Select(m=>m.Id).SequenceEqual(ids))throw new RuleViolation("idempotency_conflict");return priorView;
         }
+        if(await store.CountPostsSinceAsync(actor,clock.UtcNow.AddDays(-1),ct)>=limits.PostsPerDay)throw new RuleViolation("daily_post_limit");
         if(request.GifId is not null)await gifs.ValidateAsync(request.GifId,ct);
         var post = Post.Create(actor, request.RequestId, request.Body??"", topic, request.Audience, request.Category, clock.UtcNow,ids.Count>0||request.GifId is not null,request.Title);
         post.SetGif(request.GifId);
@@ -34,10 +35,7 @@ public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetSto
 
     public async Task RequireAccessAsync(Guid id, Guid? actor, CancellationToken ct)
     {
-        var post = await store.FindPostAsync(id, ct);
-        if (post is null || post.Withdrawn || post.Category != ContentCategory.General ||
-            (post.Audience == PostAudience.Followers && actor != post.AuthorId &&
-                (actor is null || !await store.FollowsAsync(actor.Value, post.AuthorId, ct))))
+        if (!await store.CanAccessPostAsync(id, actor, ct))
             throw new RuleViolation("post_unavailable");
     }
 
@@ -53,7 +51,7 @@ public sealed class PostUseCases(ISocialStore store, IClock clock,IMediaAssetSto
     public async Task WithdrawAsync(Guid id, Guid actor, CancellationToken ct)
     {
         var post = await store.FindPostAsync(id, ct) ?? throw new RuleViolation("post_unavailable");
-        post.Withdraw(actor); await store.SaveAsync(ct);
+        post.Withdraw(actor, clock.UtcNow); await store.SaveAsync(ct);
     }
 }
 
@@ -78,7 +76,7 @@ public sealed class ProfileUseCases(ISocialStore store, IClock clock,IMediaAsset
     public async Task PrivacyAsync(Guid actor,bool showName,CancellationToken ct){var profile=await store.FindProfileAsync(actor,ct)??throw new RuleViolation("profile_unavailable");profile.Update(profile.Bio,showName);profile.Touch(clock.UtcNow);await store.SaveProfileAsync(ct);}
     public async Task FollowAsync(Guid actor, Guid target, bool value, CancellationToken ct)
     {
-        if (await store.FindProfileAsync(target, ct) is null) throw new RuleViolation("profile_unavailable");
+        if (!await store.CanSeeAccountAsync(target, actor, ct)) throw new RuleViolation("profile_unavailable");
         await store.SetFollowAsync(Follow.Create(actor, target), value, ct);
     }
 }

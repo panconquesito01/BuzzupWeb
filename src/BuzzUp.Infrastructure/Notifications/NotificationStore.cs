@@ -7,18 +7,22 @@ using BuzzUp.Domain.Publishing;
 using BuzzUp.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 namespace BuzzUp.Infrastructure.Notifications;
-public sealed class NotificationStore(BuzzUpDbContext db,SocialStore social,IClock clock):INotificationStore
+public sealed class NotificationStore(BuzzUpDbContext db,SocialStore social,Visibility visible,IClock clock):INotificationStore
 {
-    private IQueryable<SocialNotification> Visible(Guid actor) => db.Notifications.AsNoTracking().Where(n=>n.RecipientId==actor
-        && db.Users.Any(u=>u.Id==n.ActorId&&u.Status=="active")
+    private IQueryable<SocialNotification> Visible(Guid actor)
+    {
+        var people=visible.Profiles(actor);var comments=visible.Comments(actor);
+        return db.Notifications.AsNoTracking().Where(n=>n.RecipientId==actor
+        && people.Any(p=>p.Id==n.ActorId)
         && (n.Kind==NotificationKind.Follow
             ? db.Follows.Any(f=>f.FollowerId==n.ActorId&&f.FolloweeId==actor)
             : social.Eligible(actor).Any(p=>p.Id==n.PostId)
-              && (n.CommentId==null || db.Replies.Any(r=>r.Id==n.CommentId&&!r.Removed))
+              && (n.CommentId==null || comments.Any(r=>r.Id==n.CommentId))
               && (n.Kind!=NotificationKind.PostLike || db.Likes.Any(l=>l.PostId==n.PostId&&l.AccountId==n.ActorId))
               && (n.Kind!=NotificationKind.CommentLike || db.CommentLikes.Any(l=>l.CommentId==n.CommentId&&l.AccountId==n.ActorId))
               && (n.Kind!=NotificationKind.Repost || db.Reposts.Any(r=>r.PostId==n.PostId&&r.AccountId==n.ActorId)
                   && db.Posts.Any(p=>p.Id==n.PostId&&p.Audience==PostAudience.Public))));
+    }
     private sealed record Cursor(Guid Actor,bool Unread,DateTimeOffset At,Guid Id);
     public async Task<NotificationPage> ReadAsync(Guid actor,bool unreadOnly,string? cursor,CancellationToken ct)
     {

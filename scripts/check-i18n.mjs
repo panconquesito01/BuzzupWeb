@@ -112,7 +112,7 @@ function inspect(value) {
 inspect(legal);
 const email = JSON.parse(fs.readFileSync("content/email/catalog.json", "utf8"));
 for (const locale of languages)
-  for (const action of ["confirm", "reset"]) {
+  for (const action of ["confirm", "reset", "attempt"]) {
     const content = email[locale]?.[action];
     if (
       !content ||

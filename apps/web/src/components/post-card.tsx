@@ -135,6 +135,7 @@ export function PostCard({
             post={p}
             locale={locale}
             isOwner={me?.id === p.authorId}
+            signedIn={!!me}
             onEdit={onEdited ? () => setEditing(true) : undefined}
             onOpen={() => onOpen()}
             onShare={onShare}

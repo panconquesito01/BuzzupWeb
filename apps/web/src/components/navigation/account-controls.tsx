@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import {
+  Shield,
   UserRound,
   Settings,
   LogOut,
@@ -8,9 +9,10 @@ import {
   Bookmark,
 } from "lucide-react";
 import { useSWRConfig } from "swr";
-import { api, type Account, type Locale } from "@/lib/api";
+import { type Account, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
 import { message } from "@/lib/i18n/messages";
+import { useSignOut } from "@/components/privacy/sign-out";
 import Link from "@/components/navigation/localized-link";
 import { useRouter } from "./use-localized-router";
 import { Avatar } from "@/components/ui";
@@ -43,7 +45,8 @@ function AccountMenu({ me, locale }: { me: Account; locale: Locale }) {
     lock = useRef(false),
     id = useId();
   const { mutate } = useSWRConfig(),
-    router = useRouter();
+    router = useRouter(),
+    signOut = useSignOut();
   useEffect(() => {
     if (!open) return;
     const frame = requestAnimationFrame(() =>
@@ -75,7 +78,7 @@ function AccountMenu({ me, locale }: { me: Account; locale: Locale }) {
     setBusy(true);
     setError("");
     try {
-      await api("/auth/logout", { method: "POST" });
+      if (!(await signOut(me.id))) return;
       signalActivity(me.id);
       await mutate("account", null, { revalidate: false });
       await mutate(
@@ -166,6 +169,16 @@ function AccountMenu({ me, locale }: { me: Account; locale: Locale }) {
             <Bookmark size={18} aria-hidden="true" />
             {copy(locale).saved}
           </Link>
+          {(me.role === "moderator" || me.role === "admin") && (
+            <Link
+              role="menuitem"
+              href="/moderation"
+              onClick={() => setOpen(false)}
+            >
+              <Shield size={18} aria-hidden="true" />
+              {message(locale, "Moderation", "Moderación")}
+            </Link>
+          )}
           <button
             role="menuitem"
             className="account-signout"

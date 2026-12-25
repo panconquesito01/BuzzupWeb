@@ -152,11 +152,6 @@ jobs:
               if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) { throw "Falta GitHub Secret: $name" }
             }
           }
-      - name: Confirmar esquema de la API
-        if: needs.changes.outputs.api == 'true'
-        env:
-          MONSTER_SCHEMA_VERSION: ${{ vars.MONSTER_SCHEMA_VERSION }}
-        run: node scripts/monster-deployment-plan.mjs --check-schema
       - name: Preparar Web Deploy de Microsoft
         shell: powershell
         run: ./scripts/install-monster-webdeploy.ps1
@@ -173,7 +168,8 @@ jobs:
         if: needs.changes.outputs.web == 'true'
         run: node scripts/build-monster-ci.mjs web
       # Both builds finish before the first remote mutation. No private package is uploaded.
-      - name: Publicar API y verificar readiness
+      # The API applies its pending migrations before it answers readiness.
+      - name: Publicar API, actualizar la base y verificar readiness
         id: publish_api
         if: needs.changes.outputs.api == 'true'
         shell: powershell

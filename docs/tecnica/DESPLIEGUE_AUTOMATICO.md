@@ -29,31 +29,16 @@ Abre [BuzzupWeb → Settings → Secrets and variables → Actions](https://gith
 
 No colocar las contraseñas en Variables, en el YAML ni en un commit. No introducir SMTP, GIPHY o la cadena PostgreSQL en estos ocho campos. El publicador conserva los archivos que ya existen en `/private` de cada sitio. El Server esperado tiene el host `site120414.siteasp.net` o `site120415.siteasp.net`, respectivamente; se construye internamente `/msdeploy.axd?site=...` y se valida TLS sin aceptar certificados no confiables.
 
-## 3. Confirmar el esquema de PostgreSQL
+## 3. Actualización automática de PostgreSQL
 
-En Monster → Databases → `db89828` → Run SQL, ejecutar esta consulta de lectura:
+No hay que ejecutar SQL. Al arrancar en Monster, la API aplica las migraciones pendientes antes de atender peticiones. El workflow espera a que `/health/ready` responda; si falla, no publica la web.
 
-```sql
-SELECT "MigrationId"
-FROM "__EFMigrationsHistory"
-ORDER BY "MigrationId" DESC
-LIMIT 1;
-```
+- Las migraciones pendientes de esta versión se confirman juntas: si una falla, la base vuelve a su estado anterior y la API no arranca.
+- El resultado queda en `/private/database-updates.log`, sin contraseñas.
+- **Haz una copia en Monster → Databases antes de cada despliegue con migraciones.** El flujo no la crea.
+- Volver a una versión anterior del código no deshace los cambios de la base.
 
-Para el código actual debe devolver:
-
-```text
-20261215204902_NotificationRealtimeSignals
-```
-
-En GitHub → Settings → Secrets and variables → Actions → **Variables** → **New repository variable**, crear:
-
-| Nombre | Valor |
-| --- | --- |
-| `MONSTER_SCHEMA_VERSION` | La versión anterior, únicamente si coincide con el resultado SQL |
-| `MONSTER_AUTO_DEPLOY` | `false` para comenzar con publicación manual |
-
-Si el resultado no coincide, no inventar una versión para pasar el control. Hay que revisar y aplicar el SQL de las migraciones pendientes con copia previa y luego actualizar la variable. El pipeline valida que la versión declarada coincide con el código; no contacta con la base alojada ni aplica/restaura datos por sí mismo. Este control es una confirmación del responsable, no una lectura automática del esquema remoto.
+En GitHub → Settings → Secrets and variables → Actions → **Variables**, crea `MONSTER_AUTO_DEPLOY` con el valor `false` para comenzar con publicación manual. `MONSTER_SCHEMA_VERSION` ya no se usa y puede eliminarse.
 
 ## 4. Mantener el gasto adicional bloqueado
 
@@ -101,7 +86,7 @@ La sincronización se limita a `wwwroot` del sitio esperado, conserva archivos d
 
 Después de subir se reintenta readiness de API o la página BuzzUp de la web. Una respuesta correcta no comprueba la revisión de todos los recursos ni la entrega SMTP. La retirada de `app_offline.htm` se intenta en `finally`, incluso si falla la copia. Se limita a ese archivo y tolera que ya no exista. Los pasos de recuperación `always()` del workflow vuelven a intentarlo cuando una publicación falla o se cancela. Una terminación forzada del ejecutor, un fallo de red o un límite del proveedor pueden impedir ambos intentos; si queda `app_offline.htm`, retirarlo del `wwwroot` afectado desde Monster → Files y revisar Logs. Quitar mantenimiento no equivale a restaurar los binarios anteriores tras una copia parcial. Para volver a código anterior, crear un revert en `main` y desplegarlo; no hacer rollback de la base a ciegas.
 
-Las modificaciones de esquema quedan fuera de la automatización inicial. No se incluyen dumps ni se aplican migraciones de negocio automáticamente; el guard de versión evita publicar API con una versión declarada distinta. Los cambios de credenciales de servicios siguen el procedimiento del archivo privado y requieren reiniciar la API.
+La API aplica las migraciones pendientes al arrancar. No se incluyen ni restauran dumps. Los cambios de credenciales de servicios siguen el procedimiento del archivo privado y requieren reiniciar la API.
 
 Este flujo automatiza la publicación; no amplía las capacidades o condiciones del plan Free. La guía del proveedor indica restricciones para procesos como FFmpeg en Free, que afectan al procesamiento multimedia y deben resolverse con un alojamiento compatible. No se eluden esas restricciones. [Tecnologías admitidas](https://help.monsterasp.net/getting-started/first-steps/supported-technologies).
 

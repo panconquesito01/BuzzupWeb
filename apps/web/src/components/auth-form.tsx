@@ -3,7 +3,7 @@ import { message } from "@/lib/i18n/messages";
 
 import { api, ApiError, type Locale } from "@/lib/api";
 import { copy, errorText } from "@/lib/copy";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "@/components/navigation/localized-link";
 import { RegistrationAgreements } from "./legal/registration-agreements";
 import { agreementsFromForm } from "@/lib/legal-catalog";
@@ -31,6 +31,8 @@ export function AuthForm({
   const [sent, setSent] = useState(false);
   const [requestedAgain, setRequestedAgain] = useState(false);
   const [resend, setResend] = useState(false);
+  const [deletionPending, setDeletionPending] = useState(false);
+  const keepAccount = useRef(false);
   const [email, setEmail] = useState("");
   const [delivery, setDelivery] = useState("smtp");
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -38,6 +40,9 @@ export function AuthForm({
     if (busy) return;
     setBusy(true);
     setError("");
+    setDeletionPending(false);
+    const cancelDeletion = keepAccount.current;
+    keepAccount.current = false;
     const data = new FormData(e.currentTarget);
     setEmail(String(data.get("email") ?? ""));
     try {
@@ -58,7 +63,7 @@ export function AuthForm({
                   locale,
                   agreements: agreementsFromForm(data),
                 }
-              : {}),
+              : { cancelDeletion }),
           }),
         },
       );
@@ -70,6 +75,8 @@ export function AuthForm({
     } catch (e) {
       if (e instanceof ApiError && e.code === "two_factor_required")
         setTwoFactor(true);
+      else if (e instanceof ApiError && e.code === "account_deletion_pending")
+        setDeletionPending(true);
       else setError(errorText(e, locale));
     } finally {
       setBusy(false);
@@ -267,6 +274,32 @@ export function AuthForm({
         <p className="form-error" role="alert">
           {error}
         </p>
+      )}
+      {deletionPending && (
+        <div className="form-warning" role="alert">
+          <p>
+            {message(
+              locale,
+              "This account is scheduled for deletion. You can keep it, with your posts and profile as they were.",
+              "Esta cuenta está pendiente de eliminarse. Puedes conservarla, con tus publicaciones y tu perfil como estaban.",
+            )}
+          </p>
+          <button
+            type="button"
+            className="button button-outline"
+            disabled={busy}
+            onClick={(event) => {
+              keepAccount.current = true;
+              event.currentTarget.form?.requestSubmit();
+            }}
+          >
+            {message(
+              locale,
+              "Keep my account and sign in",
+              "Conservar mi cuenta y entrar",
+            )}
+          </button>
+        </div>
       )}
       <button className="button button-coral" disabled={busy}>
         {busy ? t.loading : mode === "login" ? t.signin : t.signup}

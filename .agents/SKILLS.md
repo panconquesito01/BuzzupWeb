@@ -13,6 +13,7 @@ Canonical project instructions: [AGENTS.md](../AGENTS.md). Skills live in this p
 | [animate](skills/animate/SKILL.md) | Implement purposeful web motion when requested | Existing local skill snapshot |
 | [review-animations](skills/review-animations/SKILL.md) | Review existing motion/code | Existing local skill snapshot |
 | [playwright](skills/playwright/SKILL.md) | Interactive browser validation, snapshots and UI debugging | [OpenAI](https://github.com/openai/skills/tree/main/skills/.curated/playwright) |
+| [decepticon-audit](skills/decepticon-audit/SKILL.md) | Requested defensive security audits on the local test host and fix verification; methodology only, no Docker | [Decepticon](https://github.com/BitterSecurity/Decepticon) |
 | [buzzup-hexagonal](skills/buzzup-hexagonal/SKILL.md) | Project-specific module/use-case/API boundaries | Authored for this project |
 | [buzzup-privacy-and-trust](skills/buzzup-privacy-and-trust/SKILL.md) | Personal field projections, restricted content and revocation | Authored for this project |
 | [buzzup-release-readiness](skills/buzzup-release-readiness/SKILL.md) | Requested readiness reviews with actual evidence | Authored for this project |

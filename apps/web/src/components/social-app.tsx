@@ -1,4 +1,5 @@
 "use client";
+import { useSignOut } from "@/components/privacy/sign-out";
 import { navigationHref } from "@/lib/i18n/navigation";
 import { message } from "@/lib/i18n/messages";
 
@@ -74,6 +75,7 @@ export function SocialApp({
   initialQuery?: string;
 }) {
   const { locale, theme, setTheme } = useSitePreferences();
+  const signOut = useSignOut();
   const t = copy(locale);
   const router = useRouter();
   function openOwnProfile() {
@@ -1048,7 +1050,7 @@ export function SocialApp({
               setToast(t.updated);
             }}
             onLogout={async () => {
-              await api("/auth/logout", { method: "POST" });
+              if (!(await signOut(me.id))) return;
               await mutate("account", null, { revalidate: false });
               setReplyDrafts({});
               setPatches({});

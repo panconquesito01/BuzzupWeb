@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { serverPreferences } from "@/lib/server-preferences";
 import { CookiePreferences } from "@/components/privacy/cookie-preferences";
 import { DraftStorageProvider } from "@/components/privacy/draft-storage";
+import { SignOutProvider } from "@/components/privacy/sign-out";
 import { SitePreferences } from "@/components/navigation/site-preferences";
 import { RouteShell } from "@/components/navigation/route-shell";
 import { PlaybackPreferencesProvider } from "@/components/media/playback-preferences";
@@ -42,7 +43,9 @@ export default async function RootLayout({
             <SkipLink />
             <CookiePreferences initial={choice} />
             <PlaybackPreferencesProvider initialMuted={muted}>
-              <RouteShell>{children}</RouteShell>
+              <SignOutProvider>
+                <RouteShell>{children}</RouteShell>
+              </SignOutProvider>
             </PlaybackPreferencesProvider>
           </SitePreferences>
         </DraftStorageProvider>

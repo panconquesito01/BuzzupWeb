@@ -2,11 +2,12 @@
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { ArrowUpRight } from "lucide-react";
-import { api, currentAccount, type Locale } from "@/lib/api";
+import { currentAccount, type Locale } from "@/lib/api";
 import { message } from "@/lib/i18n/messages";
 import { copy, errorText } from "@/lib/copy";
 import { useSitePreferences } from "@/components/navigation/site-preferences";
 import { useRouter } from "@/components/navigation/use-localized-router";
+import { useSignOut } from "@/components/privacy/sign-out";
 import Link from "@/components/navigation/localized-link";
 import { Brand } from "@/components/ui";
 import { SettingsProfile } from "./settings-profile";
@@ -25,6 +26,7 @@ export function SettingsPage({
 }) {
   const { locale } = useSitePreferences();
   const router = useRouter();
+  const signOut = useSignOut();
   const section = useSearchParams().get("section");
   const current =
     settingsSections(locale).find((s) => s.id === section) ??
@@ -37,7 +39,7 @@ export function SettingsPage({
     mutate,
   } = useSWR("account", currentAccount, { shouldRetryOnError: false });
   async function logout() {
-    await api("/auth/logout", { method: "POST" });
+    if (!me || !(await signOut(me.id))) return;
     await mutate(null, { revalidate: false });
     router.replace("/");
   }
