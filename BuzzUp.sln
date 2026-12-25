@@ -358,6 +358,27 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "notifications", "notificati
 		apps\web\src\components\notifications\use-notification-stream.ts = apps\web\src\components\notifications\use-notification-stream.ts
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Publicación en Monster", "Publicación en Monster", "{E43F5470-F0C8-419C-A277-B54DBD6BAA60}"
+	ProjectSection(SolutionItems) = preProject
+		docs\tecnica\DESPLIEGUE_MONSTER.md = docs\tecnica\DESPLIEGUE_MONSTER.md
+		docs\tecnica\DESPLIEGUE_AUTOMATICO.md = docs\tecnica\DESPLIEGUE_AUTOMATICO.md
+		.github\workflows\monster-deploy.yml = .github\workflows\monster-deploy.yml
+		scripts\build-monster-ci.mjs = scripts\build-monster-ci.mjs
+		scripts\monster-deployment-plan.mjs = scripts\monster-deployment-plan.mjs
+		scripts\monster-deployment-plan.test.mjs = scripts\monster-deployment-plan.test.mjs
+		scripts\publish-monster.ps1 = scripts\publish-monster.ps1
+		scripts\install-monster-webdeploy.ps1 = scripts\install-monster-webdeploy.ps1
+		scripts\monster-webdeploy.psm1 = scripts\monster-webdeploy.psm1
+		scripts\prepare-monster.mjs = scripts\prepare-monster.mjs
+		scripts\prepare-monster-services.mjs = scripts\prepare-monster-services.mjs
+		scripts\monster-services.mjs = scripts\monster-services.mjs
+		scripts\pack-monster.ps1 = scripts\pack-monster.ps1
+		deploy\monster\api\web.config = deploy\monster\api\web.config
+		deploy\monster\api\app_offline.htm = deploy\monster\api\app_offline.htm
+		deploy\monster\web\web.config = deploy\monster\web\web.config
+		deploy\monster\web\start.cjs = deploy\monster\web\start.cjs
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

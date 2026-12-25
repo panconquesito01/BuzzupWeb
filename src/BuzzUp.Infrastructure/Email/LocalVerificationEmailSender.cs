@@ -9,9 +9,10 @@ public sealed class LocalVerificationEmailSender(IConfiguration config, IHostEnv
 {
     public async Task SendAsync(VerificationEmail message, CancellationToken ct)
     {
-        if (!environment.IsDevelopment() && !environment.IsEnvironment("Testing"))
-            throw new InvalidOperationException("Local email is available only in Development or Testing.");
-        var folder = Path.GetFullPath(config["Development:MailOutbox"] ?? "../../.data/mail");
+        if (!environment.IsDevelopment() && !environment.IsEnvironment("Testing")
+            && !(environment.IsEnvironment("Evaluation") && config.GetValue<bool>("Hosting:EvaluationOnly")))
+            throw new InvalidOperationException("Local email is available only in Development, Testing or restricted Evaluation.");
+        var folder = Path.GetFullPath(config["Email:LocalOutbox"] ?? config["Development:MailOutbox"] ?? "../../.data/mail");
         Directory.CreateDirectory(folder);
         using var preview=VerificationEmailTemplate.Create(message,new SmtpOptions{FromAddress="no-reply@buzzup.invalid",FromName="BuzzUp"});
         await File.WriteAllTextAsync(Path.Combine(folder, $"{message.AccountId}{(message.Action == AccountEmailAction.ResetPassword ? ".password-reset" : "")}.json"),

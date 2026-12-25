@@ -1,0 +1,190 @@
+name: BuzzUp - Desplegar en Monster
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/BuzzUp.Tests/**"
+      - "apps/web/**"
+      - "deploy/monster/**"
+      - "scripts/**"
+      - ".github/workflows/monster-deploy.yml"
+      - "package*.json"
+      - "global.json"
+      - "Directory.*"
+      - "NuGet.Config"
+      - "BuzzUp.sln"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Componente que quieres publicar
+        type: choice
+        options: [ambos, api, web]
+        default: ambos
+
+permissions:
+  contents: read
+
+concurrency:
+  group: buzzup-monster
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  changes:
+    name: Detectar componentes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      api: ${{ steps.plan.outputs.api }}
+      web: ${{ steps.plan.outputs.web }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        run: node scripts/monster-deployment-plan.mjs
+
+  validate-api:
+    name: Validar API con PostgreSQL aislado
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: buzzup
+          POSTGRES_PASSWORD: ci_ephemeral_only
+          POSTGRES_DB: postgres
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U buzzup -d postgres"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      BUZZUP_TEST_CONNECTION: Host=127.0.0.1;Port=54329;Database=postgres;Username=buzzup;Password=ci_ephemeral_only
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+          dotnet-version: "10.0.x"
+      - name: Instalar herramientas para medios sintéticos
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Ejecutar pruebas backend
+        run: dotnet test tests/BuzzUp.Tests/BuzzUp.Tests.csproj -c Release --verbosity minimal
+
+  validate-web:
+    name: Validar interfaz y scripts
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run i18n:check
+      - run: npm run test:ui-dialogs
+      - run: node --test scripts/monster-services.test.mjs scripts/monster-deployment-plan.test.mjs
+
+  deploy:
+    name: Compilar y publicar los componentes seleccionados
+    needs: [changes, validate-api, validate-web]
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.changes.result == 'success' &&
+      (needs.validate-api.result == 'success' || needs.validate-api.result == 'skipped') &&
+      (needs.validate-web.result == 'success' || needs.validate-web.result == 'skipped') &&
+      (needs.changes.outputs.api == 'true' || needs.changes.outputs.web == 'true') &&
+      (github.event_name == 'workflow_dispatch' || vars.MONSTER_AUTO_DEPLOY == 'true')
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        if: needs.changes.outputs.api == 'true'
+        with:
+          global-json-file: global.json
+          dotnet-version: "10.0.x"
+      - name: Confirmar secretos de publicación
+        shell: pwsh
+        env:
+          SELECT_API: ${{ needs.changes.outputs.api }}
+          SELECT_WEB: ${{ needs.changes.outputs.web }}
+          MONSTER_API_SERVER: ${{ secrets.MONSTER_API_SERVER }}
+          MONSTER_API_SITE: ${{ secrets.MONSTER_API_SITE }}
+          MONSTER_API_USERNAME: ${{ secrets.MONSTER_API_USERNAME }}
+          MONSTER_API_PASSWORD: ${{ secrets.MONSTER_API_PASSWORD }}
+          MONSTER_WEB_SERVER: ${{ secrets.MONSTER_WEB_SERVER }}
+          MONSTER_WEB_SITE: ${{ secrets.MONSTER_WEB_SITE }}
+          MONSTER_WEB_USERNAME: ${{ secrets.MONSTER_WEB_USERNAME }}
+          MONSTER_WEB_PASSWORD: ${{ secrets.MONSTER_WEB_PASSWORD }}
+        run: |
+          foreach ($target in @('API','WEB')) {
+            if ([Environment]::GetEnvironmentVariable("SELECT_$target") -ne 'true') { continue }
+            foreach ($field in @('SERVER','SITE','USERNAME','PASSWORD')) {
+              $name = "MONSTER_${target}_$field"
+              if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) { throw "Falta GitHub Secret: $name" }
+            }
+          }
+      - name: Confirmar esquema de la API
+        if: needs.changes.outputs.api == 'true'
+        env:
+          MONSTER_SCHEMA_VERSION: ${{ vars.MONSTER_SCHEMA_VERSION }}
+        run: node scripts/monster-deployment-plan.mjs --check-schema
+      - name: Preparar Web Deploy de Microsoft
+        shell: powershell
+        run: ./scripts/install-monster-webdeploy.ps1
+      - name: Compilar API para Windows x86
+        if: needs.changes.outputs.api == 'true'
+        run: node scripts/build-monster-ci.mjs api
+      - name: Instalar dependencias web
+        if: needs.changes.outputs.web == 'true'
+        run: npm ci
+      - name: Compilar web standalone para Windows
+        if: needs.changes.outputs.web == 'true'
+        run: node scripts/build-monster-ci.mjs web
+      # Both builds finish before the first remote mutation. No private package is uploaded.
+      - name: Publicar API y verificar readiness
+        if: needs.changes.outputs.api == 'true'
+        shell: powershell
+        env:
+          MONSTER_SERVER: ${{ secrets.MONSTER_API_SERVER }}
+          MONSTER_SITE: ${{ secrets.MONSTER_API_SITE }}
+          MONSTER_USERNAME: ${{ secrets.MONSTER_API_USERNAME }}
+          MONSTER_PASSWORD: ${{ secrets.MONSTER_API_PASSWORD }}
+        run: ./scripts/publish-monster.ps1 -Target api
+      - name: Publicar web y verificar página
+        if: needs.changes.outputs.web == 'true'
+        shell: powershell
+        env:
+          MONSTER_SERVER: ${{ secrets.MONSTER_WEB_SERVER }}
+          MONSTER_SITE: ${{ secrets.MONSTER_WEB_SITE }}
+          MONSTER_USERNAME: ${{ secrets.MONSTER_WEB_USERNAME }}
+          MONSTER_PASSWORD: ${{ secrets.MONSTER_WEB_PASSWORD }}
+        run: ./scripts/publish-monster.ps1 -Target web

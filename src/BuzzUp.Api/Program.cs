@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using BuzzUp.Api;
+using BuzzUp.Api.Hosting;
 using BuzzUp.Domain.Common;
 using BuzzUp.Infrastructure;
 using BuzzUp.Infrastructure.Persistence;
@@ -12,8 +13,10 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 262144);
+builder.Services.Configure<Microsoft.AspNetCore.Builder.IISServerOptions>(o => o.MaxRequestBodySize = 262144);
+var evaluation = EvaluationHosting.Configure(builder, args);
 var local = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing");
-if (!local) throw new InvalidOperationException("Configure production email, protected media and deployment before public operation.");
+if (!local && evaluation is null) throw new InvalidOperationException("Configure production email, protected media and deployment before public operation.");
 builder.Services.AddInfrastructure(builder.Configuration);
 if (!builder.Environment.IsEnvironment("Testing")) builder.Services.AddHostedService<VerificationEmailWorker>();
 builder.Services.AddAuthorization();
@@ -41,6 +44,7 @@ builder.Services.AddRateLimiter(o => {
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 var app = builder.Build();
+if (evaluation is not null) { app.UseEvaluationSecurity(); app.UseHsts(); }
 app.UseExceptionHandler(handler => handler.Run(async context => {
     var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
     var code = exception is RuleViolation rule ? rule.Code : "service_unavailable";

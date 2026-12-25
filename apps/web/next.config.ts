@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 const config: NextConfig = {
   poweredByHeader: false,
+  ...(process.env.BUZZUP_STANDALONE === "1"
+    ? {
+        output: "standalone" as const,
+        outputFileTracingRoot: path.resolve(process.cwd(), "../.."),
+      }
+    : {}),
   distDir: process.env.BUZZUP_NEXT_DIST_DIR ?? ".next",
   devIndicators: false,
   async rewrites() {

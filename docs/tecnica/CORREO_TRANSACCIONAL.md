@@ -81,3 +81,18 @@ El resultado público de Reenviar confirmación explica que el correo solo se ge
 SupportedLocales admite es/en/pt/fr/de/ru/zh/ja. La cola conserva la preferencia solicitada para confirmación, reenvío y recuperación; subject, preheader, textos, acción, avisos y html lang se resuelven juntos. AccountActionLinks incluye lang en la URL sin modificar la validación de accountId/token. No se retraducen mensajes ya enviados ni se consulta un traductor en producción.
 
 LocalVerificationEmailSender escribe destinatario sintético/de desarrollo, asunto, verificationUrl, locale, htmlBody y textBody utilizando la misma composición que SMTP. La bandeja contiene enlaces sensibles: permanece ignorada por Git y solo se habilita para desarrollo/pruebas. Las pruebas no envían correo real. Las traducciones son iniciales y requieren revisión lingüística.
+
+
+## Activar Brevo en la API alojada en Monster
+
+El paquete inicial se generó con `Email:Provider=Local`. Esto escribe en `/private/mail` y no contacta con SMTP. La configuración SMTP de User Secrets del equipo no se carga automáticamente en Evaluation. La ausencia de un correo no acredita un bloqueo de Brevo si el host continúa en Local.
+
+La actualización unifica Brevo y GIPHY en `/private/buzzup.services.json`. Se genera desde User Secrets con `node scripts/prepare-monster-services.mjs`, copiando solo `Email` y `Gifs`, sin imprimir valores. El fragmento anterior `brevo-email.json` ya no es la fuente del empaquetado. No versionar, publicar, pegar en el chat ni subir los ajustes a `wwwroot`.
+
+La primera instalación de este mecanismo requiere `node scripts/prepare-monster.mjs --api-only`, reemplazar la API compilada y subir el JSON a `/private`. Conservar el archivo principal, su conexión de PostgreSQL y las carpetas privadas existentes. Después solo hay que regenerar/subir el JSON y reiniciar la API. El archivo se lee al arrancar. Ver [actualización de servicios](DESPLIEGUE_MONSTER.md#actualizar-los-servicios-configurados) para el procedimiento completo.
+
+El generador completo incorpora el mismo JSON al paquete privado y rechaza ajustes SMTP/GIPHY incompletos, sin fallback silencioso a Local. El archivo de servicios prevalece sobre el principal; variables de entorno y argumentos conservan mayor prioridad. El JSON solo admite Email y Gifs. El paquete público API y el paquete web no incorporan la contraseña SMTP; la clave Web GIPHY se entrega al navegador para las búsquedas directas existentes.
+
+Después de cambiar de Local a Smtp hay que solicitar de nuevo el mensaje: los mensajes ya completados en la bandeja local no se reenvían automáticamente por SMTP. Las dos cuentas personales migradas ya estaban confirmadas; pedir Reenviar confirmación para ellas no genera un mensaje. Recuperar contraseña es el flujo adecuado para comprobar entrega en una cuenta confirmada. La interfaz mantiene respuestas condicionales para no revelar estados de otras cuentas.
+
+Una IP autorizada para el equipo local no autoriza al servidor de Monster. Si el diagnóstico seguro indica IpNotAuthorized o Brevo registra 525, autorizar únicamente la IP de salida del intento SMTP del servidor reconocido en Brevo → Configuración → Seguridad → IP autorizadas. Puede diferir de la IP pública del sitio por NAT; no se autorizan IP de visitantes ni se desactiva la protección. Si aparece InvalidCredentials/535, revisar el login y la clave SMTP vigentes; SenderRejected exige comprobar el remitente verificado. Una aceptación SMTP no demuestra recepción en la bandeja: revisar los registros transaccionales de Brevo y el resultado del destinatario.

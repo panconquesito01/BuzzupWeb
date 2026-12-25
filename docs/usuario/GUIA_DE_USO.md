@@ -270,3 +270,18 @@ La campana y la lista abierta se actualizan en tiempo real: no tienes que recarg
 El encabezado y los filtros permanecen visibles mientras desplazas la lista, con una sola barra de desplazamiento. La marca de lectura conserva su espacio para que el texto no salte. Los botones de lectura se bloquean mientras se confirma la acción; si falla, el mensaje permite reintentar.
 
 En el selector de idiomas, usa la rueda del ratón, el gesto táctil o la barra de desplazamiento. La lista conserva su tamaño al subir y bajar. Con teclado puedes usar las flechas, Inicio/Fin, Enter y Escape.
+
+
+## Acceso a la instalación alojada
+
+La página abre directamente BuzzUp y utiliza su registro e inicio de sesión habituales, sin una contraseña compartida del navegador. Las cuentas y publicaciones locales solo aparecen en el servidor después de migrar la base con sus datos y los archivos asociados. Usa los datos sintéticos indicados por quien administra la evaluación; no introduzcas información personal real en el entorno gratuito. Si la evaluación usa bandeja de correo local, no recibirás mensajes por Internet: la administración debe facilitar el enlace privado de confirmación. El envío por correo requiere que se configure SMTP en el servidor.
+
+### Servicios de la versión alojada
+
+El buscador de GIF necesita que el administrador active GIPHY en el servidor. Si aparece «GIF no disponible mientras se configura el servicio», la configuración del servicio está pendiente; cambiar tu contraseña o crear otra cuenta no lo resuelve. Tras una actualización del administrador, recarga la página y vuelve a abrir el buscador.
+
+Para correos, una solicitud aceptada no confirma entrega. Después de activar Brevo puedes solicitar otra vez el correo correspondiente. Si tu cuenta ya está confirmada y necesitas entrar, utiliza Recuperar contraseña. Los correos conservan el idioma seleccionado.
+
+### Actualizaciones de la plataforma
+
+Durante una actualización puede aparecer brevemente una página de mantenimiento. Espera y vuelve a cargar la página; no necesitas crear otra cuenta. El administrador conserva los archivos de los usuarios y las claves de sesión del servidor al publicar nuevas versiones.

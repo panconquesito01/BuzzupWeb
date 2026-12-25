@@ -161,3 +161,12 @@ Configuración ofrece búsqueda por opciones, navegación con historial y cinco 
 ### Galerías y notificaciones
 
 Las publicaciones con varias fotos usan carrusel con fondo difuminado, flechas, puntos y gesto. El avatar superior abre el menú de cuenta. La campana incluye actividad social persistente en tiempo real, reconexión, filtros y lectura sincronizada; preferencias en Configuración → Notificaciones. El panel usa una sola zona de desplazamiento y los selectores mantienen su altura al recorrer opciones. Reiniciar la API de desarrollo aplica las migraciones SocialActivityNotifications y NotificationRealtimeSignals antes de usar estos endpoints. Ver [documentación técnica](docs/tecnica/NOTIFICACIONES_Y_NAVEGACION.md).
+
+
+## Evaluación en MonsterASP.NET
+
+La conexión alojada se configura en el servidor, en `../private/buzzup.settings.json` mediante `ConnectionStrings:BuzzUp`; la conexión de Visual Studio permanece local. El perfil Evaluation valida HTTPS y configuración externa; el acceso usa únicamente las cuentas de BuzzUp. Conserva claves, medios y bandeja de correo fuera de `wwwroot`. Production sigue bloqueado. `node scripts/prepare-monster.mjs` prepara paquetes locales de API, web y ajustes privados sin subirlos. El respaldo inicial contiene el esquema y las migraciones, sin cuentas locales. El paquete inicial usaba correo Local. Ahora el generador exporta Brevo SMTP y GIPHY Web de User Secrets a `/private/buzzup.services.json`, limitado a las secciones Email y Gifs; rechaza servicios incompletos. `node scripts/prepare-monster.mjs --api-only` prepara la primera actualización de API y servicios sin recompilar la web; después `node scripts/prepare-monster-services.mjs` permite actualizar solo ese JSON. Conservar el archivo principal con la conexión PostgreSQL y las carpetas privadas del servidor; reiniciar la API después de cambiar servicios. Consulta [los pasos de publicación manual](docs/tecnica/DESPLIEGUE_MONSTER.md) antes de subir archivos. Los paquetes, ajustes y respaldos de `.data` no se versionan.
+
+## Despliegue desde GitHub
+
+El workflow `.github/workflows/monster-deploy.yml` compila y publica API/web mediante WebDeploy. La configuración inicial, los ocho secretos, el control del esquema y el bloqueo de gasto adicional están explicados en [la guía paso a paso](docs/tecnica/DESPLIEGUE_AUTOMATICO.md). El primer despliegue es manual desde Actions; los pushes solo publican después de activar `MONSTER_AUTO_DEPLOY=true`. Los archivos privados del servidor se conservan y no se exportan desde User Secrets al pipeline.

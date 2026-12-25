@@ -18,3 +18,10 @@ output/playwright/
 **/*.tsbuildinfo
 
 **/.next-*/
+
+# Hosting credentials downloaded from the control panel
+**/*.publishSettings
+**/*.pubxml.user
+**/buzzup.settings.json
+**/buzzup-web.settings.json
+**/buzzup.services.json
